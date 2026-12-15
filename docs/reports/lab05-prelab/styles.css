@@ -139,7 +139,6 @@
   #task-2 .ber-table th math { font-size: .69rem; }
 }
 @media print {
-  body[data-print-task="1"] [data-task="2"], body[data-print-task="2"] [data-task="1"],
   #task-2 :is(.pdf-link,.figure-links) { display: none; }
   .report-sheets > .report + .report { margin: 0; }
   body:not([data-print-task]) [data-task="2"] { break-before: page; }
@@ -166,4 +165,63 @@
   #task-2 .error-rates .equation { margin: 0; }
   #task-2 figure { max-width: 16cm; margin: 2mm auto; }
   #task-2 figcaption, #task-2 figcaption strong { font-size: 8.5pt!important; }
+}
+
+/* The design table keeps Persian labels right-aligned and each formula isolated. */
+#task-3 .session-design { text-align: start; direction: rtl; }
+#task-3 .session-design :is(th,td) { text-align: start; vertical-align: top; }
+#task-3 .session-design tr > :first-child { width: auto; }
+#task-3 .design-quantity { width: 21%; }
+#task-3 .design-value { width: 36%; }
+#task-3 .design-reason { width: 43%; }
+#task-3 .session-design tbody th { font-weight: 700; }
+#task-3 .session-design p { margin: 0; }
+#task-3 .session-design .equation { margin-block: .4em; padding: .5em .22em; font-size: 1em; }
+#task-3 .design-results, #task-3 .design-points { margin: 0; padding: 0; list-style: none; }
+#task-3 .design-points { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .35em .8em; }
+#task-3 .design-points dd { margin: 0; }
+#task-3 .design-points dd span { display: block; }
+#task-3 .design-mobile-label { display: none; }
+@media screen and (min-width: 761px) and (max-width: 900px) {
+  .outline-card--design { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 760px), screen and (min-width: 901px) and (max-width: 1050px) {
+  #task-3 .design-table-frame { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  #task-3 .session-design, #task-3 .session-design tbody { display: block; }
+  #task-3 .session-design thead {
+    position: absolute;
+    block-size: 1px;
+    inline-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #task-3 .session-design tbody tr {
+    display: block;
+    margin-block-end: 1em;
+    border: 1px solid var(--hub-line);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  #task-3 .session-design tbody :is(th,td) {
+    display: block;
+    border: 0;
+    padding: .72em .85em;
+  }
+  #task-3 .session-design tbody th { background: var(--hub-soft); }
+  #task-3 .session-design tbody td { border-block-start: 1px solid var(--hub-line); }
+  #task-3 .design-mobile-label { display: block; color: var(--report-accent-ink); font-weight: 700; }
+}
+@media screen and (max-width: 355px) {
+  #task-3 .session-design .equation { font-size: .9em; }
+}
+@media print {
+  body[data-print-task="1"] .report-sheets > .report:not([data-task="1"]),
+  body[data-print-task="2"] .report-sheets > .report:not([data-task="2"]),
+  body[data-print-task="3"] .report-sheets > .report:not([data-task="3"]),
+  #task-3 .pdf-link { display: none; }
+  body:not([data-print-task]) [data-task="3"] { break-before: page; }
+  #task-3 .task-heading { display: block; margin-block-end: 2mm; }
+  #task-3 .design-table-frame, #task-3 #design-note { break-inside: avoid; }
+  #task-3 .design-points dd span { display: inline-block; margin-inline-end: .4em; }
 }

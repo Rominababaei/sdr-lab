@@ -9,7 +9,7 @@
   <title>پیش‌گزارش آزمایش پنجم | آزمایشگاه رادیوی نرم‌افزار</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../lab02-prelab/styles.css">
-  <link rel="stylesheet" href="./styles.css?v=5cf67384fabe">
+  <link rel="stylesheet" href="./styles.css?v=86ce9c956530">
   <script src="./report.js?v=51d2c50aaa9d" defer></script>
 </head>
 <body id="top">
@@ -84,6 +84,10 @@
           </ol>
           <a class="question-link" href="#task-2-q5">سؤال ۵ ـ بودجهٔ لینک</a>
           <a class="question-link" href="#task-2-q6">سؤال ۶ ـ آزمونگر خطا</a>
+        </nav>
+        <nav class="outline-card outline-card--design" aria-label="فهرست تکلیف ۳">
+          <h2><a href="#task-3">تکلیف ۳</a></h2>
+          <a class="question-link" href="#design-caption">جدول طراحی جلسهٔ اول</a>
         </nav>
       </aside>
       <article id="report" class="report-sheets" aria-label="متن پیش‌گزارش آزمایش پنجم">
@@ -573,6 +577,98 @@
     </ul>
   </section>
 </section>
+        </div>
+        <div class="report" data-task="3">
+          <section id="task-3" class="report-section" aria-labelledby="heading-3">
+            <header class="task-heading">
+              <h2 id="heading-3">تکلیف ۳ ـ محاسبهٔ طراحی</h2>
+              <button type="button" class="pdf-link" data-print-task="3">چاپ تکلیف ۳</button>
+            </header>
+            <h3 id="design-caption" class="task-title">جدول طراحی جلسهٔ اول</h3>
+
+            <div class="table-scroll design-table-frame">
+              <table class="session-design" dir="rtl" role="table" aria-labelledby="design-caption" aria-describedby="design-note">
+                <colgroup><col class="design-quantity"><col class="design-value"><col class="design-reason"></colgroup>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="design-quantity" scope="col" role="columnheader">کمیت</th>
+                    <th id="design-value" scope="col" role="columnheader">مقدار</th>
+                    <th id="design-reason" scope="col" role="columnheader">دلیل عددی</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th id="design-rate" scope="row" role="rowheader">نرخ‌های <bdi dir="ltr">BPSK</bdi></th>
+                    <td role="cell" headers="design-rate design-value">
+                      <span class="design-mobile-label" aria-hidden="true">مقدار</span>
+                      <ul class="design-results">
+                        <li><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">R_s=100\,\mathrm{ksym/s}</annotation></semantics></math></bdi></li>
+                        <li><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">R_b=100\,\mathrm{kbit/s}</annotation></semantics></math></bdi></li>
+                        <li><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mn>400</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">F_s=400\,\mathrm{ksample/s}</annotation></semantics></math></bdi></li>
+                      </ul>
+                    </td>
+                    <td role="cell" headers="design-rate design-reason">
+                      <span class="design-mobile-label" aria-hidden="true">دلیل عددی</span>
+                      <p>با پهنای باند کل <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>135</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">B=135\,\mathrm{kHz}</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\alpha=0.35</annotation></semantics></math></bdi> داریم</p>
+                      <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><mfrac><mi>B</mi><mrow><mn>1</mn><mo>+</mo><mi>α</mi></mrow></mfrac><mo>=</mo><mfrac><mn>135</mn><mn>1.35</mn></mfrac><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">R_s=\frac{B}{1+\alpha}=\frac{135}{1.35}=100\,\mathrm{ksym/s}</annotation></semantics></math></div>
+                      <p>هر نماد <bdi dir="ltr">BPSK</bdi> یک بیت دارد، پس <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">R_b=R_s</annotation></semantics></math></bdi> و با ۴ نمونه در هر نماد <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mn>4</mn><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">F_s=4R_s</annotation></semantics></math></bdi> است.</p>
+                    </td>
+                  </tr>
+                  <tr role="row">
+                    <th id="design-noise" scope="row" role="rowheader">دامنهٔ نویز تزریقی</th>
+                    <td role="cell" headers="design-noise design-value">
+                      <span class="design-mobile-label" aria-hidden="true">مقدار</span>
+                      <dl class="design-points" aria-label="دامنهٔ نویز برحسب نسبت انرژی بیت به چگالی طیفی نویز">
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">4\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12619</mn><annotation encoding="application/x-tex">0.12619</annotation></semantics></math></bdi></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">6\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10024</mn><annotation encoding="application/x-tex">0.10024</annotation></semantics></math></bdi></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">8\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.07962</mn><annotation encoding="application/x-tex">0.07962</annotation></semantics></math></bdi></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">10\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06325</mn><annotation encoding="application/x-tex">0.06325</annotation></semantics></math></bdi></dd>
+                      </dl>
+                    </td>
+                    <td role="cell" headers="design-noise design-reason">
+                      <span class="design-mobile-label" aria-hidden="true">دلیل عددی</span>
+                      <p>سطح <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>20</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi></mrow></mrow><annotation encoding="application/x-tex">-20\,\mathrm{dBFS}</annotation></semantics></math></bdi> یعنی <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>s</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn><mi>/</mi><mn>10</mn></mrow></msup><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">P_s=10^{-20/10}=0.01</annotation></semantics></math></bdi>. طبق جزوه، با ۴ نمونه در هر نماد و ۱ بیت در هر نماد، رابطهٔ دامنهٔ نویز به‌شکل زیر است.</p>
+                      <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mfrac><mn>0.04</mn><msub><mi>γ</mi><mi>b</mi></msub></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sigma=\sqrt{\frac{0.04}{\gamma_b}}</annotation></semantics></math></div>
+                      <p>در این رابطه، <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>b</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>b</mi></msub><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\gamma_b=10^{(E_b/N_0)_{\mathrm{dB}}/10}</annotation></semantics></math></bdi> نسبت خطی انرژی بیت به چگالی طیفی نویز است.</p>
+                    </td>
+                  </tr>
+                  <tr role="row">
+                    <th id="design-100-errors" scope="row" role="rowheader">تعداد بیت و زمان برای حدود ۱۰۰ خطا</th>
+                    <td role="cell" headers="design-100-errors design-value">
+                      <span class="design-mobile-label" aria-hidden="true">مقدار</span>
+                      <dl class="design-points" aria-label="تعداد بیت و زمان برحسب نسبت انرژی بیت به چگالی طیفی نویز">
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">4\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">8{,}000</annotation></semantics></math></bdi> بیت</span><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.080</mn><annotation encoding="application/x-tex">0.080</annotation></semantics></math></bdi> ثانیه</span></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">6\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>41</mn><mo>,</mo><mn>871</mn></mrow><annotation encoding="application/x-tex">41{,}871</annotation></semantics></math></bdi> بیت</span><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.419</mn><annotation encoding="application/x-tex">0.419</annotation></semantics></math></bdi> ثانیه</span></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">8\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>523</mn><mo>,</mo><mn>814</mn></mrow><annotation encoding="application/x-tex">523{,}814</annotation></semantics></math></bdi> بیت</span><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5.238</mn><annotation encoding="application/x-tex">5.238</annotation></semantics></math></bdi> ثانیه</span></dd>
+                        <dt><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">10\,\mathrm{dB}</annotation></semantics></math></bdi></dt><dd><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>,</mo><mn>825</mn><mo>,</mo><mn>725</mn></mrow><annotation encoding="application/x-tex">25{,}825{,}725</annotation></semantics></math></bdi> بیت</span><span><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>258.257</mn><annotation encoding="application/x-tex">258.257</annotation></semantics></math></bdi> ثانیه</span></dd>
+                      </dl>
+                    </td>
+                    <td role="cell" headers="design-100-errors design-reason">
+                      <span class="design-mobile-label" aria-hidden="true">دلیل عددی</span>
+                      <p>احتمال خطای بیت در <bdi dir="ltr">BPSK</bdi> همدوس <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>2</mn><msub><mi>γ</mi><mi>b</mi></msub></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_b=Q(\sqrt{2\gamma_b})</annotation></semantics></math></bdi> است. برای حدود ۱۰۰ خطای کانال در میانگین، تعداد بیت را رو به بالا گرد می‌کنیم و زمان را از نرخ بیت به دست می‌آوریم.</p>
+                      <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mn>100</mn><msub><mi>P</mi><mi>b</mi></msub></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mfrac><mi>N</mi><msub><mi>R</mi><mi>b</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">N=\left\lceil\frac{100}{P_b}\right\rceil,\qquad t=\frac{N}{R_b}</annotation></semantics></math></div>
+                    </td>
+                  </tr>
+                  <tr role="row">
+                    <th id="design-threshold" scope="row" role="rowheader">آستانهٔ <bdi dir="ltr">ASK</bdi> پس از نرمال‌سازی</th>
+                    <td role="cell" headers="design-threshold design-value">
+                      <span class="design-mobile-label" aria-hidden="true">مقدار</span>
+                      <strong><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda_{\mathrm{opt}}=1</annotation></semantics></math></bdi></strong>
+                    </td>
+                    <td role="cell" headers="design-threshold design-reason">
+                      <span class="design-mobile-label" aria-hidden="true">دلیل عددی</span>
+                      <p>برای بیت‌های هم‌احتمال، نمونه‌های ایدئال روشن–خاموش <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></bdi> هستند. نرمال‌سازی میانگین اندازهٔ نمونه‌ها به یک، شرط <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>+</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(0+A)/2=1</annotation></semantics></math></bdi> را می‌دهد. بنابراین <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math></bdi> و آستانهٔ میانی <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A/2=1</annotation></semantics></math></bdi> است.</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <aside id="design-note" class="report-closing" aria-labelledby="design-note-heading">
+              <h3 id="design-note-heading">شمارش خطا در آزمونگر</h3>
+              <p>در نرخ خطای پایین و با کدگذاری تفاضلی خاموش، حدود ۱۰۰ خطای کانال نزدیک به ۳۰۰ «یک» در خروجی وادرهم‌ساز ایجاد می‌کند.</p>
+            </aside>
+          </section>
         </div>
       </article>
     </div>
