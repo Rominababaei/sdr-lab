@@ -65,7 +65,7 @@ def check():
         for value in re.findall(r'''url\([\s'"]*([^'"\s)]+)''',file.read_text()):
             if value.startswith(('data:','http:','https:')):continue
             if not(file.parent/unquote(value.split('?')[0].split('#')[0])).exists():errors.append(f'{file.relative_to(OUTPUT)}: missing CSS asset {value}')
-    audit={'reports':5,'pages':len(results),'unchanged_original_assets':assets,'checks':results,'broken_links':errors}
+    audit={'reports':len(list((ROOT/'sources').glob('*/_source-manifest.json'))),'pages':len(results),'unchanged_original_assets':assets,'checks':results,'broken_links':errors}
     (ROOT/'content-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2))
     print(json.dumps({k:v for k,v in audit.items() if k!='checks'},ensure_ascii=False))
     if errors:raise SystemExit('\n'.join(errors))

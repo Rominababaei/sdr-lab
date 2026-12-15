@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="پیش‌گزارش آزمایش پنجم رادیوی نرم‌افزار، مقایسهٔ صورت‌فلکی، گیرنده و احتمال خطای ASK و BPSK." name="description"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#12273b" name="theme-color"/>
+<title>پیش‌گزارش آزمایش پنجم | آزمایشگاه رادیوی نرم‌افزار</title>
+<link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../lab02-prelab/styles.css" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/>
+<script defer="" src="./report.js"></script>
+<link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script></head>
+<body data-report="lab05-prelab" id="top"><header class="hub-header" data-hub-shell="">
+<div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
+<nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۲</a></li><li><a aria-current="page" href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش ۵</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>پیش‌گزارش</span></nav><div class="original-report">
+<a class="skip-link" href="#report">رفتن به متن گزارش</a>
+<header class="masthead">
+<div class="frame masthead-inner">
+<a aria-label="آزمایشگاه رادیوی نرم‌افزار، ابتدای گزارش" class="brand" href="#top">
+<img alt="" height="38" src="../../assets/mark.svg" width="38"/>
+<span>آزمایشگاه رادیوی نرم‌افزار</span>
+</a>
+<button class="pdf-link" id="print-task" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="18"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"></path></svg>
+        چاپ تکلیف ۱
+      </button>
+</div>
+</header>
+<main class="frame">
+<section aria-labelledby="page-title" class="cover">
+<div class="cover-copy">
+<div class="cover-kicker"><span aria-hidden="true" class="kicker-line"></span> گزارش پیش‌ازجلسه</div>
+<h1 id="page-title">پیش‌گزارش آزمایش پنجم</h1>
+<p class="experiment-title">ارسال و دریافت <bdi dir="ltr">ASK</bdi>، <bdi dir="ltr">BPSK</bdi> و <bdi dir="ltr">QPSK</bdi></p>
+</div>
+<div class="contributors">
+<p class="contributors-title">اعضای گروه</p>
+<ul id="members"><li><span>رومینا بابائی</span><bdi class="student-id" dir="ltr" lang="en">402111259</bdi></li><li><span>سیدمحمدمهدی موسوی</span><bdi class="student-id" dir="ltr" lang="en">402111272</bdi></li></ul>
+</div>
+</section>
+<div class="report-layout">
+<aside aria-label="فهرست" class="outline">
+<nav aria-label="فهرست پیش‌گزارش" class="outline-card">
+<h2><a href="#task-1">تکلیف ۱</a></h2>
+<ol id="section-links">
+<li><a href="#constellations"><span class="outline-number">۰۱</span><span>صورت‌فلکی</span></a></li>
+<li><a href="#receivers"><span class="outline-number">۰۲</span><span>ساختار گیرنده</span></a></li>
+<li><a href="#noise"><span class="outline-number">۰۳</span><span>مقاومت در برابر نویز</span></a></li>
+<li><a href="#conclusion"><span aria-hidden="true" class="outline-number">✓</span><span>نتیجه‌گیری</span></a></li>
+</ol>
+</nav>
+</aside>
+<article aria-label="متن پیش‌گزارش آزمایش پنجم" class="report" id="report">
+<section aria-labelledby="heading-1" class="report-section" id="task-1">
+<h2 id="heading-1">تکلیف ۱ ـ خلاصهٔ یک‌صفحه‌ای</h2>
+<h3 class="task-title">مقایسهٔ مدولاسیون‌های <bdi dir="ltr">ASK</bdi> و <bdi dir="ltr">BPSK</bdi></h3>
+<p>مدولاسیون‌های <bdi dir="ltr">ASK</bdi> و <bdi dir="ltr">BPSK</bdi> از روش‌های پایهٔ مدولاسیون دیجیتال دودویی هستند که در هر بازهٔ نماد، یک بیت اطلاعات منتقل می‌کنند. در روش <bdi dir="ltr">ASK</bdi> اطلاعات از طریق تغییر دامنهٔ سیگنال حامل و در روش <bdi dir="ltr">BPSK</bdi> از طریق تغییر فاز آن منتقل می‌شود. این تفاوت، مستقیماً بر هندسهٔ صورت‌فلکی، ساختار گیرنده و عملکرد سیستم در حضور نویز تأثیر می‌گذارد. در این مقایسه، مطابق دستور کار آزمایش، مدولاسیون <bdi dir="ltr">ASK</bdi> از نوع روشن–خاموش (<bdi dir="ltr">OOK</bdi>) در نظر گرفته شده است.</p>
+<section aria-labelledby="heading-constellations" id="constellations">
+<h3 id="heading-constellations">۱. مقایسهٔ صورت‌فلکی</h3>
+<p>در مدولاسیون <bdi dir="ltr">ASK</bdi> روشن–خاموش، بیت صفر با عدم ارسال سیگنال و بیت یک با ارسال سیگنالی با دامنهٔ مشخص نمایش داده می‌شود. بنابراین، دو نقطهٔ صورت‌فلکی روی محور حقیقی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>، یکی در مبدأ و دیگری در قسمت مثبت محور، قرار دارند. در مقابل، در مدولاسیون <bdi dir="ltr">BPSK</bdi> دو نماد دارای دامنهٔ یکسان و اختلاف فاز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> هستند و به‌صورت دو نقطهٔ متقارن نسبت به مبدأ نمایش داده می‌شوند.</p>
+<p>با فرض هم‌احتمال بودن بیت‌های صفر و یک و یکسان بودن انرژی متوسط هر بیت <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>b</mi></msub><annotation encoding="application/x-tex">E_b</annotation></semantics></math>، مختصات نقاط صورت‌فلکی و فاصلهٔ اقلیدسی میان آن‌ها به‌صورت زیر است.</p>
+<div class="table-scroll">
+<table aria-label="مقایسهٔ صورت‌فلکی دو مدولاسیون در انرژی متوسط یکسان">
+<thead><tr><th scope="col">ویژگی</th><th dir="ltr" scope="col"><bdi dir="ltr">ASK</bdi> (<bdi dir="ltr">OOK</bdi>)</th><th dir="ltr" scope="col"><bdi dir="ltr">BPSK</bdi></th></tr></thead>
+<tbody>
+<tr><th scope="row">پارامتر حامل اطلاعات</th><td>دامنه</td><td>فاز</td></tr>
+<tr><th scope="row">نماد متناظر با بیت صفر</th><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt{E_b}</annotation></semantics></math></td></tr>
+<tr><th scope="row">نماد متناظر با بیت یک</th><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{2E_b}</annotation></semantics></math></td><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">+\sqrt{E_b}</annotation></semantics></math></td></tr>
+<tr><th scope="row">فاصلهٔ نقاط صورت‌فلکی</th><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{2E_b}</annotation></semantics></math></td><td><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt{E_b}</annotation></semantics></math></td></tr>
+<tr><th scope="row">تقارن نسبت به مبدأ</th><td>ندارد</td><td>دارد</td></tr>
+</tbody>
+</table>
+</div>
+<p>در نتیجه، در انرژی متوسط برابر، فاصلهٔ نقاط صورت‌فلکی <bdi dir="ltr">BPSK</bdi> به‌اندازهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math> برابر <bdi dir="ltr">ASK</bdi> است. این ویژگی باعث می‌شود تشخیص نمادهای <bdi dir="ltr">BPSK</bdi> در حضور نویز با احتمال خطای کمتری انجام شود.</p>
+</section>
+<section aria-labelledby="heading-receivers" id="receivers">
+<h3 id="heading-receivers">۲. مقایسهٔ ساختار گیرنده</h3>
+<p>در مدولاسیون <bdi dir="ltr">ASK</bdi>، آشکارسازی به دو روش همدوس و غیرهمدوس امکان‌پذیر است.</p>
+<p>در <strong>آشکارسازی همدوس</strong>، پس از هم‌فازسازی با حامل، عبور سیگنال از فیلتر منطبق و نمونه‌برداری در لحظهٔ مناسب، مؤلفهٔ حقیقی نمونهٔ دریافتی با یک آستانه مقایسه می‌شود. اگر دامنهٔ نماد روشن در خروجی فیلتر منطبق <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> باشد، آستانهٔ بهینه برای بیت‌های هم‌احتمال برابر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A/2</annotation></semantics></math> خواهد بود. ازاین‌رو، تغییر سطح سیگنال دریافتی می‌تواند باعث نامناسب شدن آستانه و افزایش احتمال خطا شود.</p>
+<p>در <strong>آشکارسازی غیرهمدوس یا آشکارسازی پوش</strong>، تصمیم‌گیری بر اساس اندازهٔ نمونهٔ مختلط دریافتی انجام می‌شود.</p>
+<span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>r</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>=</mo><msqrt><mrow><msubsup><mi>I</mi><mi>k</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Q</mi><mi>k</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">|r_k|=\sqrt{I_k^2+Q_k^2}</annotation></semantics></math></span>
+<p>این روش به دانستن فاز حامل نیاز ندارد و ساختار گیرنده را ساده‌تر می‌کند، اما در حضور نویز نسبت به آشکارسازی همدوس عملکرد ضعیف‌تری دارد.</p>
+<p>در گیرندهٔ <strong><bdi dir="ltr">BPSK</bdi></strong>، پس از جبران فاز حامل، فیلتر منطبق و نمونه‌برداری در زمان مناسب، تصمیم‌گیری بر اساس علامت مؤلفهٔ حقیقی نمونه انجام می‌شود.</p>
+<span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>Re</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>r</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>Re</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>r</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\hat{b}_k=\begin{cases}1 &amp; \operatorname{Re}(r_k)\geq 0\\0 &amp; \operatorname{Re}(r_k)&lt;0\end{cases}</annotation></semantics></math></span>
+<p>به دلیل تقارن صورت‌فلکی، آستانهٔ تصمیم‌گیری همواره صفر است و تغییر بهرهٔ مثبت کانال محل آن را تغییر نمی‌دهد. بااین‌حال، گیرندهٔ <bdi dir="ltr">BPSK</bdi> به تنظیم صحیح فاز حامل وابسته است و ابهام فاز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> می‌تواند موجب وارونگی تمام بیت‌های دریافتی شود. برای رفع این ابهام می‌توان از کدگذاری تفاضلی استفاده کرد.</p>
+</section>
+<section aria-labelledby="heading-noise" id="noise">
+<h3 id="heading-noise">۳. مقایسهٔ مقاومت در برابر نویز</h3>
+<p>در کانال نویز سفید گوسی جمع‌شونده (<bdi dir="ltr">AWGN</bdi>)، با فرض هم‌زمان‌سازی ایده‌آل و ارسال بیت‌های هم‌احتمال، احتمال خطای بیت برای این روش‌ها مطابق روابط زیر است.</p>
+<div class="error-rates">
+<div><strong><bdi dir="ltr">BPSK</bdi> همدوس</strong> <span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>b</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msubsup><mo>=</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><msqrt><mfrac><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow><msub><mi>N</mi><mn>0</mn></msub></mfrac></msqrt><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_b^{\mathrm{BPSK}}=Q\left(\sqrt{\frac{2E_b}{N_0}}\right)</annotation></semantics></math></span></div>
+<div><strong><bdi dir="ltr">ASK</bdi> همدوس</strong> <span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>b</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo>=</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><msqrt><mfrac><msub><mi>E</mi><mi>b</mi></msub><msub><mi>N</mi><mn>0</mn></msub></mfrac></msqrt><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_b^{\mathrm{ASK,coherent}}=Q\left(\sqrt{\frac{E_b}{N_0}}\right)</annotation></semantics></math></span></div>
+<div><span><strong><bdi dir="ltr">ASK</bdi> با آشکارسازی پوش</strong>، مطابق تقریب ارائه‌شده در جزوهٔ مبانی نظری آزمایش</span> <span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>b</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><mfrac><msub><mi>E</mi><mi>b</mi></msub><mrow><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_b^{\mathrm{ASK,envelope}}\approx \frac{1}{2}\exp\left(-\frac{E_b}{2N_0}\right)</annotation></semantics></math></span></div>
+</div>
+<p>در این روابط، <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N_0/2</annotation></semantics></math> چگالی طیفی توان دوطرفهٔ نویز و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>⋅</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(\cdot)</annotation></semantics></math> تابع احتمال دُم توزیع نرمال استاندارد است.</p>
+<p>از مقایسهٔ روابط مشخص می‌شود که برای دستیابی به احتمال خطای یکسان، <bdi dir="ltr">ASK</bdi> همدوس به دو برابر انرژی بیت موردنیاز <bdi dir="ltr">BPSK</bdi> احتیاج دارد. این اختلاف در مقیاس دسی‌بل برابر است با</p>
+<span class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mn>3.01</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}(2)\approx 3.01\,\mathrm{dB}</annotation></semantics></math></span>
+<p>برای مثال، در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>b</mi></msub><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">E_b/N_0=8\,\mathrm{dB}</annotation></semantics></math>، احتمال خطای بیت <bdi dir="ltr">BPSK</bdi> تقریباً <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.91</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.91\times 10^{-4}</annotation></semantics></math> و احتمال خطای <bdi dir="ltr">ASK</bdi> همدوس تقریباً <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.00\times 10^{-3}</annotation></semantics></math> است. بنابراین، در این نقطه، احتمال خطای <bdi dir="ltr">ASK</bdi> همدوس حدود ۳۱ برابر <bdi dir="ltr">BPSK</bdi> است.</p>
+</section>
+<section aria-labelledby="heading-conclusion" class="report-closing" id="conclusion">
+<h3 id="heading-conclusion">نتیجه‌گیری</h3>
+<p>مدولاسیون <bdi dir="ltr">ASK</bdi> به دلیل امکان آشکارسازی پوش، برای کاربردهایی که سادگی گیرنده و کاهش پیچیدگی سخت‌افزاری اهمیت دارد، مناسب است. در مقابل، <bdi dir="ltr">BPSK</bdi> به دلیل فاصلهٔ بیشتر نقاط صورت‌فلکی، آستانهٔ تصمیم‌گیری مستقل از دامنه و برتری تقریباً ۳ دسی‌بلی در برابر نویز، برای سیستم‌هایی که قابلیت اطمینان بالاتر و بهره‌وری انرژی اهمیت دارد، انتخاب مناسب‌تری است. هزینهٔ این برتری، نیاز به هم‌زمان‌سازی دقیق‌تر فاز حامل است.</p>
+</section>
+<details class="references">
+<summary>منابع تکلیف ۱</summary>
+<ul>
+<li>آزمایشگاه رادیو نرم‌افزار، دانشگاه صنعتی شریف، «مبانی نظری آزمایش ۵»، شکل ۱ و روابط ۲ تا ۴.</li>
+<li><a dir="ltr" href="https://vtechworks.lib.vt.edu/server/api/core/bitstreams/36d465d2-3e75-4217-bc36-a517f1cf6809/content#page=148" lang="en">Radio Systems Engineering, §6.7 — Demodulation of BPSK and OOK</a></li>
+<li><a dir="ltr" href="https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/bcfc709f4d26465b45c0b42615b82b2b_ch4new.pdf#page=20" lang="en">MIT OpenCourseWare, Receivers, Antennas, and Signals, §4.4</a></li>
+</ul>
+</details>
+</section>
+</article>
+</div>
+</main>
+<footer class="frame site-footer">
+<span>آزمایشگاه رادیوی نرم‌افزار <span aria-hidden="true" class="footer-separator">·</span> آزمایش پنجم</span>
+<a href="#top">بازگشت به بالا <span aria-hidden="true">↑</span></a>
+</footer>
+</div></body>
+</html>

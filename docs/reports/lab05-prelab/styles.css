@@ -1,0 +1,77 @@
+/* Use the pre-lab reading sheet and the shared SDR report palette. */
+.original-report .report-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+.original-report .site-footer.frame { padding: 20px 24px; border-radius: 8px; margin-block: 40px 24px; }
+.original-report .outline-card h2 a { display: block; padding: 0; color: inherit; font: inherit; }
+.original-report .pdf-link, .references summary { cursor: pointer; }
+.original-report .task-title { margin-top: 0; color: var(--report-accent-ink); }
+.report-section { padding-block: 0; }
+.report .equation { border-radius: 6px; padding: .75em; font-size: 1.12rem; }
+.report math { font-family: "Latin Modern Math", "Cambria Math", "STIX Two Math", math; }
+.report math[display="inline"] { white-space: nowrap; }
+.report .table-scroll { margin-block: 1.2em; }
+.report table { min-width: 0; table-layout: fixed; }
+.report tr > :first-child { text-align: start; width: 40%; }
+.report tbody th { font-weight: 400; }
+.error-rates { border-block: 1px solid var(--hub-line); margin-block: 1rem; }
+.error-rates > div { display: grid; grid-template-columns: 1fr minmax(52%, 280px); align-items: center; gap: 12px; padding-block: 10px; }
+.error-rates > div + div { border-block-start: 1px solid var(--hub-line); }
+.error-rates .equation { margin: 0; }
+.report .report-closing { margin-top: 1.6rem; border-inline-start: 3px solid var(--hub-teal); padding: 15px 20px; }
+.report-closing h3, .report-closing p:last-child { margin: 0; }
+.references { margin-top: 1.5rem; color: var(--hub-muted); font-size: .9rem; }
+.references summary { font-weight: bold; color: var(--report-accent-ink); }
+.references ul { margin-bottom: 0; padding-inline-start: 1.4em; }
+.references a { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .original-report .report-layout { display: block; }
+}
+@media (max-width: 680px) {
+  .error-rates > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .report .equation { padding: .7em .25em; font-size: 1rem; }
+  .report td, .report th { padding: 7px 3px; }
+  .report table { line-height: 1.6; }
+  .report .report-closing { padding: 12px; }
+  .original-report .outline-card ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 410px) {
+  .original-report .brand img { display: none; }
+  .original-report .contributors li { gap: 4px; font-size: .9rem; flex-wrap: wrap; }
+  .original-report .contributors { padding-inline: 10px; }
+  .original-report .outline-card a { gap: 2px; font-size: .81rem; }
+  .original-report .pdf-link { padding-inline: 7px; }
+  .original-report .site-footer.frame { flex-wrap: wrap; padding: 15px; gap: 5px; }
+  .report .equation { font-size: .93rem; }
+}
+@media screen and (max-width: 480px) {
+  body[data-report] .original-report .cover h1 { font-size: clamp(1.4rem, 7.25vw, 2.05rem)!important; }
+}
+@page { size: A4; margin: 10mm 10mm; }
+@media print {
+  html:root { font-size: 9pt; background: white; }
+  body[data-report] .original-report { color: var(--hub-ink); line-height: 1.55; }
+  body[data-report] .original-report .frame { width: 100%; inline-size: 100%; }
+  .original-report :is(.outline,.cover-kicker,.contributors-title,.references) { display: none; }
+  body[data-report] .original-report .cover { display: flex; justify-content: space-between; gap: 5mm; padding: 0 0 1mm; margin: 0 0 1.5mm; border: 0; border-bottom: 1pt solid var(--hub-teal); border-radius: 0; box-shadow: none; }
+  body[data-report] .original-report .cover h1 { font-size: 12pt!important; margin: 0; }
+  body[data-report] .original-report .contributors { padding: 0; border: 0; background: white; }
+  body[data-report] .original-report .contributors li { gap: 5mm; font-size: 9pt; padding: 0; border: 0; }
+  body[data-report] .original-report .report-layout { display: block; }
+  body[data-report] .original-report .report { padding: 0; border: 0; }
+  body[data-report] .original-report h2 { display: inline; font-size: 11pt!important; margin-inline-end: 4mm; }
+  body[data-report] .original-report h3 { margin: 1mm 0 .25mm; font-size: 10pt!important; }
+  .report .task-title { display: inline; }
+  body[data-report] .original-report p { font-size: 9pt!important; line-height: 1.46!important; margin: .4mm 0; }
+  body[data-report] .original-report :is(table,th,td) { font-size: 9pt!important; line-height: 1.4; padding: .28mm 2mm; }
+  .report .table-scroll { margin: 1mm 0; }
+  .report .equation { font-size: 10pt; background: none; margin: 0; padding: .4mm 0; overflow: visible; }
+  .error-rates { display: grid; grid-template-columns: 1fr 1fr 1.35fr; margin: 1mm 0; align-items: start; }
+  .error-rates > div { display: block; font-size: 8.5pt; text-align: center; padding: .7mm; }
+  .error-rates > div + div { border: 0; border-inline-start: 1px solid var(--hub-line); }
+  .error-rates .equation { font-size: 9.5pt; }
+  #receivers > .equation { float: left; width: 25%; margin: 0 3mm 1mm 0; padding: 1mm 0; }
+  #receivers > .equation + p { min-height: 8mm; }
+  #receivers > .equation + p + p { clear: both; }
+  #noise p:has(+ .equation) { display: inline; }
+  #noise > .equation { display: inline-block; vertical-align: middle; padding: 0 1mm; }
+  .report .report-closing { margin-top: 1.5mm; padding: 0 2.5mm; }
+}

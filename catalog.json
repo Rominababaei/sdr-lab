@@ -6,6 +6,6 @@
     {"number": 3, "part": 1, "keywords": "سوم بخش اول آزمایش 3 بخش 1", "icon": "wave", "documents": [{"id": "lab03-part1-prelab", "type": "prelab", "label": "پیش‌گزارش", "pending": true}, {"id": "lab03-part1-report", "type": "report", "label": "گزارش آزمایش", "pending": true}]},
     {"number": 3, "part": 2, "keywords": "سوم بخش دوم آزمایش 3 بخش 2", "icon": "wave", "documents": [{"id": "lab03-part2-prelab", "type": "prelab", "label": "پیش‌گزارش", "pending": true}, {"id": "lab03-part2-report", "type": "report", "label": "گزارش آزمایش", "pending": true}]},
     {"number": 4, "keywords": "چهارم آزمایش 4", "icon": "scope", "documents": [{"id": "lab04-prelab", "type": "prelab", "label": "پیش‌گزارش", "pending": true}, {"id": "lab04-report", "type": "report", "label": "گزارش آزمایش", "pending": true}]},
-    {"number": 5, "keywords": "پنجم آزمایش 5", "icon": "signal", "documents": [{"id": "lab05-prelab", "type": "prelab", "label": "پیش‌گزارش", "pending": true}]}
+    {"number": 5, "title": "ارسال و دریافت ASK\u200f، BPSK و QPSK", "topic": "مقایسهٔ صورت‌فلکی، گیرنده و احتمال خطا", "keywords": "پنجم آزمایش 5 مدولاسیون OOK PSK BER نویز", "icon": "signal", "documents": [{"id": "lab05-prelab", "type": "prelab", "label": "پیش‌گزارش", "pdf": null}]}
   ]
 }
