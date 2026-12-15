@@ -78,6 +78,12 @@
 <li><a href="#q3-error"><span class="outline-number">۰۲</span><span>خطا پس از افت</span></a></li>
 <li><a href="#q3-bpsk"><span class="outline-number">۰۳</span><span>آستانه در <bdi dir="ltr">BPSK</bdi></span></a></li>
 </ol>
+<a class="question-link" href="#task-2-q4">سؤال ۴ ـ کدگذاری تفاضلی</a>
+<ol>
+<li><a href="#q4-encoding"><span class="outline-number">۰۱</span><span>کدگذاری رشته</span></a></li>
+<li><a href="#q4-inversion"><span class="outline-number">۰۲</span><span>وارونگی همهٔ بیت‌ها</span></a></li>
+<li><a href="#q4-single-error"><span class="outline-number">۰۳</span><span>خطای یک بیت</span></a></li>
+</ol>
 </nav>
 </aside>
 <article aria-label="متن پیش‌گزارش آزمایش پنجم" class="report-sheets" id="report">
@@ -474,6 +480,61 @@
 <section class="report-closing" id="q3-bpsk">
 <h4>۳. چرا <bdi dir="ltr">BPSK</bdi> این مشکل را ندارد؟</h4>
 <p>دو نماد <bdi dir="ltr">BPSK</bdi> در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt{E_b}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">+\sqrt{E_b}</annotation></semantics></math> قرار دارند. وقتی دامنهٔ هر دو با ضریب مثبت <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> کم شود، نقطهٔ میانی آن‌ها همچنان صفر است و <strong>آستانهٔ صفر بهینه می‌ماند.</strong> افت سیگنال در <bdi dir="ltr">BPSK</bdi> هم احتمال خطا را بالا می‌برد، چون هر دو نماد به مرز تصمیم نزدیک‌تر می‌شوند. آستانه برای این افت دامنه به تنظیم دوباره نیاز ندارد.</p>
+</section>
+</section>
+<section id="task-2-q4" aria-labelledby="question-4">
+<h3 class="task-title" id="question-4">سؤال ۴ ـ کدگذاری تفاضلی</h3>
+<p class="question-text"><strong>صورت سؤال</strong> &nbsp;رشتهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1,1,0,0,1)</annotation></semantics></math> را با رابطهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">d_k=d_{k-1}\oplus b_k</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_0=0</annotation></semantics></math> کد کنید. نشان دهید اگر همهٔ نمادهای کدشده وارونه دریافت شوند، بیت‌های اصلی به‌درستی بازیابی می‌شوند. همچنین نشان دهید خطا در یک نماد کدشده چگونه دو بیت خروجی را تغییر می‌دهد.</p>
+
+<section id="q4-encoding">
+<h4>۱. کدگذاری رشته</h4>
+<p>از <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_0=0</annotation></semantics></math> شروع می‌کنیم و در هر مرحله <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">d_k=d_{k-1}\oplus b_k</annotation></semantics></math> را حساب می‌کنیم. یعنی بیت ورودیِ ۱ مقدار قبلی را وارونه می‌کند و بیت ورودیِ ۰ آن را حفظ می‌کند.</p>
+<div class="table-scroll">
+<table dir="ltr" aria-label="بیت‌های ورودی و بیت‌های کدشده به‌ترتیب از چپ به راست">
+<thead>
+<tr><th scope="col">گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th><th scope="col">۱</th><th scope="col">۲</th><th scope="col">۳</th><th scope="col">۴</th><th scope="col">۵</th><th scope="col">۶</th><th scope="col">۷</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" dir="rtl">بیت ورودی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>k</mi></msub><annotation encoding="application/x-tex">b_k</annotation></semantics></math></th><td>۱</td><td>۰</td><td>۱</td><td>۱</td><td>۰</td><td>۰</td><td>۱</td></tr>
+<tr class="highlight"><th scope="row" dir="rtl">بیت کدشده <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>k</mi></msub><annotation encoding="application/x-tex">d_k</annotation></semantics></math></th><td>۱</td><td>۱</td><td>۰</td><td>۱</td><td>۱</td><td>۱</td><td>۰</td></tr>
+</tbody>
+</table>
+</div>
+<p>بنابراین رشتهٔ کدشده برابر است با</p>
+<div class="equation result" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(d_1,\ldots,d_7)=(1,1,0,1,1,1,0)</annotation></semantics></math></div>
+</section>
+
+<section id="q4-inversion">
+<h4>۲. وارونگی همهٔ بیت‌های کدشده</h4>
+<p>گیرنده هر بیت را از <bdi dir="ltr">XOR</bdi> دو بیت کدشدهٔ متوالی به دست می‌آورد. اگر همهٔ بیت‌های کدشده، از جمله نماد مرجع <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>0</mn></msub><annotation encoding="application/x-tex">d_0</annotation></semantics></math>، وارونه دریافت شوند، آنگاه <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mo>⊕</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hat d_k=d_k\oplus1</annotation></semantics></math> و داریم</p>
+<div class="equation steps" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\hat b_k=\hat d_{k-1}\oplus\hat d_k</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊕</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>k</mi></msub><mo>⊕</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">=(d_{k-1}\oplus1)\oplus(d_k\oplus1)</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">=d_{k-1}\oplus d_k=b_k</annotation></semantics></math>
+</div>
+<p>در این مثال، مرجع دریافتی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hat d_0=1</annotation></semantics></math> است. رشتهٔ دریافتی و خروجی دیکدکننده به‌صورت زیر هستند.</p>
+<div class="equation steps result" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\hat d_1,\ldots,\hat d_7)=(0,0,1,0,0,0,1)</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\hat b_1,\ldots,\hat b_7)=(1,0,1,1,0,0,1)</annotation></semantics></math>
+</div>
+<p>اگر گیرنده به‌جای نماد مرجع دریافتی، برای <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\hat d_0</annotation></semantics></math> صفرِ ثابت بگذارد، بیت اول اشتباه می‌شود و بقیه درست بازیابی می‌شوند.</p>
+</section>
+
+<section id="q4-single-error">
+<h4>۳. خطا در یک بیت کدشده</h4>
+<p>اگر فقط <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>j</mi></msub><annotation encoding="application/x-tex">d_j</annotation></semantics></math> وارونه دریافت شود، خطا به دو بیت خروجی منتقل می‌شود. دلیلش این است که <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\hat d_j</annotation></semantics></math> در هر دو رابطهٔ زیر به کار می‌رود.</p>
+<div class="equation pair" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\hat b_j=\hat d_{j-1}\oplus\hat d_j</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>b</mi><mo accent="true">̂</mo></mover><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><mo>⊕</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\hat b_{j+1}=\hat d_j\oplus\hat d_{j+1}</annotation></semantics></math>
+</div>
+<p>در هر دو محاسبه دقیقاً یکی از ورودی‌های <bdi dir="ltr">XOR</bdi> وارونه شده است. مثلاً اگر فقط <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>4</mn></msub><annotation encoding="application/x-tex">d_4</annotation></semantics></math> از ۱ به ۰ تغییر کند، رشتهٔ دریافتی و خروجی دیکدکننده به‌صورت زیر خواهند بود.</p>
+<div class="equation steps result" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mover><mi>d</mi><mo accent="true">̂</mo></mover><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\hat d_1,\ldots,\hat d_7)=(1,1,0,0,1,1,0)</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>b</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><munder><munder><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">4, 5</mtext></munder><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat b=(1,0,1,\underbrace{0,1}_{\text{4, 5}},0,1)</annotation></semantics></math>
+</div>
+<div class="report-closing">
+<p>در این مثال فقط بیت‌های <strong>۴ و ۵</strong> خراب می‌شوند. اگر خطا در آخرین نماد رشته رخ دهد، فقط یک بیت خروجی در همان رشته تحت تأثیر قرار می‌گیرد.</p>
+</div>
 </section>
 </section>
 </section>
