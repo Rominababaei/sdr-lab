@@ -10,7 +10,7 @@
 <title>پیش‌گزارش آزمایش پنجم | آزمایشگاه رادیوی نرم‌افزار</title>
 <link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../lab02-prelab/styles.css" rel="stylesheet"/>
-<link href="./styles.css?v=97d2837bb63e" rel="stylesheet"/>
+<link href="./styles.css?v=5cf67384fabe" rel="stylesheet"/>
 <script defer="" src="./report.js?v=51d2c50aaa9d"></script>
 <link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script></head>
 <body data-report="lab05-prelab" id="top"><header class="hub-header" data-hub-shell="">
@@ -64,6 +64,13 @@
 <li><a href="#q1-plot"><span class="outline-number">۰۶</span><span>نمودار و جدول</span></a></li>
 <li><a href="#q1-analysis"><span class="outline-number">۰۷</span><span>تحلیل نتایج</span></a></li>
 <li><a href="#q1-conclusion"><span class="outline-number">۰۸</span><span>نتیجه‌گیری</span></a></li>
+</ol>
+<a class="question-link" href="#task-2-q2">سؤال ۲ ـ فاصلهٔ نقاط</a>
+<ol>
+<li><a href="#q2-ask"><span class="outline-number">۰۱</span><span>فاصله در <bdi dir="ltr">ASK</bdi></span></a></li>
+<li><a href="#q2-bpsk"><span class="outline-number">۰۲</span><span>فاصله در <bdi dir="ltr">BPSK</bdi></span></a></li>
+<li><a href="#q2-gap"><span class="outline-number">۰۳</span><span>اختلاف ۳ دسی‌بل</span></a></li>
+<li><a href="#q2-conclusion"><span class="outline-number">۰۴</span><span>نتیجه‌گیری</span></a></li>
 </ol>
 </nav>
 </aside>
@@ -367,6 +374,64 @@
 <summary>منبع سؤال ۱</summary>
 <ul><li>آزمایشگاه رادیو نرم‌افزار، دانشگاه صنعتی شریف، «مبانی نظری آزمایش ۵»، صفحهٔ ۲، بخش گیرنده و احتمال خطا، روابط (۲) و (۳).</li></ul>
 </details>
+</section>
+<section aria-labelledby="question-2" id="task-2-q2">
+<h3 class="task-title" id="question-2">سؤال ۲ ـ فاصلهٔ نقاط صورت‌فلکی</h3>
+<p class="question-text"><strong>صورت سؤال</strong>  با مقایسهٔ فاصلهٔ دو نقطهٔ صورت‌فلکی در انرژی میانگین برابر، توضیح دهید اختلاف <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{dB}</annotation></semantics></math> از کجا می‌آید.</p>
+<section id="q2-ask">
+<h4>۱. فاصلهٔ نقاط صورت‌فلکی در <bdi dir="ltr">ASK</bdi></h4>
+<p>در مدولاسیون <bdi dir="ltr">ASK</bdi> روشن–خاموش (<bdi dir="ltr">OOK</bdi>)، بیت صفر با عدم ارسال سیگنال و بیت یک با ارسال سیگنالی با دامنهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> نمایش داده می‌شود. بنابراین مختصات دو نقطهٔ صورت‌فلکی برابر است با</p>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">s_0=0,\qquad s_1=A</annotation></semantics></math></div>
+<p>با فرض هم‌احتمال بودن بیت‌های صفر و یک، انرژی متوسط هر بیت برابر است با</p>
+<div class="equation steps" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>b</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E_b=\frac{1}{2}(0)^2+\frac{1}{2}A^2</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">A=\sqrt{2E_b}</annotation></semantics></math>
+</div>
+<p>بنابراین فاصلهٔ اقلیدسی دو نقطهٔ صورت‌فلکی <bdi dir="ltr">ASK</bdi> به‌صورت زیر به دست می‌آید.</p>
+<div class="equation steps result" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo form="postfix" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">d_{\mathrm{ASK}}=|s_1-s_0|</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><mo>=</mo><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">d_{\mathrm{ASK}}=\sqrt{2E_b}</annotation></semantics></math>
+</div>
+</section>
+<section id="q2-bpsk">
+<h4>۲. فاصلهٔ نقاط صورت‌فلکی در <bdi dir="ltr">BPSK</bdi></h4>
+<p>در مدولاسیون <bdi dir="ltr">BPSK</bdi>، دو نماد دارای دامنهٔ یکسان و اختلاف فاز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> هستند. ازآنجاکه انرژی هر دو نماد برابر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>b</mi></msub><annotation encoding="application/x-tex">E_b</annotation></semantics></math> است، مختصات آن‌ها در فضای سیگنال عبارت‌اند از</p>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mi>+</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">s_0=-\sqrt{E_b},\qquad s_1=+\sqrt{E_b}</annotation></semantics></math></div>
+<p>در نتیجه فاصلهٔ اقلیدسی دو نقطه برابر است با</p>
+<div class="equation steps result" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">|</mo><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt><mo>−</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">d_{\mathrm{BPSK}}=\left|\sqrt{E_b}-(-\sqrt{E_b})\right|</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><mo>=</mo><mn>2</mn><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">d_{\mathrm{BPSK}}=2\sqrt{E_b}</annotation></semantics></math>
+</div>
+</section>
+<section id="q2-gap">
+<h4>۳. مقایسهٔ فاصله‌ها و منشأ اختلاف ۳ دسی‌بل</h4>
+<p>در انرژی متوسط برابر، نسبت فاصلهٔ نقاط صورت‌فلکی دو مدولاسیون برابر است با</p>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>d</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><msub><mi>d</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msqrt><msub><mi>E</mi><mi>b</mi></msub></msqrt></mrow><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mi>b</mi></msub></mrow></msqrt></mfrac><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\frac{d_{\mathrm{BPSK}}}{d_{\mathrm{ASK}}}=\frac{2\sqrt{E_b}}{\sqrt{2E_b}}=\sqrt{2}</annotation></semantics></math></div>
+<p>بنابراین فاصلهٔ نقاط صورت‌فلکی <bdi dir="ltr">BPSK</bdi> به‌اندازهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math> برابر <bdi dir="ltr">ASK</bdi> است.</p>
+<p>در کانال <bdi dir="ltr">AWGN</bdi>، برای دو نماد هم‌احتمال با آشکارسازی همدوس بهینه، احتمال خطا برحسب فاصلهٔ اقلیدسی دو نماد به‌صورت زیر بیان می‌شود.</p>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mi>d</mi><msqrt><mrow><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow></msqrt></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_e=Q\left(\frac{d}{\sqrt{2N_0}}\right)</annotation></semantics></math></div>
+<p>در نتیجه، هرچه فاصلهٔ نقاط صورت‌فلکی بیشتر باشد، احتمال عبور نمونهٔ دریافتی از مرز تصمیم‌گیری کمتر خواهد بود.</p>
+<p>برای دستیابی به احتمال خطای یکسان در شرایط نویز یکسان، فاصلهٔ نقاط صورت‌فلکی دو مدولاسیون باید برابر باشد. بنابراین</p>
+<div class="equation steps" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub><mo>=</mo><msub><mi>d</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></msub></mrow><annotation encoding="application/x-tex">d_{\mathrm{ASK}}=d_{\mathrm{BPSK}}</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2E_{b,\mathrm{ASK}}}=2\sqrt{E_{b,\mathrm{BPSK}}}</annotation></semantics></math>
+</div>
+<p>با به توان دو رساندن طرفین داریم</p>
+<div class="equation steps" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub><mo>=</mo><mn>4</mn><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">2E_{b,\mathrm{ASK}}=4E_{b,\mathrm{BPSK}}</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">E_{b,\mathrm{ASK}}=2E_{b,\mathrm{BPSK}}</annotation></semantics></math>
+</div>
+<p>با تبدیل نسبت انرژی‌ها به مقیاس دسی‌بل، اختلاف موردنظر به دست می‌آید.</p>
+<div class="equation steps result" dir="ltr">
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub><msub><mi>E</mi><mrow><mi>b</mi><mo>,</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{dB}}=10\log_{10}\left(\frac{E_{b,\mathrm{ASK}}}{E_{b,\mathrm{BPSK}}}\right)</annotation></semantics></math>
+<math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mn>3.01</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{dB}}=10\log_{10}(2)\approx 3.01\,\mathrm{dB}</annotation></semantics></math>
+</div>
+</section>
+<section class="report-closing" id="q2-conclusion">
+<h4>۴. نتیجه‌گیری</h4>
+<p>اختلاف <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{dB}</annotation></semantics></math> میان <bdi dir="ltr">ASK</bdi> همدوس و <bdi dir="ltr">BPSK</bdi> از تفاوت هندسهٔ صورت‌فلکی آن‌ها ناشی می‌شود. در <bdi dir="ltr">BPSK</bdi> دو نماد در دو سوی مبدأ قرار دارند، درحالی‌که در <bdi dir="ltr">ASK</bdi> روشن–خاموش یکی از نمادها در مبدأ قرار دارد. این تفاوت باعث می‌شود در انرژی متوسط برابر، مجذور فاصلهٔ نقاط صورت‌فلکی <bdi dir="ltr">BPSK</bdi> دو برابر <bdi dir="ltr">ASK</bdi> باشد.</p>
+<p>بنابراین <strong>مدولاسیون <bdi dir="ltr">ASK</bdi> همدوس برای دستیابی به احتمال خطای یکسان با <bdi dir="ltr">BPSK</bdi>، به دو برابر انرژی بیت یا تقریباً ۳ دسی‌بل انرژی بیشتر نیاز دارد.</strong> این اختلاف در <a href="#q1-plot">نمودار سؤال اول</a> نیز به‌صورت جابه‌جایی افقی منحنی <bdi dir="ltr">ASK</bdi> همدوس به‌اندازهٔ تقریباً ۳ دسی‌بل به سمت راست منحنی <bdi dir="ltr">BPSK</bdi> قابل مشاهده است.</p>
+</section>
 </section>
 </section>
 </div>
