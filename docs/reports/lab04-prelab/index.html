@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="خلاصهٔ پیش‌گزارش آزمایش چهارم رادیوی نرم‌افزار دربارهٔ شکل‌دهی پالس، معیار نایکوئیست و فیلتر منطبق." name="description"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#12273b" name="theme-color"/>
+<title>پیش‌گزارش آزمایش چهارم | آزمایشگاه رادیوی نرم‌افزار</title>
+<link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../lab02-prelab/styles.css" rel="stylesheet"/>
+<link href="../lab05-prelab/styles.css?v=a78c5de30936" rel="stylesheet"/>
+<script defer="" src="../lab05-prelab/report.js?v=51d2c50aaa9d"></script>
+<link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script></head>
+<body data-report="lab04-prelab" id="top"><header class="hub-header" data-hub-shell="">
+<div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
+<nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۲</a></li><li><a aria-current="page" href="../../reports/lab04-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۴</a></li><li><a href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش ۴</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>پیش‌گزارش</span></nav><div class="original-report">
+<a class="skip-link" href="#report">رفتن به متن گزارش</a>
+<header class="masthead">
+<div class="frame masthead-inner">
+<a aria-label="آزمایشگاه رادیوی نرم‌افزار، ابتدای گزارش" class="brand" href="#top">
+<img alt="" height="38" src="../../assets/mark.svg" width="38"/>
+<span>آزمایشگاه رادیوی نرم‌افزار</span>
+</a>
+<button class="pdf-link" data-print-task="1" type="button">چاپ تکلیف ۱</button>
+</div>
+</header>
+<main class="frame">
+<section aria-labelledby="page-title" class="cover">
+<div class="cover-copy">
+<div class="cover-kicker"><span aria-hidden="true" class="kicker-line"></span> گزارش پیش‌ازجلسه</div>
+<h1 id="page-title">پیش‌گزارش آزمایش چهارم</h1>
+<p class="experiment-title">شکل‌دهی پالس و فیلتر منطبق</p>
+</div>
+<div class="contributors">
+<p class="contributors-title">اعضای گروه</p>
+<ul id="members">
+<li><span>رومینا بابائی</span><bdi class="student-id" dir="ltr" lang="en">402111259</bdi></li>
+<li><span>سیدمحمدمهدی موسوی</span><bdi class="student-id" dir="ltr" lang="en">402111272</bdi></li>
+</ul>
+</div>
+</section>
+<div class="report-layout">
+<aside aria-label="فهرست" class="outline">
+<nav aria-label="فهرست تکلیف ۱" class="outline-card">
+<h2><a href="#task-1">تکلیف ۱</a></h2>
+<a class="question-link" href="#pulse-shaping">شکل‌دهی پالس</a>
+<a class="question-link" href="#nyquist">معیار نایکوئیست</a>
+<a class="question-link" href="#matched-filter">فیلتر منطبق</a>
+</nav>
+</aside>
+<article aria-label="متن پیش‌گزارش آزمایش چهارم" class="report-sheets" id="report">
+<div class="report" data-task="1">
+<section aria-labelledby="heading-1" class="report-section" id="task-1">
+<h2 id="heading-1">تکلیف ۱ ـ خلاصهٔ یک‌صفحه‌ای</h2>
+<section aria-labelledby="pulse-shaping-title" id="pulse-shaping">
+<h3 id="pulse-shaping-title">شکل‌دهی پالس چه مشکلی را حل می‌کند؟</h3>
+<p>در <bdi dir="ltr">BPSK</bdi> هر بیت را به یکی از دو نماد <bdi dir="ltr">+1</bdi> و <bdi dir="ltr">−1</bdi> تبدیل می‌کنیم. اگر هر نماد را با یک پالس مربعی بفرستیم، لبه‌های تیز پالس باعث می‌شوند بخشی از توان سیگنال در فرکانس‌های دورتر هم پخش شود و به کانال‌های کناری نشت کند. اگر برای باریک کردن طیف فقط یک فیلتر پایین‌گذر معمولی بگذاریم، پالس در زمان کش می‌آید و ممکن است موقع خواندن یک نماد، اثر نمادهای قبلی و بعدی هم در نمونه دیده شود. به این اتفاق تداخل بین نمادها یا <bdi dir="ltr">ISI</bdi> می‌گوییم. با انتخاب شکل مناسب پالس، می‌توانیم پهنای باند را محدود کنیم و در لحظهٔ تصمیم تداخل نمادها را از بین ببریم.</p>
+</section>
+<section aria-labelledby="nyquist-title" id="nyquist">
+<h3 id="nyquist-title">معیار نایکوئیست</h3>
+<p>فرض کنیم فاصلهٔ زمانی دو نماد <bdi dir="ltr">T<sub>s</sub></bdi> باشد. طبق معیار نایکوئیست، اگر قلهٔ پاسخ کلی پالس را در زمان صفر برابر یک بگیریم، مقدار آن باید در همهٔ مضرب‌های غیرصفر <bdi dir="ltr">T<sub>s</sub></bdi> صفر باشد. یعنی وقتی گیرنده از یک نماد نمونه می‌گیرد، سهم پالس‌های همسایه در همان لحظه صفر است. بین لحظه‌های نمونه‌برداری، پالس‌ها همچنان می‌توانند روی هم بیفتند.</p>
+<p>پالس کسینوس بالارفته (<bdi dir="ltr">RC</bdi>) این شرط را دارد. ضریب رول‌آف <bdi dir="ltr">α</bdi> مشخص می‌کند گذار از بخش تخت طیف تا صفر چقدر پهن باشد. با بزرگ‌تر شدن آن، سیگنال پهنای باند بیشتری می‌گیرد، ولی دنبالهٔ پالس سریع‌تر افت می‌کند و می‌توان فیلتر را با طول کمتری پیاده کرد.</p>
+</section>
+<section aria-labelledby="matched-filter-title" id="matched-filter">
+<h3 id="matched-filter-title">چرا فیلتر را به دو نیمه تقسیم می‌کنیم؟</h3>
+<p>در فرستنده یک فیلتر ریشهٔ دوم کسینوس بالارفته (<bdi dir="ltr">RRC</bdi>) می‌گذاریم تا پالس ارسالی شکل بگیرد. در گیرنده هم یک <bdi dir="ltr">RRC</bdi> منطبق با همان پالس می‌گذاریم. وقتی کانال اعوجاج ندارد، حاصل‌ضرب پاسخ فرکانسی این دو فیلتر، پس از در نظر گرفتن تأخیر، همان پاسخ کسینوس بالارفته است. بنابراین در حالت ایده‌آل، در لحظهٔ نمونه‌برداری تداخل بین نمادها نداریم. فیلتر گیرنده یک کار دیگر هم انجام می‌دهد. در حضور نویز سفید، نسبت سیگنال به نویز را در لحظهٔ نمونه‌برداری به بیشترین مقدار ممکن می‌رساند.</p>
+</section>
+<details class="references">
+<summary>منابع تکلیف ۱</summary>
+<ul>
+<li>آزمایشگاه رادیوی نرم‌افزار دانشگاه صنعتی شریف، «مبانی نظری آزمایش ۴»، بخش مفاهیم نظری.</li>
+<li dir="ltr" lang="en">J. G. Proakis and M. Salehi, <cite>Digital Communications</cite>, 5th ed., §§ 4.2 and 9.2.</li>
+<li><a dir="ltr" href="https://www.pysdr.org/content/pulse_shaping" lang="en">Marc Lichtman, PySDR — Pulse Shaping</a></li>
+</ul>
+</details>
+</section>
+</div>
+</article>
+</div>
+</main>
+<footer class="frame site-footer">
+<span>آزمایشگاه رادیوی نرم‌افزار <span aria-hidden="true" class="footer-separator">·</span> آزمایش چهارم</span>
+<a href="#top">بازگشت به بالا <span aria-hidden="true">↑</span></a>
+</footer>
+</div></body>
+</html>
