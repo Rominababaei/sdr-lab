@@ -82,6 +82,8 @@
             <li><a href="#q4-inversion"><span class="outline-number">۰۲</span><span>وارونگی همهٔ بیت‌ها</span></a></li>
             <li><a href="#q4-single-error"><span class="outline-number">۰۳</span><span>خطای یک بیت</span></a></li>
           </ol>
+          <a class="question-link" href="#task-2-q5">سؤال ۵ ـ بودجهٔ لینک</a>
+          <a class="question-link" href="#task-2-q6">سؤال ۶ ـ آزمونگر خطا</a>
         </nav>
       </aside>
       <article id="report" class="report-sheets" aria-label="متن پیش‌گزارش آزمایش پنجم">
@@ -540,6 +542,35 @@
         <p>در این مثال فقط بیت‌های <strong>۴ و ۵</strong> خراب می‌شوند. اگر خطا در آخرین نماد رشته رخ دهد، فقط یک بیت خروجی در همان رشته تحت تأثیر قرار می‌گیرد.</p>
       </div>
     </section>
+  </section>
+  <section id="task-2-q5" aria-labelledby="question-5">
+    <h3 class="task-title" id="question-5">سؤال ۵ ـ بودجهٔ لینک</h3>
+    <p>دامنهٔ دیجیتال <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math> توان را به یک‌چهارم می‌رساند، یعنی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>−</mi><mn>6.02</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">20\log_{10}(0.5)\approx-6.02\,\mathrm{dB}</annotation></semantics></math>. با صرف‌نظر از افت کابل، توان ورودی گیرنده برابر است با</p>
+    <div class="equation steps" dir="ltr">
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">X</mi></mrow></msub><mo>=</mo><mn>7</mn><mo>−</mo><mn>70</mn><mo>−</mo><mn>6.02</mn></mrow><annotation encoding="application/x-tex">P_{\mathrm{RX}}=7-70-6.02</annotation></semantics></math>
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">X</mi></mrow></msub><mo>≈</mo><mi>−</mi><mn>69.02</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{RX}}\approx-69.02\,\mathrm{dBm}</annotation></semantics></math>
+    </div>
+    <p>در دمای اتاق، با چگالی نویز حرارتی حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>174</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">-174\,\mathrm{dBm/Hz}</annotation></semantics></math>، پهنای باند <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>135</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">135\,\mathrm{kHz}</annotation></semantics></math> و عدد نویز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">6\,\mathrm{dB}</annotation></semantics></math> داریم</p>
+    <div class="equation steps" dir="ltr">
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>N</mi></msub><mo>=</mo><mi>−</mi><mn>174</mn><mo>+</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>135000</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">P_N=-174+10\log_{10}(135000)+6</annotation></semantics></math>
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>N</mi></msub><mo>≈</mo><mi>−</mi><mn>116.70</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">P_N\approx-116.70\,\mathrm{dBm}</annotation></semantics></math>
+    </div>
+    <div class="equation result" dir="ltr">
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">X</mi></mrow></msub><mo>−</mo><msub><mi>P</mi><mi>N</mi></msub><mo>≈</mo><mn>47.68</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SNR}=P_{\mathrm{RX}}-P_N\approx47.68\,\mathrm{dB}</annotation></semantics></math>
+    </div>
+    <p>در این نسبت بالا، خطای ناشی از نویز حرارتی در تعداد بیت محدود آزمایش به‌ندرت دیده می‌شود. نویز تزریقی نسبت سیگنال به نویز را به‌طور کنترل‌شده پایین می‌آورد تا بتوانیم نرخ خطای بیت را اندازه بگیریم.</p>
+  </section>
+
+  <section id="task-2-q6" aria-labelledby="question-6">
+    <h3 class="task-title" id="question-6">سؤال ۶ ـ آزمونگر خطا</h3>
+    <p>در وادرهم‌ساز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>14</mn></mrow></msub><mo>⊕</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>15</mn></mrow></msub></mrow><annotation encoding="application/x-tex">y_k=x_k\oplus x_{k-14}\oplus x_{k-15}</annotation></semantics></math>، اگر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e_k=1</annotation></semantics></math> نشان‌دهندهٔ وارونگی بیت ورودی در گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> باشد، تغییر خروجی برابر است با</p>
+    <div class="equation result" dir="ltr">
+      <math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>⊕</mo><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><msub><mi>e</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>e</mi><mrow><mi>k</mi><mo>−</mo><mn>14</mn></mrow></msub><mo>⊕</mo><msub><mi>e</mi><mrow><mi>k</mi><mo>−</mo><mn>15</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\hat y_k\oplus y_k=e_k\oplus e_{k-14}\oplus e_{k-15}</annotation></semantics></math>
+    </div>
+    <ul class="model-definitions">
+      <li><strong>یک خطای منفرد در گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></strong> در سه گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>، <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">j+14</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">j+15</annotation></semantics></math> وارد رابطه می‌شود. پس <strong>سه بیت خروجی</strong> را وارونه می‌کند.</li>
+      <li><strong>وارونگی همهٔ ورودی‌ها</strong> در هر گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\oplus1\oplus1=1</annotation></semantics></math> به خروجی اضافه می‌کند. خروجی درست آزمونگر تمام‌صفر است، پس وقتی هر سه ورودی رابطه از رشتهٔ وارونه باشند، خروجی <strong>تمام‌یک</strong> می‌شود.</li>
+    </ul>
   </section>
 </section>
         </div>
