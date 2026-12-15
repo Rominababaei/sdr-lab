@@ -49,6 +49,7 @@
         <nav class="outline-card" aria-label="فهرست تکلیف ۲">
           <h2><a href="#task-2">تکلیف ۲</a></h2>
           <a class="question-link" href="#task-2-q1">سؤال ۱ ـ معیار نایکوئیست</a>
+          <a class="question-link" href="#task-2-q2">سؤال ۲ ـ پهنای باند و بازده طیفی</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش چهارم">
@@ -95,6 +96,30 @@
               <h4>چرا <bdi dir="ltr">RRC</bdi> به‌تنهایی این شرط را ندارد؟</h4>
               <p>در حوزهٔ فرکانس، پاسخ <bdi dir="ltr">RRC</bdi> ریشهٔ دوم پاسخ <bdi dir="ltr">RC</bdi> است. طبق معیار نایکوئیست، اگر نسخه‌های طیف را به فاصلهٔ نرخ نماد <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">R_s=1/T_s</annotation></semantics></math> جابه‌جا و با هم جمع کنیم، حاصل باید در همهٔ فرکانس‌ها ثابت باشد. در ناحیه‌ای که دو نسخهٔ مجاور هم‌پوشانی دارند، برای <bdi dir="ltr">RC</bdi> اگر یکی کم شود، دیگری به همان اندازه زیاد می‌شود و جمعشان ثابت می‌ماند. با گرفتن ریشهٔ دوم از هرکدام، این خاصیت از بین می‌رود. برای مثال، اگر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>&#x003B1;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;0</annotation></semantics></math> باشد، جمع نسخه‌های طیف <bdi dir="ltr">RRC</bdi> در <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>f</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f=0</annotation></semantics></math> برابر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><msqrt><mrow><msub><mi>T</mi><mi>s</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{T_s}</annotation></semantics></math> و در <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>f</mi><mo>&#x0003D;</mo><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f=R_s/2</annotation></semantics></math> برابر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mn>2</mn><msqrt><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt{T_s/2}</annotation></semantics></math> است. این دو مقدار برابر نیستند.</p>
               <p>وقتی یک <bdi dir="ltr">RRC</bdi> در فرستنده و یکی در گیرنده قرار می‌گیرد، پاسخ‌های فرکانسی‌شان در هم ضرب می‌شوند و پاسخ کلی دوباره <bdi dir="ltr">RC</bdi> می‌شود. به همین دلیل شرط نایکوئیست در خروجی فیلتر گیرنده برقرار است. حالت <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha=0</annotation></semantics></math> استثناست، چون در آن حالت طیف مستطیلی است و ریشهٔ دوم گرفتن فقط مقیاس آن را عوض می‌کند.</p>
+            </section>
+            <section id="task-2-q2" aria-labelledby="question-2">
+              <h3 class="task-title" id="question-2">سؤال ۲ ـ پهنای باند و بازده طیفی</h3>
+              <p>برای پالس کسینوس بالارفته، لبه‌های طیف باند پایه در فرکانس‌های <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>&#x000B1;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm(1+\alpha)R_s/2</annotation></semantics></math> قرار دارند. پس پهنای باند اشغالی، یعنی فاصلهٔ بین این دو لبه، برابر است با</p>
+              <div class="equation" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" dir="ltr"><semantics><mrow><mi>B</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">B=(1+\alpha)R_s</annotation></semantics></math></div>
+              <p>در <bdi dir="ltr">BPSK</bdi> هر نماد یک بیت منتقل می‌کند. بنابراین با نرخ نماد <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mn>100</mn><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">d</mi></mrow></mrow><annotation encoding="application/x-tex">100\ \mathrm{kBaud}</annotation></semantics></math>، نرخ بیت <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mn>100</mn><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mo>&#x0002F;</mo><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">100\ \mathrm{kbit/s}</annotation></semantics></math> است و بازده طیفی از تقسیم نرخ بیت بر پهنای باند به دست می‌آید.</p>
+              <div class="equation" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" dir="ltr"><semantics><mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>b</mi></msub></mrow><mrow><mi>B</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta=\frac{R_b}{B}=\frac{1}{1+\alpha}</annotation></semantics></math></div>
+              <div class="table-scroll">
+                <table aria-label="پهنای باند و بازده طیفی BPSK در سه ضریب رول‌آف">
+                  <thead>
+                    <tr>
+                      <th scope="col">ضریب رول‌آف <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>&#x003B1;</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></th>
+                      <th scope="col">پهنای باند اشغالی (کیلوهرتز)</th>
+                      <th scope="col">بازده طیفی (بیت بر ثانیه بر هرتز)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">۰٫۲</th><td>۱۲۰</td><td>۰٫۸۳۳</td></tr>
+                    <tr><th scope="row">۰٫۳۵</th><td>۱۳۵</td><td>۰٫۷۴۱</td></tr>
+                    <tr><th scope="row">۰٫۵</th><td>۱۵۰</td><td>۰٫۶۶۷</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>با افزایش رول‌آف، پهنای باند بیشتر می‌شود و چون نرخ بیت ثابت است، بازده طیفی کاهش پیدا می‌کند.</p>
             </section>
           </section>
         </div>
