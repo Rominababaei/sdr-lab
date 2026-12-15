@@ -5,20 +5,32 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab05-prelab/index.html",
-      "bytes": 21981,
-      "sha256": "37b095aae79b8036172d348b4bbac471d7a784879516ba13ca7fbd3c8e9b6563"
+      "bytes": 102522,
+      "sha256": "7b2db661b0e4126028109b75bb61fbd3397d83ec6c7a5d18407f30c2dcd1cdbb"
+    },
+    {
+      "path": "lab05_task2_q1.py",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab05-prelab/lab05_task2_q1.py",
+      "bytes": 3583,
+      "sha256": "b8127e77db2887135a63768a0f50f17ada364d144f54ea51029bbc510dbe3a4d"
+    },
+    {
+      "path": "lab05_task2_q1_ber.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab05-prelab/lab05_task2_q1_ber.png",
+      "bytes": 196969,
+      "sha256": "23231412388f6d357154fd4f7f01931f3504d0f0a128dc62573d89836a8562f4"
     },
     {
       "path": "report.js",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab05-prelab/report.js",
-      "bytes": 804,
-      "sha256": "eab530c11163f14216d1203cef4d3de3e6a4e08b5cf45db3c3779f366e0496a1"
+      "bytes": 1541,
+      "sha256": "51d2c50aaa9d87a3de17df3e211f116eda70002a17f1f9a475cf2523a45bfdd6"
     },
     {
       "path": "styles.css",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab05-prelab/styles.css",
-      "bytes": 5242,
-      "sha256": "d384bd5b9eab1994706076d6ce516598f4cdbff71cb3eda90066039c0665c011"
+      "bytes": 10455,
+      "sha256": "97d2837bb63e4b3870f6ebb66f8c2ba0527d2f91766cb2c0e1178534c6ec780a"
     }
   ],
   "errors": []

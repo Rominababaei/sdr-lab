@@ -75,3 +75,83 @@
   #noise > .equation { display: inline-block; vertical-align: middle; padding: 0 1mm; }
   .report .report-closing { margin-top: 1.5mm; padding: 0 2.5mm; }
 }
+
+/* Each assignment uses the same reading sheet and section navigation. */
+.report-sheets { min-width: 0; }
+.report-sheets > .report + .report { margin-block-start: 28px; }
+.outline-card + .outline-card { margin-top: 16px; }
+.original-report .outline-card .question-link { display: block; padding: 3px 8px; font-weight: 700; color: var(--report-accent-ink); }
+.original-report .outline-card ol a { padding-block: 4px; }
+.original-report .outline-card h2 { margin-bottom: 6px; }
+.original-report .outline-card h2 a[aria-current] { color: var(--report-accent-ink); background: transparent; }
+@media screen and (min-width: 901px) {
+  .original-report .outline { max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media screen and (min-width: 761px) and (max-width: 900px) {
+  .original-report .outline { display: grid; grid-template-columns: 1fr 1.75fr; gap: 16px; }
+  .outline-card + .outline-card { margin-top: 0; }
+  .outline-card + .outline-card ol { display: grid; grid-template-columns: 1fr 1fr; }
+}
+.task-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 1.2em; }
+.task-heading h2 { margin: 0; }
+#task-2 .question-text { background: var(--hub-paper); border-radius: 6px; padding: 14px 18px; }
+#task-2 .question-text strong { color: var(--report-accent-ink); }
+#task-2 .model-definitions { padding-inline-start: 1.4em; }
+#task-2 .model-definitions li::marker { color: var(--hub-teal); }
+#task-2 h5 { font-size: 1rem; margin: 1.35em 0 .4em; color: var(--report-accent-ink); }
+#task-2 #task-2-q1 > section:not(.report-closing) > h4 { margin-top: 1.7em; border-block-start: 1px solid var(--hub-line); padding-top: 1.25em; font-size: 1.12rem!important; }
+#task-2 .report-closing h4 { margin: 0; }
+#task-2 .equation math { width: fit-content; }
+#task-2 .steps math + math { margin-top: .55em; }
+#task-2 .equation.pair { display: flex; flex-wrap: wrap; align-items: center; gap: .8em; }
+#task-2 .result { background: var(--hub-soft); color: var(--report-accent-ink); }
+#task-2 .figure-links { display: flex; justify-content: center; gap: .75em; flex-wrap: wrap; margin-top: .9rem; }
+#task-2 .figure-media { cursor: zoom-in; }
+#task-2 .ber-table tr > :first-child { text-align: center; width: 15%; }
+#task-2 .ber-table td { padding-inline: .25rem; }
+#task-2 .ber-table math { font-variant-numeric: tabular-nums; }
+@media screen and (max-width: 760px) {
+  #task-2 .question-text { padding: .75em; }
+  .original-report .outline-card .question-link { margin-bottom: 5px; }
+  #task-2 .ber-table :is(th,td) { padding-inline: 2px; }
+  #task-2 .ber-table thead th { font-size: .82rem!important; line-height: 1.65; }
+  #task-2 .ber-table .ber-value { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; line-height: 1.45; }
+  #task-2 .ber-table tr > :first-child { width: 17%; }
+  #task-2 .ber-table th math { font-size: .8rem; }
+}
+@media screen and (max-width: 480px) {
+  #task-2 .task-heading { align-items: start; }
+  #task-2 .ber-table .ber-value { flex-direction: column; align-items: center; gap: 2px; vertical-align: middle; }
+  #task-2 .ber-table thead th { font-size: .75rem!important; }
+  #task-2 .ordering { font-size: .84rem; }
+  #task-2 .report-closing { padding-inline: 9px; }
+}
+@media screen and (max-width: 355px) {
+  #task-2 .total-probability { font-size: .8rem; }
+  #task-2 .ber-table th math { font-size: .69rem; }
+}
+@media print {
+  body[data-print-task="1"] [data-task="2"], body[data-print-task="2"] [data-task="1"],
+  #task-2 :is(.pdf-link,.figure-links) { display: none; }
+  .report-sheets > .report + .report { margin: 0; }
+  body:not([data-print-task]) [data-task="2"] { break-before: page; }
+  #task-2 .task-heading { display: inline; }
+  #task-2-q1 { display: block; }
+  #task-2 .question-text { padding: 1.5mm 2mm; margin-top: 2mm; }
+  #task-2 .model-definitions { margin-block: .5mm; font-size: 9pt; }
+  #task-2 #task-2-q1 > section:not(.report-closing) > h4 { margin: 2.5mm 0 .8mm; font-size: 11pt!important; padding-top: 1mm; break-after: avoid; }
+  #task-2 h5 { font-size: 9.5pt; margin: 2mm 0 .3mm; break-after: avoid; }
+  #task-2 .equation { margin-block: 1mm; padding: 1mm; font-size: 9.5pt; }
+  #task-2 .steps math + math { margin-top: .3em; }
+  #task-2 .chain, #task-2 .steps.result { display: flex; flex-wrap: wrap; justify-content: center; gap: 1mm 3mm; align-items: center; }
+  #task-2 :is(.chain, .steps.result) math { margin: 0; }
+  #task-2 :is(.chain, .steps.result) math:first-child { flex-basis: 100%; }
+  #task-2 .equation.chain math + math, #task-2 .result math + math { margin-top: 0; }
+  #task-2 #q1-analysis { break-before: page; }
+  body[data-report] .original-report #q1-analysis p, body[data-report] .original-report #q1-conclusion p { font-size: 10pt!important; margin: 1.6mm 0; }
+  #task-2 p:has(+ .equation) { break-after: avoid; }
+  #task-2 .data-block, #task-2 .table-scroll, #task-2 .error-rates, #task-2 .report-closing { break-inside: avoid; }
+  #task-2 .error-rates .equation { margin: 0; }
+  #task-2 figure { max-width: 16cm; margin: 2mm auto; }
+  #task-2 figcaption, #task-2 figcaption strong { font-size: 8.5pt!important; }
+}
