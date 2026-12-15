@@ -12,10 +12,22 @@ from lab00_fa import translate
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'docs'
 CATALOG=json.loads((ROOT/'catalog.json').read_text())
-DOCS={d['id']:{**d,'number':exp['number'],'experiment_title':exp['title']} for exp in CATALOG['experiments'] for d in exp['documents']}
 NUMBERS=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
 
 def fa(value):return str(value).translate(NUMBERS)
+
+def experiment_name(exp):
+    name = f"آزمایش {fa(exp['number'])}"
+    if 'part' in exp:
+        name += f" بخش {fa(exp['part'])}"
+    return name
+
+# Only published documents have source folders and links in the reports menu.
+DOCS = {
+    doc['id']: {**doc, 'experiment': experiment_name(exp)}
+    for exp in CATALOG['experiments'] for doc in exp['documents']
+    if not doc.get('pending')
+}
 
 def asset_version(filename):
     return hashlib.sha256((ROOT/'assets-src'/filename).read_bytes()).hexdigest()[:12]
@@ -25,27 +37,58 @@ def fragment(markup):
 
 def header(prefix='',current=None):
     theme=asset_version('report-theme.css')
-    links=''.join(f'<li><a href="{prefix}reports/{key}/index.html?theme={theme}"'+(' aria-current="page"' if current==key else '')+f'>{html.escape(doc["label"])} آزمایش {fa(doc["number"])}</a></li>' for key,doc in DOCS.items())
+    links=''.join(f'<li><a href="{prefix}reports/{key}/index.html?theme={theme}"'+(' aria-current="page"' if current==key else '')+f'>{html.escape(doc["label"])} {doc["experiment"]}</a></li>' for key,doc in DOCS.items())
     return f'''<header class="hub-header" id="top" data-hub-shell>
       <div class="hub-header-inner"><a class="hub-brand" href="{prefix}index.html"><img src="{prefix}assets/mark.svg" width="42" height="42" alt=""><span>آزمایشگاه رادیوی نرم‌افزار<small lang="en" dir="ltr">SOFTWARE DEFINED RADIO</small></span></a>
       <nav class="hub-top-nav" aria-label="پیمایش آزمایشگاه"><a href="{prefix}index.html#archive">آرشیو آزمایش‌ها</a><a href="{prefix}index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul>{links}</ul></details></nav></div></header>'''
 
 ICONS={
+'wave':'<path d="M5 24h38M6 24C12 24 11 10 16 10s4 14 8 14 3 14 8 14 4-14 10-14M24 7v34"/>',
+'scope':'<rect x="5" y="8" width="38" height="28" rx="3"/><path d="M10 23h6l3-9 5 16 4-12 3 5h7M17 41h14"/>',
+'signal':'<path d="M5 40h38M9 34v-6m6 6V20m6 14V9m6 25V14m6 20V23m6 11v-4"/>',
 'setup':'<rect x="7" y="8" width="34" height="24" rx="2"/><path d="M18 40h12m-6-8v8M14 20l5 5 11-12"/>',
 'spectrum':'<path d="M5 40h38M7 37V8M10 31l5-2 4-18 5 25 6-16 4 10 8 2"/><path d="M12 39v-3m10 3v-3m10 3v-3m10 3v-3"/>',
 'rf':'<path d="M24 39V23m-9 17h18M24 23l-6 17m6-17 6 17"/><circle cx="24" cy="18" r="2.5"/><path d="M17 11a10 10 0 0 0 0 14m14-14a10 10 0 0 1 0 14M12 6a17 17 0 0 0 0 24M36 6a17 17 0 0 1 0 24"/>'
 }
 
+DOCUMENT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>'
+
+def document_card(doc, name):
+    kind = 'PRE-LAB' if doc['type'] == 'prelab' else 'LAB REPORT'
+    caption = f'<span class="hub-document-kind" lang="en" dir="ltr">{kind}</span>'
+    attrs = f'class="hub-document" data-type="{doc["type"]}"'
+    label = html.escape(doc['label'])
+    if doc.get('pending'):
+        report = 'پیش‌گزارش' if doc['type'] == 'prelab' else 'گزارش'
+        return (
+            f'<details {attrs}><summary aria-label="{report} {name}">{caption}'
+            f'<span class="hub-document-link">{label}{DOCUMENT_ICON}</span></summary>'
+            f'<p class="hub-experiment-topic">{report} {name} هنوز منتشر نشده است.</p></details>'
+        )
+    pdf = ''
+    if doc.get('pdf'):
+        path = html.escape(doc['pdf'])
+        pdf = f'<div class="hub-pdf-actions"><a href="{path}" target="_blank" rel="noopener">مشاهدهٔ PDF</a><a href="{path}" download>دانلود PDF</a></div>'
+    url = f"reports/{doc['id']}/index.html?theme={asset_version('report-theme.css')}"
+    return f'<div {attrs}>{caption}<a class="hub-document-link" href="{url}">{label}{DOCUMENT_ICON}</a>{pdf}</div>'
+
 def experiments():
-    blocks=[]
+    blocks = []
     for exp in CATALOG['experiments']:
-        cards=[]
-        for doc in exp['documents']:
-            pdf=''
-            if doc.get('pdf'):
-                pdf=f'<div class="hub-pdf-actions"><a href="{html.escape(doc["pdf"])}" target="_blank" rel="noopener">مشاهدهٔ PDF</a><a href="{html.escape(doc["pdf"])}" download>دانلود PDF</a></div>'
-            cards.append(f'''<div class="hub-document" data-type="{doc['type']}"><span class="hub-document-kind" lang="en" dir="ltr">{'PRE-LAB' if doc['type']=='prelab' else 'LAB REPORT'}</span><a class="hub-document-link" href="reports/{doc['id']}/index.html?theme={asset_version('report-theme.css')}">{doc['label']}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></a>{pdf}</div>''')
-        blocks.append(f'''<article class="hub-experiment" data-search="{html.escape(exp['keywords'])}"><div class="hub-lab-mark" aria-hidden="true"><svg viewBox="0 0 48 48">{ICONS[exp['icon']]}</svg></div><div class="hub-experiment-info"><p class="hub-experiment-label">آزمایش {fa(exp['number'])}</p><h3 class="hub-experiment-title">{exp['title']}</h3><p class="hub-experiment-topic">{exp['topic']}</p></div><div class="hub-documents">{''.join(cards)}</div></article>''')
+        name = experiment_name(exp)
+        cards = ''.join(document_card(doc, name) for doc in exp['documents'])
+        label, title = name, html.escape(exp.get('title', ''))
+        if not title:
+            pending = all(doc.get('pending') for doc in exp['documents'])
+            label, title = ('در انتظار انتشار' if pending else ''), name
+        topic = f'<p class="hub-experiment-topic">{html.escape(exp["topic"])}</p>' if exp.get('topic') else ''
+        blocks.append(
+            f'<article class="hub-experiment" data-search="{html.escape(exp["keywords"])}">'
+            f'<div class="hub-lab-mark" aria-hidden="true"><svg viewBox="0 0 48 48">{ICONS[exp["icon"]]}</svg></div>'
+            f'<div class="hub-experiment-info"><p class="hub-experiment-label">{label}</p>'
+            f'<h3 class="hub-experiment-title">{title}</h3>{topic}</div>'
+            f'<div class="hub-documents">{cards}</div></article>'
+        )
     return '\n'.join(blocks)
 
 def build():
@@ -57,7 +100,7 @@ def build():
         if asset.is_file():shutil.copy2(asset,OUTPUT/'assets'/asset.name)
         elif asset.is_dir():shutil.copytree(asset,OUTPUT/'assets'/asset.name,dirs_exist_ok=True)
     home=(ROOT/'templates/index.html').read_text().replace('{{HEADER}}',header()).replace('{{EXPERIMENTS}}',experiments())
-    home=home.replace('{{EXPERIMENT_COUNT}}',fa(len(CATALOG['experiments']))).replace('{{DOCUMENT_COUNT}}',fa(len(DOCS)))
+    home=home.replace('{{EXPERIMENT_COUNT}}',fa(len({exp['number'] for exp in CATALOG['experiments']}))).replace('{{DOCUMENT_COUNT}}',fa(len(DOCS)))
     for filename,key in [('hub.css','HUB_CSS_VERSION'),('hub.js','HUB_JS_VERSION'),('radio-scene.js','RADIO_SCENE_VERSION')]:
         version=hashlib.sha256((ROOT/'assets-src'/filename).read_bytes()).hexdigest()[:12]
         home=home.replace('{{'+key+'}}',version)
@@ -108,7 +151,7 @@ def build():
             # Avoid duplicating an existing 'top' id inside the report.
             shell=header(prefix,key).replace(' id="top"','')
             body.append(fragment(shell))
-            crumbs=f'''<nav class="hub-crumbs" aria-label="مسیر صفحه" data-hub-shell><a href="{prefix}index.html#archive">آرشیو آزمایش‌ها</a><span class="hub-crumb-divider" aria-hidden="true"></span><span>آزمایش {fa(docinfo['number'])}</span><span class="hub-crumb-divider" aria-hidden="true"></span><span>{docinfo['label']}</span></nav>'''
+            crumbs=f'''<nav class="hub-crumbs" aria-label="مسیر صفحه" data-hub-shell><a href="{prefix}index.html#archive">آرشیو آزمایش‌ها</a><span class="hub-crumb-divider" aria-hidden="true"></span><span>{docinfo['experiment']}</span><span class="hub-crumb-divider" aria-hidden="true"></span><span>{docinfo['label']}</span></nav>'''
             body.append(fragment(crumbs))
             body.append(wrapper)
             destination.write_text(str(doc))
