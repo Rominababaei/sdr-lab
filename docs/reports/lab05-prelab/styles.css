@@ -225,3 +225,48 @@
   #task-3 .design-table-frame, #task-3 #design-note { break-inside: avoid; }
   #task-3 .design-points dd span { display: inline-block; margin-inline-end: .4em; }
 }
+
+/* Simulation answers and the original screenshots from the lab runs. */
+#task-4 .sim-part + .sim-part {
+  margin-block-start: 2.6rem;
+  padding-block-start: .7rem;
+  border-block-start: 2px solid var(--hub-line);
+}
+#task-4 .sim-part > h3 { margin-block-end: .75em; }
+#task-4 .sim-question { padding: .75em 1em; border-radius: 6px; background: var(--hub-paper); }
+#task-4 .sim-question strong, #task-4 .sim-qa dt { color: var(--report-accent-ink); font-weight: 700; }
+#task-4 .sim-mapping tr > :first-child { width: 29%; }
+#task-4 .sim-qa { margin: 1.5em 0; }
+#task-4 .sim-qa dt { padding-block-start: .85em; border-block-start: 1px solid var(--hub-line); }
+#task-4 .sim-qa dd { margin: .3em 0 1.2em; }
+#task-4 .sim-qa dd p { margin: .35em 0; }
+#task-4 .sim-code code { overflow-wrap: anywhere; white-space: normal; }
+#task-4 .sim-image { display: block; overflow: hidden; border: 1px solid var(--hub-line); border-radius: 8px; cursor: zoom-in; }
+#task-4 .sim-image img { display: block; width: 100%; height: auto; background: white; }
+#task-4 .sim-figure { margin: 1.5em 0; }
+#task-4 .sim-figure figcaption { margin: .65em .25em 0; line-height: 1.85; }
+#task-4 .sim-steps { padding-inline-start: 1.55em; }
+#task-4 .sim-steps > li { margin-block: .75em; }
+#task-4 .sim-steps > li::marker { color: var(--report-accent-ink); font-weight: 700; }
+#task-4 .sim-steps ul { padding-inline-start: 1.4em; margin-block-start: .4em; }
+#task-4 .sim-steps :is(bdi,code) { overflow-wrap: anywhere; }
+@media screen and (min-width: 761px) and (max-width: 900px) {
+  .outline-card--simulation { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 480px) {
+  #task-4 .sim-mapping :is(th,td) { padding-inline: .25em; }
+  #task-4 .sim-mapping thead th { font-size: .78rem!important; }
+  #task-4 .sim-mapping td math { font-size: .78rem; }
+}
+@media print {
+  body[data-print-task="4"] .report-sheets > .report:not([data-task="4"]),
+  #task-4 .pdf-link { display: none; }
+  body:not([data-print-task]) [data-task="4"] { break-before: page; }
+  #task-4 .task-heading { display: block; margin-block-end: 2mm; }
+  #task-4 .sim-part + .sim-part { margin-block: 3mm 0; padding-block-start: 2mm; }
+  #task-4 .sim-figure { max-width: 17cm; margin: 3mm auto; break-inside: avoid; }
+  #task-4 .sim-question { padding: 2mm; }
+  #task-4 .sim-qa dt { break-after: avoid; }
+  #task-4 .sim-qa :is(dt,dd), #task-4 .sim-steps { font-size: 9pt; }
+  #task-4 .sim-evidence-note { break-inside: avoid; }
+}

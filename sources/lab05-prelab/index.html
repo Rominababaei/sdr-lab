@@ -9,7 +9,7 @@
   <title>پیش‌گزارش آزمایش پنجم | آزمایشگاه رادیوی نرم‌افزار</title>
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../lab02-prelab/styles.css">
-  <link rel="stylesheet" href="./styles.css?v=86ce9c956530">
+  <link rel="stylesheet" href="./styles.css?v=a78c5de30936">
   <script src="./report.js?v=51d2c50aaa9d" defer></script>
 </head>
 <body id="top">
@@ -88,6 +88,14 @@
         <nav class="outline-card outline-card--design" aria-label="فهرست تکلیف ۳">
           <h2><a href="#task-3">تکلیف ۳</a></h2>
           <a class="question-link" href="#design-caption">جدول طراحی جلسهٔ اول</a>
+        </nav>
+        <nav class="outline-card outline-card--simulation" aria-label="فهرست تکلیف ۴">
+          <h2><a href="#task-4">تکلیف ۴</a></h2>
+          <ol>
+            <li><a href="#sim-method-1"><span class="outline-number">۰۱</span><span>نگاشت مستقیم</span></a></li>
+            <li><a href="#sim-method-2"><span class="outline-number">۰۲</span><span>مدولاتور و پاسخ پرسش‌ها</span></a></li>
+            <li><a href="#sim-method-3"><span class="outline-number">۰۳</span><span>فیلتر و نمونه‌برداری</span></a></li>
+          </ol>
         </nav>
       </aside>
       <article id="report" class="report-sheets" aria-label="متن پیش‌گزارش آزمایش پنجم">
@@ -668,6 +676,123 @@
               <h3 id="design-note-heading">شمارش خطا در آزمونگر</h3>
               <p>در نرخ خطای پایین و با کدگذاری تفاضلی خاموش، حدود ۱۰۰ خطای کانال نزدیک به ۳۰۰ «یک» در خروجی وادرهم‌ساز ایجاد می‌کند.</p>
             </aside>
+          </section>
+        </div>
+        <div class="report" data-task="4">
+          <section id="task-4" class="report-section" aria-labelledby="heading-4">
+            <header class="task-heading">
+              <h2 id="heading-4">تکلیف ۴ ـ شبیه‌سازی آفلاین</h2>
+              <button type="button" class="pdf-link" data-print-task="4">چاپ تکلیف ۴</button>
+            </header>
+            <p>صورت‌فلکی‌های <bdi dir="ltr">BPSK</bdi> و <bdi dir="ltr">QPSK</bdi> را در فلوگراف <bdi dir="ltr"><code>lab05_sim_const.grc</code></bdi> با نگاشت مستقیم و با مدولاتور دارای شکل‌دهی پالس شبیه‌سازی کردیم. شکل‌ها از اجرای واقعی فلوگراف در <bdi dir="ltr">GNU Radio Companion</bdi> گرفته شده‌اند.</p>
+
+            <section id="sim-method-1" class="sim-part" aria-labelledby="sim-method-1-title">
+              <h3 id="sim-method-1-title">۱. روش اول ـ نگاشت مستقیم با <bdi dir="ltr">Chunks to Symbols</bdi></h3>
+              <p class="sim-question"><strong>صورت سؤال</strong> با <bdi dir="ltr">Random Source</bdi> اعداد ۰ و ۱ را تولید کنید، آن‌ها را با <bdi dir="ltr">Chunks to Symbols</bdi> به نمادهای <bdi dir="ltr">BPSK</bdi> نگاشت کنید و صورت‌فلکی را در <bdi dir="ltr">QT GUI Constellation Sink</bdi> ببینید. همین کار را برای <bdi dir="ltr">QPSK</bdi> با اعداد ۰ تا ۳ تکرار کنید.</p>
+              <p>در دو شاخهٔ بالای فلوگراف، منبع تصادفی از نوع <bdi dir="ltr">Byte</bdi> و در حالت تکرار است. <bdi dir="ltr">Throttle</bdi> نرخ پردازش شبیه‌سازی را محدود می‌کند. سپس هر عدد، اندیس جدول نمادهاست و خروجی مختلط مستقیماً به نمایشگر صورت‌فلکی می‌رسد.</p>
+              <div class="table-scroll">
+                <table class="sim-mapping" dir="rtl" aria-label="ورودی و نگاشت صورت‌فلکی در روش اول">
+                  <thead><tr><th scope="col">مدولاسیون</th><th scope="col">اعداد منبع</th><th scope="col">جدول نمادها به‌ترتیب اندیس</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row"><bdi dir="ltr">BPSK</bdi></th><td>۰ و ۱</td><td><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,+1]</annotation></semantics></math></bdi></td></tr>
+                    <tr><th scope="row"><bdi dir="ltr">QPSK</bdi></th><td>۰ تا ۳</td><td><bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mi>j</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,j,-1,-j]</annotation></semantics></math></bdi></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>حد بالای <bdi dir="ltr">Random Source</bdi> در تولید عدد وارد نمی‌شود. برای <bdi dir="ltr">BPSK</bdi> حد بالا ۲ و برای <bdi dir="ltr">QPSK</bdi> حد بالا ۴ است. در <bdi dir="ltr">BPSK</bdi> دو نقطهٔ <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></bdi> را دیدیم. در <bdi dir="ltr">QPSK</bdi> چهار نقطهٔ <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\pm 1,0)</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>±</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\pm 1)</annotation></semantics></math></bdi> روی محورهای <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></bdi> دیده شدند.</p>
+
+              <figure class="sim-figure" id="sim-original-flow">
+                <a class="figure-media sim-image" href="task4-original-flowgraph.webp" target="_blank" rel="noopener" aria-label="نمایش فلوگراف اولیه در اندازهٔ اصلی">
+                  <img src="task4-original-flowgraph.webp" width="2048" height="1076" loading="lazy" alt="فلوگراف اولیه با دو شاخهٔ نگاشت مستقیم BPSK و QPSK و شاخهٔ مدولاتور QPSK با مسیر فیلتر و نمونه‌برداری.">
+                </a>
+                <figcaption>فلوگراف اولیه در <bdi dir="ltr">GNU Radio Companion</bdi>. دو شاخهٔ بالایی نگاشت مستقیم را اجرا می‌کنند.</figcaption>
+              </figure>
+              <figure class="sim-figure">
+                <a class="figure-media sim-image" href="task4-bpsk-direct.webp" target="_blank" rel="noopener" aria-label="نمایش نمودار نگاشت مستقیم BPSK در اندازهٔ اصلی">
+                  <img src="task4-bpsk-direct.webp" width="2048" height="367" loading="lazy" alt="خروجی BPSK در نگاشت مستقیم با دو نقطه روی محور حقیقی در منفی یک و مثبت یک.">
+                </a>
+                <figcaption>صورت‌فلکی <bdi dir="ltr">BPSK</bdi> با نگاشت مستقیم. برای <bdi dir="ltr">QPSK</bdi>، نمودار بالای <a href="#sim-qpsk-results">تصویر اجرای <bdi dir="ltr">QPSK</bdi></a> نتیجهٔ همین روش را نشان می‌دهد.</figcaption>
+              </figure>
+            </section>
+
+            <section id="sim-method-2" class="sim-part" aria-labelledby="sim-method-2-title">
+              <h3 id="sim-method-2-title">۲. روش دوم ـ <bdi dir="ltr">Constellation Modulator</bdi></h3>
+              <p class="sim-question"><strong>صورت سؤال</strong> صورت‌فلکی‌های <bdi dir="ltr">BPSK</bdi> و <bdi dir="ltr">QPSK</bdi> را با <bdi dir="ltr">Constellation Modulator</bdi> به دست آورید. تنظیمات <bdi dir="ltr">Samples/Symbol = 4</bdi>، <bdi dir="ltr">Excess BW = 0.35</bdi> و <bdi dir="ltr">Differential Encoding = No</bdi> را به کار ببرید.</p>
+              <p>برای اجرای <bdi dir="ltr">QPSK</bdi> از <bdi dir="ltr"><code>qpsk_obj</code></bdi> در فایل اولیه استفاده کردیم. در کپی <bdi dir="ltr">BPSK</bdi> مقدار <bdi dir="ltr">Constellation</bdi> به <bdi dir="ltr"><code>bpsk_obj</code></bdi> با تعریف زیر تغییر کرد.</p>
+              <div class="equation sim-code" dir="ltr"><code>digital.constellation_bpsk().base()</code></div>
+              <p>ورودی هر دو اجرا بایت‌های تصادفی در بازهٔ ۰ تا ۲۵۵ بود. در اجرای اصلاح‌شدهٔ <bdi dir="ltr">BPSK</bdi>، هر بایت به ۸ نماد و هر نماد به ۴ نمونه تبدیل می‌شود. به همین دلیل، <bdi dir="ltr">Throttle</bdi> ورودی مدولاتور روی <bdi dir="ltr"><code>samp_rate/32</code></bdi>، یعنی ۱۰۰۰ بایت‌برثانیه، قرار گرفت تا نرخ نمونهٔ مختلط خروجی <bdi dir="ltr"><code>samp_rate</code></bdi>، یعنی ۳۲ هزار نمونه‌برثانیه، باشد.</p>
+
+              <dl class="sim-qa">
+                <dt>الف) ورودی و خروجی این بلوک چیست؟</dt>
+                <dd>ورودی جریان بایت‌هایی است که هر هشت بیتشان داده است. بلوک آن‌ها را برای <bdi dir="ltr">BPSK</bdi> تک‌بیتی و برای <bdi dir="ltr">QPSK</bdi> دوبیتی گروه‌بندی می‌کند و به نمادهای مختلط نگاشت می‌کند. بعد از درون‌یابی و شکل‌دهی پالس با فیلتر <bdi dir="ltr">RRC</bdi>، خروجی جریان نمونه‌های مختلط باند پایه است. در تنظیم این آزمایش، از هر نماد ۴ نمونه می‌گیریم.</dd>
+
+                <dt>ب) گزینهٔ <bdi dir="ltr">Differential Encoding</bdi> چه می‌کند و چگونه به گیرنده کمک می‌کند؟</dt>
+                <dd>وقتی فعال باشد، اطلاعات در اختلاف فاز دو نماد متوالی قرار می‌گیرد. اگر هر دو نماد به‌علت ابهام فاز حامل به یک اندازه بچرخند، آن چرخش در تفاضل حذف می‌شود. برای نمونه، وارونگی همگانی ناشی از ابهام <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math></bdi> در <bdi dir="ltr">BPSK</bdi> با رمزگشایی تفاضلی خنثی می‌شود. در اجراهای این بخش، گزینه طبق دستور کار روی <bdi dir="ltr">No</bdi> بود.</dd>
+
+                <dt>پ) چرا <bdi dir="ltr">Samples/Symbol</bdi> باید دست‌کم ۲ باشد؟</dt>
+                <dd>این حداقل در خود بلوک اعمال شده است. برای نمایش سیگنال مختلطِ شکل‌دهی‌شده، نرخ نمونه‌برداری باید پهنای باند کل آن را پوشش دهد. با ضریب رول‌آف مثبت، این پهنا از نرخ نماد بیشتر است. بنابراین در تنظیم صحیحِ تعداد صحیح نمونه در هر نماد، یک نمونه کافی نیست. ۴ نمونه در هر نماد، گذار پالس و زمان‌های مختلف نمونه‌برداری را قابل مشاهده می‌کند.</dd>
+
+                <dt>ت) تغییر <bdi dir="ltr">Excess BW</bdi> میان صفر و یک چه اثری بر خروجی دارد؟</dt>
+                <dd>
+                  <p>این پارامتر همان ضریب رول‌آف <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></bdi> فیلتر شکل‌دهی است. در نرخ نماد ثابت، پهنای باند کل سیگنال از حدود <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>s</mi></msub><annotation encoding="application/x-tex">R_s</annotation></semantics></math></bdi> در حد <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha=0</annotation></semantics></math></bdi> به <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">2R_s</annotation></semantics></math></bdi> در <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math></bdi> می‌رسد.</p>
+                  <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">B=(1+\alpha)R_s</annotation></semantics></math></div>
+                  <p>با افزایش <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></bdi>، گذار طیفی پهن‌تر می‌شود و دنبالهٔ زمانی پالس سریع‌تر میرا می‌شود. در نتیجه شکل گذار بین نمادها در نمودار خام تغییر می‌کند. با فیلتر منطبق و نمونه‌برداری درست، شکل هندسی صورت‌فلکی همچنان تابع نگاشت <bdi dir="ltr">BPSK</bdi> یا <bdi dir="ltr">QPSK</bdi> است.</p>
+                </dd>
+              </dl>
+
+              <figure class="sim-figure" id="sim-bpsk-flow">
+                <a class="figure-media sim-image" href="task4-bpsk-flowgraph.webp" target="_blank" rel="noopener" aria-label="نمایش فلوگراف اصلاح‌شدهٔ BPSK در اندازهٔ اصلی">
+                  <img src="task4-bpsk-flowgraph.webp" width="2048" height="1001" loading="lazy" alt="فلوگراف اصلاح‌شده با متغیر bpsk_obj و Throttle یک کیلوبایت‌برثانیه در شاخهٔ مدولاتور.">
+                </a>
+                <figcaption>فلوگراف روش دوم برای <bdi dir="ltr">BPSK</bdi>. متغیر <bdi dir="ltr"><code>bpsk_obj</code></bdi> و نرخ <bdi dir="ltr">1k</bdi> در شاخهٔ پایین دیده می‌شوند.</figcaption>
+              </figure>
+              <figure class="sim-figure" id="sim-bpsk-results">
+                <a class="figure-media sim-image" href="task4-bpsk-results.webp" target="_blank" rel="noopener" aria-label="نمایش نتیجهٔ اجرای مدولاتور BPSK در اندازهٔ اصلی">
+                  <img src="task4-bpsk-results.webp" width="2048" height="1178" loading="lazy" alt="نمایش QPSK نگاشت مستقیم در بالا و BPSK در دو نمودار پایین. خروجی خام BPSK روی محور افقی پخش است و خروجی نمونه‌برداری‌شده دو خوشه نزدیک منفی یک و مثبت یک دارد.">
+                </a>
+                <figcaption>اجرای <bdi dir="ltr">BPSK</bdi> در روش دوم در دو نمودار میانی و پایینی دیده می‌شود. خروجی خام روی <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q\approx 0</annotation></semantics></math></bdi> گسترده است و پس از پردازش به دو خوشهٔ نزدیک <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">I=\pm 1</annotation></semantics></math></bdi> می‌رسد. نمودار بالایی مربوط به شاخهٔ نگاشت مستقیم <bdi dir="ltr">QPSK</bdi> است.</figcaption>
+              </figure>
+            </section>
+
+            <section id="sim-method-3" class="sim-part" aria-labelledby="sim-method-3-title">
+              <h3 id="sim-method-3-title">۳. بازیابی صورت‌فلکی چهار‌نقطه‌ای <bdi dir="ltr">QPSK</bdi></h3>
+              <p class="sim-question"><strong>صورت سؤال</strong> چرا صورت‌فلکی مستقیماً پس از <bdi dir="ltr">Constellation Modulator</bdi> واضح نیست؟ با افزودن بلوک‌های لازم، صورت‌فلکی چهار‌نقطه‌ای روشنی به دست آورید.</p>
+              <p>مدولاتور نمادها را شکل‌دهی می‌کند و از هر بازهٔ نماد چند نمونه می‌دهد. نمایشگر خام همهٔ نمونه‌ها را رسم می‌کند، پس گذار بین نمادها هم در نمودار دیده می‌شود. یک فیلتر گیرندهٔ RRC با همان ضریب رول‌آف، با RRC فرستنده پاسخ کلی <bdi dir="ltr">Raised Cosine</bdi> را تقریب می‌زند. در زمان درستِ نمونه‌برداری سهم نمادهای مجاور کم می‌شود. <bdi dir="ltr">Delay</bdi> فاز نمونه‌برداری را تنظیم می‌کند و <bdi dir="ltr">Keep 1 in N</bdi> از هر ۴ نمونه یک نمونه نگه می‌دارد.</p>
+              <figure class="sim-figure" id="sim-qpsk-results">
+                <a class="figure-media sim-image" href="task4-qpsk-results.webp" target="_blank" rel="noopener" aria-label="نمایش اجرای QPSK و نتیجهٔ فیلتر و نمونه‌برداری در اندازهٔ اصلی">
+                  <img src="task4-qpsk-results.webp" width="2048" height="1179" loading="lazy" alt="نگاشت مستقیم QPSK در بالا، نمونه‌های گذار خروجی خام مدولاتور در میانه و چهار خوشه روی قطرها پس از فیلتر و نمونه‌برداری در پایین.">
+                </a>
+                <figcaption><strong>نتیجهٔ اجرای <bdi dir="ltr">QPSK</bdi>.</strong> چهار نقطهٔ نگاشت مستقیم در بالا قرار دارند. در اجرای شاخهٔ آمادهٔ فایل، نمونه‌های گذارِ نمودار میانی بعد از فیلتر منطبق و نمونه‌برداری به چهار خوشهٔ واضح در نمودار پایین رسیدند. مختصات <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></bdi> و <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></bdi> خوشه‌ها در این تصویر حدود <bdi dir="ltr"><math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1.4</mn></mrow><annotation encoding="application/x-tex">\pm 1.4</annotation></semantics></math></bdi> است.</figcaption>
+              </figure>
+
+              <h4 id="sim-manual">مراحل ساخت دستی شاخهٔ گیرنده</h4>
+              <ol class="sim-steps">
+                <li>یک کپی از فلوگراف اجرای <bdi dir="ltr">QPSK</bdi> ذخیره کنید و مطمئن شوید مقدار <bdi dir="ltr">Constellation</bdi> روی <bdi dir="ltr"><code>qpsk_obj</code></bdi> است. مسیر به نمایشگر خام را نگه دارید. در همان کپی، بلوک‌های شاخهٔ اصلاح‌شدهٔ آماده را از فیلتر گیرنده تا نمایشگر انتهایی حذف کنید و مراحل زیر را برای ساخت دوباره انجام دهید.</li>
+                <li>
+                  <bdi dir="ltr">Root Raised Cosine Filter</bdi> را به خروجی مدولاتور وصل کنید. نوع فیلتر <bdi dir="ltr">Complex → Complex (Decimating)</bdi>، <bdi dir="ltr">Decimation = 1</bdi> و <bdi dir="ltr">Gain = 1</bdi> باشد.
+                  <ul>
+                    <li><bdi dir="ltr">Sample Rate</bdi> برابر <bdi dir="ltr"><code>samp_rate</code></bdi> یا ۳۲۰۰۰</li>
+                    <li><bdi dir="ltr">Symbol Rate</bdi> برابر <bdi dir="ltr"><code>samp_rate/sps</code></bdi> یا ۸۰۰۰</li>
+                    <li><bdi dir="ltr">Alpha</bdi> برابر <bdi dir="ltr"><code>alpha</code></bdi> یا ۰٫۳۵</li>
+                    <li><bdi dir="ltr">Num Taps</bdi> برابر <bdi dir="ltr"><code>(span+1)*sps+1</code></bdi> یا ۴۹</li>
+                  </ul>
+                </li>
+                <li>خروجی فیلتر را به <bdi dir="ltr">Delay</bdi> از نوع <bdi dir="ltr">Complex</bdi> با تأخیر ۱ نمونه و سپس به <bdi dir="ltr">Keep 1 in N</bdi> از نوع <bdi dir="ltr">Complex</bdi> با <bdi dir="ltr">N = sps = 4</bdi> وصل کنید.</li>
+                <li>خروجی <bdi dir="ltr">Keep 1 in N</bdi> را به یک <bdi dir="ltr">QT GUI Constellation Sink</bdi> با یک ورودی مختلط وصل کنید. اجرا بگیرید و نمودار قبل و بعد را مقایسه کنید. اگر با تأخیر ۱ خوشه‌ها واضح نبودند، تأخیرهای ۰، ۲ و ۳ را امتحان کنید و مقدار انتخاب‌شده را ثبت کنید.</li>
+              </ol>
+              <div class="report-closing sim-evidence-note">
+                <p>چهار خوشه در اجرای شاخهٔ آماده ثبت شده‌اند. برای ثبت ساخت دستی، از کپی‌ای که شاخه را در آن دوباره چیده‌اید، یک عکس از اتصال بلوک‌ها و یک عکس از نمودار چهارخوشه‌ای بگیرید.</p>
+              </div>
+            </section>
+
+            <details class="references">
+              <summary>منابع تکلیف ۴</summary>
+              <ul>
+                <li>آزمایشگاه رادیو نرم‌افزار، دستور کار پیش‌گزارش آزمایش ۵، تکلیف ۴ و فلوگراف <bdi dir="ltr"><code>lab05_sim_const.grc</code></bdi>.</li>
+                <li><a href="https://wiki.gnuradio.org/index.php/Constellation_Modulator" dir="ltr" lang="en">GNU Radio Wiki — Constellation Modulator</a></li>
+                <li><a href="https://wiki.gnuradio.org/index.php/Root_Raised_Cosine_Filter" dir="ltr" lang="en">GNU Radio Wiki — Root Raised Cosine Filter</a></li>
+              </ul>
+            </details>
           </section>
         </div>
       </article>
