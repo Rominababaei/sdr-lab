@@ -56,6 +56,10 @@
           <a class="question-link" href="#task-2-q6">سؤال ۶ ـ تشخیص رول‌آف از طیف</a>
           <a class="question-link" href="#task-2-q7">سؤال ۷ ـ انتخاب ضریب رول‌آف</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۳">
+          <h2><a href="#task-3">تکلیف ۳</a></h2>
+          <a class="question-link" href="#task-3-q1">بخش ۱ ـ تک‌پالس مربعی و کسینوس بالارفته</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش چهارم">
         <div class="report" data-task="1">
@@ -167,6 +171,47 @@
                 <li><strong>طول فیلتر و هزینهٔ پیاده‌سازی.</strong> با رول‌آف کوچک‌تر، دنبالهٔ پالس دیرتر افت می‌کند. برای اینکه کوتاه کردن پالس خطای زیادی ایجاد نکند، معمولاً به فیلتر <bdi dir="ltr">FIR</bdi> بلندتری نیاز داریم. فیلتر بلندتر هم محاسبات بیشتری می‌خواهد و هم تأخیر بیشتری دارد.</li>
               </ol>
               <p>در عمل، پهنای باند کانال سقف رول‌آف را مشخص می‌کند. در بازهٔ مجاز، مقداری را انتخاب می‌کنیم که با طول فیلتر قابل‌اجرا، چشم به‌اندازهٔ کافی باز بماند.</p>
+            </section>
+          </section>
+        </div>
+        <div class="report" data-task="3">
+          <section class="report-section" id="task-3" aria-labelledby="heading-3">
+            <header class="task-heading">
+              <h2 id="heading-3">تکلیف ۳ ـ شبیه‌سازی آفلاین</h2>
+            </header>
+            <section id="task-3-q1" aria-labelledby="task-3-q1-title">
+              <h3 class="task-title" id="task-3-q1-title">بخش ۱ ـ تک‌پالس مربعی و کسینوس بالارفته</h3>
+              <p>فلوگراف <bdi dir="ltr"><code>lab04_sim.grc</code></bdi> را در <bdi dir="ltr">GNU Radio Companion</bdi> به‌صورت آفلاین اجرا کردیم. برای مقایسهٔ دو شکل پالس، یک نماد غیرصفر بین ۶۳ نماد صفر فرستادیم و شاخهٔ مربعی و خروجی فیلتر منطبق را در زمان و فرکانس رسم کردیم.</p>
+              <h4>تنظیمات شبیه‌سازی</h4>
+              <div class="table-scroll">
+                <table aria-label="تنظیمات اجرای تک‌پالس">
+                  <thead><tr><th scope="col">تنظیم</th><th scope="col">مقدار</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">نرخ نمونه‌برداری</th><td><bdi dir="ltr">1 MS/s</bdi></td></tr>
+                    <tr><th scope="row">نرخ نماد و دورهٔ نماد</th><td><bdi dir="ltr">100 kBaud</bdi> و ۱۰ میکروثانیه</td></tr>
+                    <tr><th scope="row">نمونه در هر نماد (<bdi dir="ltr"><code>sps</code></bdi>)</th><td>۱۰</td></tr>
+                    <tr><th scope="row">طول هر فیلتر (<bdi dir="ltr"><code>span</code></bdi>)</th><td>۱۱ نماد، معادل ۱۱۱ ضریب</td></tr>
+                    <tr><th scope="row">ضریب رول‌آف</th><td>۰٫۳۵</td></tr>
+                    <tr><th scope="row">دامنهٔ نویز</th><td>صفر</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>در فایل اولیه، اسلایدر <bdi dir="ltr">Filter length (symbols)</bdi> مقدار <bdi dir="ltr"><code>sps</code></bdi> را کنترل می‌کرد. آن را با یک متغیر ثابت ۱۰ جایگزین کردیم و طول فیلتر را روی ۱۱ نماد نگه داشتیم. با ۱۰ نمونه در هر نماد، نرخ <bdi dir="ltr">1 MS/s</bdi> به نرخ نماد <bdi dir="ltr">100 kBaud</bdi> می‌رسد.</p>
+              <h4>مراحل اجرا و ثبت داده</h4>
+              <ol>
+                <li>دادهٔ <bdi dir="ltr">Vector Source</bdi> را روی <bdi dir="ltr"><code>[1.0] + [0.0]*63</code></bdi> گذاشتیم و تکرار بردار را فعال کردیم. سپس گزینهٔ <bdi dir="ltr">Single pulse</bdi> را انتخاب کردیم تا یک تک‌پالس هر ۶۴ نماد، معادل ۶۴۰ میکروثانیه، تکرار شود.</li>
+                <li>در شاخهٔ مربعی، <bdi dir="ltr">Repeat</bdi> هر نماد را ۱۰ بار تکرار کرد و <bdi dir="ltr"><code>align_rect</code></bdi> برای هم‌ترازی، ۱۱۰ نمونه تأخیر داد. در شاخهٔ دیگر، <bdi dir="ltr">RRC</bdi> فرستنده نرخ را ۱۰ برابر کرد و <bdi dir="ltr">RRC</bdi> گیرنده با ضریب کاهش نرخ ۱، پالس کسینوس بالارفته را در خروجی ساخت.</li>
+                <li>دو <bdi dir="ltr">File Sink</bdi> از نوع <bdi dir="ltr">Float</bdi> گذاشتیم. خروجی <bdi dir="ltr"><code>align_rect</code></bdi> در <bdi dir="ltr"><code>single_rect.f32</code></bdi> و خروجی فیلتر گیرنده <bdi dir="ltr"><code>rrc_rx</code></bdi> در <bdi dir="ltr"><code>single_rc.f32</code></bdi> ثبت شد.</li>
+                <li>فایل‌ها را در پایتون به‌صورت <bdi dir="ltr">float32</bdi> خواندیم و یک دورهٔ ۶۴۰ نمونه‌ای را دور قلهٔ پالس <bdi dir="ltr">RC</bdi> جدا کردیم. در نمودار زمان، قلهٔ <bdi dir="ltr">RC</bdi> مبدأ محور است. در نمودار فرکانس، طیف هر پالس را با <bdi dir="ltr">FFT</bdi> ۴۰۹۶ نقطه‌ای محاسبه کردیم و بیشینهٔ دامنهٔ هر منحنی را به‌عنوان مرجع ۰ دسی‌بل گرفتیم.</li>
+              </ol>
+              <h4>خروجی شبیه‌سازی</h4>
+              <figure id="lab04-single-pulse-figure">
+                <a class="figure-media" href="task3-q1-single-pulse.webp" target="_blank" rel="noopener" aria-label="نمایش نمودار تک‌پالس در اندازهٔ اصلی">
+                  <img src="task3-q1-single-pulse.webp" width="2048" height="799" loading="lazy" alt="خروجی شبیه‌سازی. پنل چپ پالس مربعی آبی و پالس کسینوس بالارفتهٔ نارنجی را در زمان نشان می‌دهد. پنل راست طیف هر دو پالس را بر حسب کیلوهرتز مقایسه می‌کند.">
+                </a>
+                <figcaption>در پنل چپ، پالس مربعی ۱۰ میکروثانیه طول دارد و پالس کسینوس بالارفته در دو طرف قله دنباله دارد. در پنل راست، اولین فرورفتگی طیف مربعی نزدیک <bdi dir="ltr">±100 kHz</bdi> دیده می‌شود و طیف کسینوس بالارفته حوالی <bdi dir="ltr">±67.5 kHz</bdi> افت شدیدی دارد.</figcaption>
+              </figure>
+              <p>فرکانس قطع نظری پالس کسینوس بالارفته از رابطهٔ <bdi dir="ltr">((1 + α)R<sub>s</sub>)/2</bdi> به دست می‌آید. با رول‌آف ۰٫۳۵ و نرخ نماد ۱۰۰ کیلوباد، این مقدار در هر سمت ۶۷٫۵ کیلوهرتز است. شکل ثبت‌شده همین محدوده را نشان می‌دهد و لوب‌های جانبی پالس مربعی تا فرکانس‌های دورتری ادامه دارند.</p>
             </section>
           </section>
         </div>

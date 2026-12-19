@@ -5,8 +5,14 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/index.html",
-      "bytes": 44738,
-      "sha256": "7dc7d7c947a414c66bfc383fbe9835d65db06b67fe3efd5916ed207ff010fe5a"
+      "bytes": 51194,
+      "sha256": "4580efc4a898a5da004636e513e76daf93721bc1e3770e61f21907069aead1ba"
+    },
+    {
+      "path": "task3-q1-single-pulse.webp",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q1-single-pulse.webp",
+      "bytes": 45834,
+      "sha256": "793ced55eb1822a8b0d3dbeae58245eccb71ec622ccfda14cf8da1619e8c6138"
     }
   ]
 }
