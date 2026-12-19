@@ -1,0 +1,6 @@
+measurement,condition,value,unit,screenshot
+carrier_offset,reading_1_fine_tuning_0_Hz,398.148651,Hz,06_cfo_reading_1.png
+carrier_offset,reading_2_fine_tuning_0_Hz,162.802734,Hz,07_cfo_reading_2.png
+carrier_offset,reading_3_fine_tuning_0_Hz,-84.192505,Hz,08_cfo_reading_3.png
+channel_power,station_90000000_Hz_gain_40_dB,-69.928299,dBFS,09_station_power.png
+channel_power,empty_90200000_Hz_gain_40_dB,-74.663551,dBFS,10_empty_channel_power.png
