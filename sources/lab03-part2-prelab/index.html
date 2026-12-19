@@ -52,6 +52,7 @@
           <a class="question-link" href="#task-7-q1">سؤال ۱ ـ خطوط طیفی MPX</a>
           <a class="question-link" href="#task-7-q2">سؤال ۲ ـ خطای فاز حامل بازسازی‌شده</a>
           <a class="question-link" href="#task-7-q3">سؤال ۳ ـ واتأکید</a>
+          <a class="question-link" href="#task-7-q4">سؤال ۴ ـ ساختار RDS</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
@@ -181,6 +182,25 @@
               <p>مثلاً در فرکانس ۱۰ کیلوهرتز، بهرهٔ کل نسبت به پیام اصلی برابر می‌شود با:</p>
               <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi mathvariant="normal">total,dB</mi></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mfrac><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>10000</mn><mo>×</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>10000</mn><mo>×</mo><mn>75</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mo>−</mo><mn>3.29</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
               <p>در واقع گیرنده فرکانس‌های بالا را بیشتر از مقدار تقویت‌شده در فرستنده تضعیف می‌کند. به همین دلیل صدا کمی خفه‌تر شنیده می‌شود و فرکانس‌های زیر و جزئیات صوتی کمتر به گوش می‌رسند، در حالی که فرکانس‌های پایین تقریباً بدون تغییر باقی می‌مانند.</p>
+            </section>
+            <section id="task-7-q4" aria-labelledby="task-7-q4-title">
+              <h3 class="task-title" id="task-7-q4-title">سؤال ۴ ـ ساختار RDS</h3>
+              <p><strong>صورت سؤال:</strong> مدت یک گروه RDS چقدر است؟ اگر فقط گروه‌های حامل نام ایستگاه پشت سر هم فرستاده شوند، دریافت نام کامل دست‌کم چقدر طول می‌کشد و چرا بیت‌ها تفاضلی کد می‌شوند؟</p>
+              <h4>مدت زمان یک گروه</h4>
+              <p>نرخ ارسال داده در RDS از تقسیم فرکانس زیرحامل ۵۷ کیلوهرتز بر ۴۸ به دست می‌آید:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mfrac><mn>57000</mn><mn>48</mn></mfrac><mo>=</mo><mn>1187.5</mn><mspace width="0.25em"/><mtext>bit/s</mtext></mrow></math></div>
+              <p>هر گروه RDS از چهار بلوک ۲۶ بیتی تشکیل شده است. در هر بلوک ۱۶ بیت اطلاعات و ۱۰ بیت کنترل خطا داریم، پس طول یک گروه ۱۰۴ بیت است. زمان ارسال یک گروه برابر می‌شود با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi mathvariant="normal">group</mi></msub><mo>=</mo><mfrac><mn>104</mn><msub><mi>R</mi><mi>b</mi></msub></mfrac><mo>=</mo><mfrac><mn>104</mn><mn>1187.5</mn></mfrac><mo>≈</mo><mn>0.08758</mn><mspace width="0.25em"/><mtext>s</mtext><mo>=</mo><mn>87.58</mn><mspace width="0.25em"/><mtext>ms</mtext></mrow></math></div>
+              <h4>حداقل زمان دریافت نام ایستگاه</h4>
+              <p>نام ایستگاه یا <bdi dir="ltr">Program Service (PS)</bdi> از هشت کاراکتر تشکیل شده است و در هر گروه نوع صفر، دو کاراکتر از آن ارسال می‌شود. پس برای دریافت نام کامل، به چهار گروه نیاز داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi mathvariant="normal">group</mi></msub><mo>=</mo><mfrac><mn>8</mn><mn>2</mn></mfrac><mo>=</mo><mn>4</mn><mo>,</mo><mspace width="1em"/><msub><mi>T</mi><mi mathvariant="normal">PS,min</mi></msub><mo>=</mo><mn>4</mn><msub><mi>T</mi><mi mathvariant="normal">group</mi></msub><mo>≈</mo><mn>0.3503</mn><mspace width="0.25em"/><mtext>s</mtext></mrow></math></div>
+              <p>بنابراین در حالت ایده‌آل، اگر هر چهار بخش نام پشت سر هم ارسال شوند، گیرنده از قبل همگام شده باشد و هیچ خطایی رخ ندهد، دریافت نام کامل حدود ۰٫۳۵ ثانیه طول می‌کشد. در عمل ممکن است به دلیل ارسال گروه‌های دیگر، خطاهای دریافت یا زمان لازم برای همگام‌شدن، این مدت بیشتر باشد.</p>
+              <h4>دلیل استفاده از کدگذاری تفاضلی</h4>
+              <p>در آشکارسازی <bdi dir="ltr">BPSK</bdi> ممکن است گیرنده با اختلاف فاز ۱۸۰ درجه قفل شود؛ در این حالت صفرها و یک‌ها جابه‌جا می‌شوند. برای جلوگیری از این مشکل، بیت اطلاعات <bdi dir="ltr">b<sub>k</sub></bdi> را به‌صورت تغییر یا عدم تغییر نسبت به بیت کدشدهٔ قبلی نشان می‌دهیم. اگر <bdi dir="ltr">d<sub>k</sub></bdi> بیت کدشده باشد، با عمل <bdi dir="ltr">XOR</bdi> داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>b</mi><mi>k</mi></msub><mo>,</mo><mspace width="1em"/><msub><mi>b</mi><mi>k</mi></msub><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></div>
+              <p>حتی اگر به دلیل ابهام فاز تمام بیت‌های کدشده معکوس شوند، نتیجهٔ دیکد تفاضلی تغییری نمی‌کند:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>(</mo><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>⊕</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>⊕</mo><mrow><mo>(</mo><mrow><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub></mrow></math></div>
+              <p>به این ترتیب گیرنده برای بازیابی درست داده لازم نیست بداند که کدام‌یک از دو فاز مطلق BPSK متناظر با صفر است.</p>
             </section>
           </section>
         </div>
