@@ -1,7 +1,7 @@
 {
-  "reports": 8,
-  "pages": 17,
-  "unchanged_original_assets": 161,
+  "reports": 9,
+  "pages": 18,
+  "unchanged_original_assets": 177,
   "checks": [
     {
       "page": "reports/lab00-report/index.html",
@@ -160,12 +160,23 @@
     {
       "page": "reports/lab03-part1-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "4a08463babc040062de20bad5abdbc04bc85a1a681340cdf21ad1f5efc832590",
+      "text_sha256": "763ece7442f1380d0571af26db6c1aa8c76ca83a7d689f16c54d5bd649f9d099",
       "table": 5,
       "img": 12,
       "figure": 11,
       "pre": 4,
       "math": 77,
+      "svg": 0
+    },
+    {
+      "page": "reports/lab03-part2-report/index.html",
+      "verification": "exact Persian text match",
+      "text_sha256": "67e83be0d4c579f414de8f0d65c65f0313b2fe04cf361b91444a321c01905cc9",
+      "table": 3,
+      "img": 6,
+      "figure": 5,
+      "pre": 4,
+      "math": 75,
       "svg": 0
     },
     {
