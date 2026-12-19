@@ -1,0 +1,132 @@
+{
+  "id": "lab03-part3-report",
+  "origin": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/",
+  "files": [
+    {
+      "path": "01_rx_channel_on.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/01_rx_channel_on.png",
+      "bytes": 799347,
+      "sha256": "cbe0c6850217f9aa43408f3cb0ec70398564a21b82511d0043669eebd1356203"
+    },
+    {
+      "path": "02_rx_initial_null_sweep.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/02_rx_initial_null_sweep.png",
+      "bytes": 788346,
+      "sha256": "3d63289659edc0dc2217d5c030751e8be21575359d7346b669610fd7b4c65004"
+    },
+    {
+      "path": "03_rx_first_carrier_null.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/03_rx_first_carrier_null.png",
+      "bytes": 729052,
+      "sha256": "f4eaa9c0c73adf30f9bd405ef04334bc4b0861d7a0187b3249933b5a0ffd3f68"
+    },
+    {
+      "path": "04_rx_second_carrier_null.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/04_rx_second_carrier_null.png",
+      "bytes": 751189,
+      "sha256": "f934076e9b8f887e36cde6cf49ec9ee4c4915d2723fc3b219c081d6830ca681e"
+    },
+    {
+      "path": "06_tx_3khz.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/06_tx_3khz.png",
+      "bytes": 674049,
+      "sha256": "78a25a2a70c837b7b8ae3c048e7aadd1593c24f8dd3ad5dc3a50f4e83abad628"
+    },
+    {
+      "path": "07_rx_3khz_bandwidth.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/07_rx_3khz_bandwidth.png",
+      "bytes": 812067,
+      "sha256": "1e831c4e9323a6a11d9ee079dc2613a6813cd2f0f26d57e3894f35984e14468f"
+    },
+    {
+      "path": "FM_Lab_Part3_Overleaf.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/FM_Lab_Part3_Overleaf.zip",
+      "bytes": 4612507,
+      "sha256": "a0e80b5ae4c27bdb28c32c3a6bb60b1a9f2b440608fb26ba9ddc9127aeefe3b8"
+    },
+    {
+      "path": "README.md",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/README.md",
+      "bytes": 1704,
+      "sha256": "5e54aea0750f3c0b45f5a0d5d5319f399f93f1dc9d87ff947d58654310101ce2"
+    },
+    {
+      "path": "analyze_iq.py",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/analyze_iq.py",
+      "bytes": 8170,
+      "sha256": "84d31b95e73c5a9360bad7f53469bdb4d6831aef32355af36b913fbd6dd0f4d0"
+    },
+    {
+      "path": "fm-flowgraphs.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/fm-flowgraphs.zip",
+      "bytes": 28953,
+      "sha256": "fd98ba853dc499e1ad256b2957733750b22ccabd6efa5f9085cfa118d8437627"
+    },
+    {
+      "path": "fm-part3.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/fm-part3.pdf",
+      "bytes": 3239707,
+      "sha256": "c14f4c0bf6e437da8ed6707ffd198a32af6b94c5f664ae4dcfc66ea27121601d"
+    },
+    {
+      "path": "fm-part3.tex",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/fm-part3.tex",
+      "bytes": 22089,
+      "sha256": "9ac2ef8e35527938730e582f069c10a65f7df61b04722f79dcad9d42bc99cffe"
+    },
+    {
+      "path": "fm.css",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/fm.css",
+      "bytes": 12333,
+      "sha256": "a81c8557827c256ad683306b7d8e3b8f06bf6d8e8b857e3b448cf7a95f7752fb"
+    },
+    {
+      "path": "fm.js",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/fm.js",
+      "bytes": 3168,
+      "sha256": "3e0bfa225c76e637f8e21afab9af7dce4c2b46c68ddb4780c5b40a7b7311e38e"
+    },
+    {
+      "path": "gui_readings.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/gui_readings.csv",
+      "bytes": 1437,
+      "sha256": "cd09d83199fe1102c9a44d918586173e8ec1e2f65094e921b6d57d4e33eb6175"
+    },
+    {
+      "path": "index.html",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/index.html",
+      "bytes": 94643,
+      "sha256": "76723a1b930964ff367ea571b02ab264a8116a8e8a2ab4b56a11b6c12e79d7b4"
+    },
+    {
+      "path": "iq_power_bandwidth.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/iq_power_bandwidth.pdf",
+      "bytes": 64509,
+      "sha256": "4a6cc063f4a8510f402bdd8b66f4d9c83407ba2025b3d6472345f4088f5cf765"
+    },
+    {
+      "path": "iq_power_bandwidth.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/iq_power_bandwidth.png",
+      "bytes": 102788,
+      "sha256": "24046731aa3e8df66f8931ad56fd9553c3f66b781823dfe51b6b857eaf75c90d"
+    },
+    {
+      "path": "iq_sideband_levels.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/iq_sideband_levels.pdf",
+      "bytes": 15141,
+      "sha256": "7c668177cbf141b5abd7d240ec628c6e2ad5c38596f1e7e1f1db8e1b393cbb20"
+    },
+    {
+      "path": "iq_sideband_levels.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/iq_sideband_levels.png",
+      "bytes": 66573,
+      "sha256": "e0b39b3d035a8d05ebb16af0472a5c8cebb8e0524954093b01626b081a588789"
+    },
+    {
+      "path": "iq_summary.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part3-report/iq_summary.csv",
+      "bytes": 732,
+      "sha256": "1d1faa87d4d5977ec5ebe11b7ca1d520d7d602a86dcb66cd97eed8b82d25cb9c"
+    }
+  ]
+}
