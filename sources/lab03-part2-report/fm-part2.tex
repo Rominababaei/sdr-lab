@@ -1,0 +1,358 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[top=22mm,bottom=18mm,left=21mm,right=21mm,headheight=16pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[bidi=default]{babel}
+\babelprovide[import,main]{persian}
+\babelprovide[import]{english}
+\babelfont[persian]{rm}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[persian]{sf}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[english]{rm}{Latin Modern Roman}
+\babelfont[english]{sf}{Latin Modern Sans}
+\babelfont[english]{tt}[BoldFont=lmmonolt10-bold.otf]{Latin Modern Mono}
+
+\definecolor{Ink}{HTML}{152A39}
+\definecolor{Teal}{HTML}{126E68}
+\definecolor{Muted}{HTML}{4F616E}
+\definecolor{Tint}{HTML}{E9F3F2}
+\definecolor{Rule}{HTML}{D3E1E6}
+\definecolor{Pale}{HTML}{F4F8FA}
+\graphicspath{{figures/}}
+\hypersetup{
+  pdftitle={FM Receiver Lab Report - Section 2},
+  pdfauthor={Romina Babaei},
+  pdfsubject={PLL loop bandwidth and comparison of FM detectors}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{7pt}
+\linespread{1.19}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\color{Ink}
+
+\newcommand{\en}[1]{\mbox{\foreignlanguage{english}{#1}}}
+\newcommand{\code}[1]{\mbox{\foreignlanguage{english}{\mdseries\ttfamily #1}}}
+\newcolumntype{J}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=centering,
+  singlelinecheck=false,skip=4pt}
+\addto\captionspersian{%
+  \renewcommand{\figurename}{شکل}%
+  \renewcommand{\tablename}{جدول}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{Muted}\beginR آزمایشگاه رادیو نرم‌افزار\endR}
+\fancyhead[L]{\small\color{Muted}\beginR آزمایش ۳ \enspace|\enspace بخش ۲\endR}
+\fancyfoot[R]{\small\color{Muted}\beginR مقایسهٔ تمایزگر و آشکارساز \en{PLL}\endR}
+\fancyfoot[L]{\small\color{Teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\newcommand{\reportsection}[2]{%
+  \par\noindent{\Large\color{Teal}\bfseries \if\relax\detokenize{#1}\relax\else #1\enspace\fi #2\par}%
+  \vspace{2pt}%
+}
+\newcommand{\subtopic}[1]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{Ink} #1\par}%
+  \vspace{1pt}%
+}
+\newcommand{\strip}[1]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \beginL\colorbox{Tint}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+      \selectlanguage{persian}\raggedleft #1
+    \end{minipage}%
+  }%
+  \endL\endgroup\par
+}
+\newcommand{\metric}[2]{%
+  \begin{minipage}[t]{.234\linewidth}%
+    \centering{\large\bfseries\color{Teal} #1\par}%
+    {\small #2\par}%
+  \end{minipage}%
+}
+\newcommand{\shot}[3][.94]{%
+  \par\begingroup\centering\setlength{\fboxsep}{0pt}%
+  \beginL\fcolorbox{Rule}{white}{\includegraphics[width=#1\linewidth]{#2}}\endL\par
+  \captionsetup{width=#1\linewidth}%
+  \captionof{figure}{#3}\par
+  \endgroup\vspace{3pt}%
+}
+\begin{document}
+
+{\small\bfseries\color{Teal} دانشکدهٔ مهندسی برق، دانشگاه صنعتی شریف\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{Ink} آشکارساز همدوس و مقایسهٔ دو آشکارساز\par}
+\vspace{4pt}
+{\large\color{Muted} گزارش آزمایش رادیو \en{FM}، جلسهٔ اول، بخش ۲\par}
+\vspace{5pt}
+{\normalsize رومینا بابائی\par}
+\vspace{6pt}
+
+\strip{%
+  \metric{$90.000\,\mathrm{MHz}$}{فرکانس ایستگاه}\hfill
+  \metric{$0.30$}{تنظیم مقایسهٔ شنیداری}\hfill
+  \metric{$0.15$}{تنظیم آزمون سیگنال ضعیف}\hfill
+  \metric{$3\times10\,\mathrm{s}$}{ضبط در سه سطح بهره}%
+}
+
+\subtopic{خلاصهٔ اجرا}
+\textbf{هر سه بند بخش دوم دستورکار کامل انجام شد.}
+صدای خروجی تمایزگر و \en{PLL} را مقایسه کردیم، پهنای حلقه را در
+شش پله تغییر دادیم و سطح پایلوت و نویز را در سه بهره اندازه گرفتیم.
+در هر بهره یک ضبط ده‌ثانیه‌ای \en{I/Q} گرفتیم. فایل‌های خام ضبط به‌دلیل حجم زیاد در پیوست قرار نگرفته‌اند. \cite{manual}
+
+\reportsection{۱.}{مقایسهٔ شنیداری با حلقهٔ پهن}
+روی ایستگاه $90\,\mathrm{MHz}$، بهرهٔ \en{RF} را روی $40\,\mathrm{dB}$،
+تنظیم ریز را روی $+160\,\mathrm{Hz}$ و انحراف تنظیمی را روی $75\,\mathrm{kHz}$
+گذاشتیم. پهنای صوتی $15\,\mathrm{kHz}$، واتأکید $50\,\mu\mathrm{s}$
+و مقدار \en{Volume} برابر $0.38$ بود. با \en{\texttt{pll\_bw} = $0.30$}
+چند بار بین دو خروجی جابه‌جا شدیم و به برنامهٔ رادیویی گوش دادیم.
+\textbf{در این مقایسه، خروجی \en{PLL} بهتر شنیده شد.}
+
+\shot[.82]{01_pll_listening_setup.png}{تنظیمات بند اول و نمای طیف کانال با انتخاب آشکارساز \en{PLL}.}
+
+در تمایزگر، اختلاف فاز دو نمونهٔ پیاپی از
+$\arg(x[n]\,x^*[n-1])$ به دست می‌آید. بنابراین نویز فاز هم تفاضل‌گیری
+می‌شود و سهم تغییرات سریع آن در خروجی بیشتر است. \en{PLL} هنگام قفل
+از خطای فاز و بازخورد برای تخمین فرکانس استفاده می‌کند. در تنظیم $0.30$،
+حلقه تغییرات لازم برای بازیابی صوت را دنبال می‌کند و بخشی از نوسان‌های
+سریع ناشی از نویز را تضعیف می‌کند. این رفتار با برتری شنیداری
+مشاهده‌شده سازگار است.~\cite{prelab}
+طبق دستورکار، برای حلقهٔ پهن معمولاً دو خروجی تقریباً یکسان شنیده می‌شوند. برتری شنیداری گزارش‌شده در این اجرا یک مشاهدهٔ کیفی است، نه اندازه‌گیری نسبت سیگنال به نویز صوت.
+
+شکل ۱ تنظیم‌های گیرنده و طیف کانال در ورودی مشترک آشکارسازها را نشان
+می‌دهد. مقایسهٔ کیفیت صوت در این بند از راه شنیدن برنامه انجام شد.
+
+\newpage
+
+\reportsection{۲.}{اثر پهنای حلقه بر خروجی \en{PLL}}
+کنترل پهنای حلقه را از $0.50$ در شش پله تا $0.02$ پایین آوردیم.
+در هر پله کیفیت صدا و تشخیص‌پذیری مؤلفه‌های بالای
+$23\,\mathrm{kHz}$ را بررسی کردیم. سطح خط $19\,\mathrm{kHz}$ را
+از دو منحنی هم‌زمان نمایشگر \en{Detector outputs} خواندیم و اختلاف
+زیر را در جدول ۵ ثبت کردیم.~\cite{data}
+\[
+\Delta L_{19}=L_{19,\mathrm{PLL}}-L_{19,\mathrm{quad}}.
+\]
+برای محاسبهٔ نظری پهنای حلقه، طبق دستورکار و با نرخ ورودی
+آشکارساز $f_q=240\,\mathrm{kS/s}$ از رابطهٔ زیر استفاده کردیم.~\cite{flowgraph,manual}
+\[
+B_L \simeq 1.06\,\mathrm{pll\_bw}\,f_q,\qquad
+B_L\big|_{\mathrm{pll\_bw}=0.15}\simeq1.06(0.15)(240)=38.16\,\mathrm{kHz}.
+\]
+
+\begingroup\small
+\setlength{\tabcolsep}{5.3pt}
+\setcounter{table}{4}
+\captionof{table}{اثر پهنای حلقه بر خروجی \en{PLL} برای ایستگاه ۹۰ مگاهرتز}
+\begin{tabularx}{\linewidth}{P{.24\linewidth} c J c c}
+\toprule
+\rowcolor{Pale}
+\textbf{مؤلفه‌های بالای $23\,\mathrm{kHz}$ دیده می‌شوند؟}
+  & \shortstack{\textbf{$\Delta L_{19}$}\\\en{dB}}
+  & \textbf{صدا سالم است؟}
+  & \shortstack{\beginR\textbf{$B_L$ نظری}\endR\\\en{kHz}}
+  & \textbf{\code{pll\_bw}} \\
+\midrule
+خیر & $-0.2$ & بله & $127.200$ & $0.50$ \\
+خیر & $-1.1$ & بله & $76.320$ & $0.30$ \\
+خیر & $-8.5$ & صدا عالی است & $38.160$ & $0.15$ \\
+خیر & $-18.1$ & بله، ضعیف‌تر از حالت قبل & $20.352$ & $0.08$ \\
+خیر & $-26.3$ & خیر & $10.176$ & $0.04$ \\
+خیر & $-51.1$ & خیر، صدا درنمی‌آید & $5.088$ & $0.02$ \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\shot[.94]{pilot_attenuation_sweep.pdf}{تغییر سطح پایلوت \en{PLL} نسبت به تمایزگر بر اساس قرائت‌های جدول ۵.}
+
+در حلقهٔ پهن، اختلاف سطح پایلوت کوچک بود. با باریک‌کردن حلقه از
+$0.50$ تا $0.02$، اختلاف از $-0.2$ به $-51.1\,\mathrm{dB}$ رسید.
+مقدار منفی به معنای پایین‌تر بودن خط پایلوت در خروجی \en{PLL} است.
+در $0.15$ صدا عالی و در $0.08$ هنوز شنیدنی بود، اما کیفیتش افت کرد.
+برای مقایسه در سه سطح سیگنال، $0.15$ را به‌عنوان باریک‌ترین تنظیمِ
+آزموده‌شده با صدای سالم و بدون افت محسوس انتخاب کردیم.
+افت شدید کیفیت زیر حدود $0.1$ با پیش‌بینی دستورکار سازگار است؛ حلقهٔ بیش از حد باریک دیگر تغییرات فرکانس لحظه‌ای را به‌خوبی دنبال نمی‌کند.
+
+\newpage
+
+\reportsection{}{دو نمونه از طیف خروجی آشکارسازها}
+شکل‌های ۳ و ۴ دو نمونه از پویش پهنای حلقه‌اند. منحنی آبی خروجی
+\en{Quadrature Demod} و منحنی قرمز خروجی
+\en{PLL} است. قله‌های متقارن نزدیک $\pm19\,\mathrm{kHz}$
+همان پایلوت استریو در طیف دوسویهٔ سیگنال حقیقی‌اند. در نمونهٔ الف،
+افت پایلوت قرمز نسبت به آبی بیشتر از نمونهٔ ب است.
+
+\shot[.97]{02_detector_outputs_sample_a.png}{نمونهٔ الف از خروجی دو آشکارساز در بند دوم. پایلوت در منحنی قرمز ضعیف‌تر دیده می‌شود.}
+\shot[.97]{03_detector_outputs_sample_b.png}{نمونهٔ ب از همان پویش. فاصلهٔ سطح دو پایلوت از نمونهٔ الف کمتر است.}
+
+در هر دو تصویر، طول \en{FFT} برابر ۴۰۹۶ و پنجره
+\en{Blackman--Harris} است. فاصلهٔ نمونه‌های محور فرکانس حدود
+$240000/4096=58.59\,\mathrm{Hz}$ است. مقدار \code{pll\_bw}
+در قابِ این دو تصویر دیده نمی‌شود. قرائت هر پله از جدول ۵ گرفته شده است.
+
+\subtopic{پرسش ۳. چرا حلقهٔ باریک مؤلفه‌های ۳۸ و ۵۷ کیلوهرتز را از دست می‌دهد؟}
+در حالت قفل، پاسخ دنبال‌کردن \en{PLL} برای تغییرات فرکانسِ ورودی
+رفتاری شبیه پایین‌گذر دارد. با کاهش پهنای حلقه، تغییرات سریعِ
+فرکانس لحظه‌ای در تخمین خروجی تضعیف می‌شوند. به همین دلیل، باند
+اختلاف کانال‌های چپ و راست، $L-R$، در اطراف زیرحامل
+$38\,\mathrm{kHz}$ و دادهٔ \en{RDS} در اطراف $57\,\mathrm{kHz}$
+زودتر از بخش کم‌فرکانس صوت از دست می‌روند. با باریک‌ترشدن حلقه،
+حتی پایلوت $19\,\mathrm{kHz}$ نیز افت می‌کند.~\cite{prelab,manual}
+
+پهنای $B_L$ در جدول ۵ برآورد نظری پهنای مؤثر حلقه است. میزان عبور هر
+مؤلفه به پاسخ حلقه در همان فرکانس وابسته است. در این اجرا، مؤلفه‌های
+بالای $23\,\mathrm{kHz}$ در هیچ پله‌ای با اطمینان تفکیک نشدند.
+حامل $38\,\mathrm{kHz}$ در استریوی \en{FM} سرکوب می‌شود و
+اطلاعات $L-R$ در باندهای جانبی آن قرار دارد. بنابراین آزمون این بخش بر
+اندازه‌گیری خط روشن‌ترِ $19\,\mathrm{kHz}$ تکیه می‌کند.
+
+\newpage
+
+\reportsection{۳.}{مقایسه در سه سطح سیگنال و ضبط \en{I/Q}}
+\code{pll\_bw} را روی $0.15$ ثابت نگه داشتیم و بهرهٔ گیرنده را بین
+۳۰، ۳۵ و ۴۰ دسی‌بل تغییر دادیم. در هر سطح، توان کانال را از
+نمایشگر \en{Channel power} ثبت کردیم و سطح پایلوت ۱۹ کیلوهرتز
+و سطح نویز نزدیک ۱۷ کیلوهرتز را از خروجی هر دو آشکارساز خواندیم.
+
+\begingroup\small
+\setlength{\tabcolsep}{4.8pt}
+\captionof{table}{مقایسهٔ دو آشکارساز در سه بهره با \en{\texttt{pll\_bw} = $0.15$}}
+\begin{tabularx}{\linewidth}{J c c c c c c}
+\toprule
+\rowcolor{Pale}
+  & \multicolumn{2}{c}{\textbf{\en{PLL}}}
+  & \multicolumn{2}{c}{\textbf{تمایزگر}}
+  & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\rowcolor{Pale}
+\textbf{مشاهدهٔ شنیداری}
+  & \shortstack{\textbf{نویز}\\\en{17 kHz}\\\en{dB}}
+  & \shortstack{\textbf{پایلوت}\\\en{19 kHz}\\\en{dB}}
+  & \shortstack{\textbf{نویز}\\\en{17 kHz}\\\en{dB}}
+  & \shortstack{\textbf{پایلوت}\\\en{19 kHz}\\\en{dB}}
+  & \shortstack{\beginR\textbf{توان کانال}\endR\\\en{dBFS}}
+  & \shortstack{\textbf{بهره}\\\en{dB}} \\
+\midrule
+کلاً شنیده نشد & $-58.8$ & \beginR دیده نشد\endR & $-44.1$ & \beginR دیده نشد\endR & $-74$ & $30$ \\
+تقریباً شنیده نشد & $-61.6$ & $-51.2$ & $-47.39$ & $-40.8$ & $-76$ & $35$ \\
+با کیفیتِ کم شنیده شد & $-56.3$ & $-54.2$ & $-49.3$ & $-39.3$ & $-70$ & $40$ \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+سطح بیشترِ پایلوت نسبت به نویز محلی را با $\Gamma=L_{19}-L_{17}$
+به دست آوردیم. $\Gamma$ اختلاف دو قرائت طیفی است و با
+\en{SNR} انتگرالی باند صوت تفاوت دارد. در بهرهٔ $30\,\mathrm{dB}$،
+پایلوت در هیچ خروجی تفکیک نشد و $\Gamma$ عددی گزارش نمی‌شود. در اکسل اصلی «نزدیک صفر» به‌صورت کیفی نوشته شده است؛ این عبارت قرائت عددی صفر دسی‌بل نیست.
+
+\begingroup\small
+\captionof{table}{اختلاف سطح پایلوت و نویز محلی، بر حسب دسی‌بل}
+\begin{tabularx}{\linewidth}{J c c c}
+\toprule
+\rowcolor{Pale}
+\textbf{برآیند مقایسه} & \textbf{$\Gamma_{\mathrm{PLL}}$}
+  & \textbf{$\Gamma_{\mathrm{quad}}$} & \textbf{بهره} \\
+\midrule
+پایلوت تفکیک نشد & \textemdash & \textemdash & $30$ \\
+برتری \en{PLL} به اندازهٔ $3.81$ & $10.40$ & $6.59$ & $35$ \\
+برتری تمایزگر به اندازهٔ $7.90$ & $2.10$ & $10.00$ & $40$ \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\shot[.98]{weak_signal_comparison.pdf}{چپ، سطح پایلوت و نویز نزدیک آن. راست، اختلاف همین دو سطح برای هر آشکارساز.}
+
+\subtopic{ثبت دادهٔ خام}
+\textbf{در هر یک از بهره‌های ۳۰، ۳۵ و ۴۰ دسی‌بل یک ضبط ده‌ثانیه‌ای
+\en{I/Q} انجام دادیم.} در هر بهره، گزینهٔ \en{Record I/Q} را فعال کردیم
+و پس از ده ثانیه آن را بستیم. ضبط از جریان مختلط مشترک در نرخ
+$240\,\mathrm{kS/s}$ انجام می‌شود. برای نمونه‌های مختلط ۸ بایتی،
+حجم اسمی هر ضبط ده‌ثانیه‌ای حدود ۱۹٫۲ مگابایت است.
+به‌دلیل حجم بالای سه ضبط، فایل‌های خام در بستهٔ گزارش قرار نگرفته‌اند.~\cite{flowgraph}
+
+\newpage
+
+\reportsection{}{پاسخ پرسش ۴ و تحلیل داده‌ها}
+\subtopic{در سیگنال ضعیف، کدام آشکارساز نسبت پایلوت به نویز بهتری داشت؟}
+در قرائت ضعیفِ قابل مقایسه در بهرهٔ $35\,\mathrm{dB}$،
+\textbf{\en{PLL} به اندازهٔ $3.81\,\mathrm{dB}$ برتری داشت.} محاسبه‌ها
+از قرائت‌های جدول ۶ به دست می‌آیند.
+\[
+\begin{array}{r@{\quad}l@{\quad}l}
+& \text{Quadrature demod} & \text{PLL}\\[2pt]
+G_{\mathrm{RF}}=35\,\mathrm{dB}
+ & -40.80-(-47.39)=6.59\,\mathrm{dB}
+ & -51.20-(-61.60)=10.40\,\mathrm{dB}\\[2pt]
+G_{\mathrm{RF}}=40\,\mathrm{dB}
+ & -39.30-(-49.30)=10.00\,\mathrm{dB}
+ & -54.20-(-56.30)=2.10\,\mathrm{dB}.
+\end{array}
+\]
+در بهرهٔ ۳۵ دسی‌بل، \en{PLL} سطح نویز حوالی ۱۷ کیلوهرتز را نسبت به
+تمایزگر $14.21\,\mathrm{dB}$ پایین آورد. افت خط پایلوت
+$10.40\,\mathrm{dB}$ بود. از آنجا که افت نویز بیشتر بود، جدایی پایلوت از
+کف نویز $14.21-10.40=3.81\,\mathrm{dB}$ بهتر شد.
+در بهرهٔ ۴۰ دسی‌بل، افت نویز $7.0\,\mathrm{dB}$ و افت پایلوت
+$14.9\,\mathrm{dB}$ بود. در آن برداشت، تمایزگر با اختلاف
+$7.90\,\mathrm{dB}$ بهتر بود. در بهرهٔ ۳۰ دسی‌بل، نویز محلی \en{PLL}
+$14.7\,\mathrm{dB}$ پایین‌تر بود، اما از روی آن نمی‌توان برای
+پایلوتِ تفکیک‌نشده نسبت تعیین کرد.
+
+\subtopic{ارتباط نتیجه با پهنای حلقه و پهنای کانال}
+در تنظیم $0.15$، برآورد نظری $B_L=38.16\,\mathrm{kHz}$ است که حدود
+$19.1\%$ پهنای مرجع $200\,\mathrm{kHz}$ کانال است. پهنای تنظیمی فیلتر
+کانال در فلوگراف از $\min[2(75+15),200]=180\,\mathrm{kHz}$ به دست
+می‌آید. با این مبنا، نسبت حدود $21.2\%$ است. برای نویز با چگالی طیفی
+تقریباً تخت، کوچک‌ترشدن پهنای مؤثر
+نویز کل عبوری را کم می‌کند. در عین حال، پاسخ حلقه در ۱۹ کیلوهرتز
+سطح خود پایلوت را هم تغییر می‌دهد. پایلوت زمانی بهتر از نویز محلی
+جدا می‌شود که کاهش نویزِ نزدیک پایلوت از تضعیف خود پایلوت بیشتر باشد.
+این شرط در قرائت ۳۵ دسی‌بل برقرار بود و در قرائت ۴۰ دسی‌بل برقرار نبود.~\cite{flowgraph,prelab}
+
+\subtopic{دقت قرائت‌ها}
+توان ثبت‌شدهٔ کانال در سه بهره به‌ترتیب $-74$، $-76$ و
+$-70\,\mathrm{dBFS}$ بود. تغییر بهره و نوسان قرائت را باید در
+تفسیر این اعداد در نظر گرفت. اختلاف سطح پایلوت در $0.15$ از
+جدول ۵ برابر $-8.5\,\mathrm{dB}$ و از برداشت ۴۰ دسی‌بل جدول ۶
+برابر $-14.9\,\mathrm{dB}$ است. دو برداشتِ جداگانه $6.4\,\mathrm{dB}$
+اختلاف دارند. اگر آزمایش را تکرار می‌کردیم، با طول \en{FFT} و تنظیم
+میانگین‌گیری ثابت، برای هر حالت چند قرائت می‌گرفتیم و پراکندگی را هم
+کنار میانگین گزارش می‌کردیم.
+
+\subtopic{بازتولید و سهم کار}
+گروه آزمایش هر سه بند، قرائت نمودارها و ضبط‌ها را انجام داد.
+در بستهٔ گزارش، اکسل قرائت‌ها، جدول‌های قابل بازخوانی و کد بازتولید
+نمودارها قرار دارند. از \en{ChatGPT} در تدوین گزارش، بررسی محاسبات و
+آماده‌سازی نمودارها استفاده شد.
+
+\begingroup\small
+\renewcommand{\refname}{منابع}
+\begin{thebibliography}{9}
+  \bibitem{manual}
+  آزمایشگاه رادیو نرم‌افزار. «رادیو \en{FM}، دستورکار آزمایش».
+  صفحهٔ ۷، بخش دوم و جدول‌های ۵ و ۶.
+  \bibitem{prelab}
+  آزمایشگاه رادیو نرم‌افزار. «رادیو \en{FM}، استریو و \en{RDS}، راهنمای پیش از جلسه».
+  بخش آشکارسازی \en{FM}، حلقهٔ قفل فاز و نویز.
+  \bibitem{flowgraph}
+  فلوگراف گیرنده در بستهٔ آزمایش، \code{lab02\_fm\_rx.grc}.
+  \bibitem{data}
+  داده‌های ثبت‌شدهٔ گروه در فایل اکسل جدول‌های ۵ و ۶ و سه تصویر
+  از محیط گیرندهٔ \en{GNU Radio}، پیوست این بخش.
+\end{thebibliography}
+\endgroup
+
+\end{document}

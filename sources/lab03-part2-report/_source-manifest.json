@@ -1,0 +1,108 @@
+{
+  "id": "lab03-part2-report",
+  "origin": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/",
+  "files": [
+    {
+      "path": "01_pll_listening_setup.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/01_pll_listening_setup.png",
+      "bytes": 864186,
+      "sha256": "6a2999a1aed5bce74fbe5bd65e55ac7facf00f8a189d76d2956def406a89e5c2"
+    },
+    {
+      "path": "02_detector_outputs_sample_a.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/02_detector_outputs_sample_a.png",
+      "bytes": 695634,
+      "sha256": "1d8fcfbe32c25ac19ac47633f860b3d7a3678f9cbabb4c1886b4537360a84e50"
+    },
+    {
+      "path": "03_detector_outputs_sample_b.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/03_detector_outputs_sample_b.png",
+      "bytes": 687005,
+      "sha256": "f485af7d86dcd51604f4f493752aa25bdff3c811d2bbc5478832797e505dfeaf"
+    },
+    {
+      "path": "FM_Lab_Part2_Overleaf.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/FM_Lab_Part2_Overleaf.zip",
+      "bytes": 2390418,
+      "sha256": "c5f462749457c289a54ef082c0c4d1427790efb2aca46a3848f929f150e7c538"
+    },
+    {
+      "path": "FM_Tables_5_6.xlsx",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/FM_Tables_5_6.xlsx",
+      "bytes": 22578,
+      "sha256": "a6100de1ecba8a254d4464f325ce19f57df6aa4744e45e6907490a217f44e04d"
+    },
+    {
+      "path": "fm-part2.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/fm-part2.pdf",
+      "bytes": 1709629,
+      "sha256": "1aa5e2fbd841e71680bf51a0c8193593a64c63e4175ed4c32c83a8fc462c27ef"
+    },
+    {
+      "path": "fm-part2.tex",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/fm-part2.tex",
+      "bytes": 20775,
+      "sha256": "752b2c91f53921b308f6642148ca992dc5f348f7c4f09b7ad369742440297355"
+    },
+    {
+      "path": "fm.css",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/fm.css",
+      "bytes": 11137,
+      "sha256": "03043dc7963bad8783bf63a98786043450c92394c855b86400db74399375075d"
+    },
+    {
+      "path": "fm.js",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/fm.js",
+      "bytes": 3168,
+      "sha256": "3e0bfa225c76e637f8e21afab9af7dce4c2b46c68ddb4780c5b40a7b7311e38e"
+    },
+    {
+      "path": "index.html",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/index.html",
+      "bytes": 61792,
+      "sha256": "729ab0f54bd81f52ad1254993ff43f5db4aa1a5cc8a58886f8ff6791df9fdd3b"
+    },
+    {
+      "path": "pilot_attenuation_sweep.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/pilot_attenuation_sweep.pdf",
+      "bytes": 12675,
+      "sha256": "aca5632fd7525dce36673e3b21853ba270b626fcef19f0c5953fb90472dba0e9"
+    },
+    {
+      "path": "pilot_attenuation_sweep.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/pilot_attenuation_sweep.png",
+      "bytes": 58086,
+      "sha256": "158170f4a355c5714fd56f2a100e222396f09b0be06720f8153f0f7fda689581"
+    },
+    {
+      "path": "plot_pll_comparison.py",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/plot_pll_comparison.py",
+      "bytes": 4364,
+      "sha256": "43cf46e76b2f9cd7c028d7f52ad55e4171a906469fc95a7ac1b5f39b0cd34623"
+    },
+    {
+      "path": "table_5.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/table_5.csv",
+      "bytes": 360,
+      "sha256": "e741cb5b7516305eaa7e2a1ecfacd9c55cf4fb9712c0c3663e5706974e37039b"
+    },
+    {
+      "path": "table_6.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/table_6.csv",
+      "bytes": 315,
+      "sha256": "b54e5f0a85c6e4c7fa51176eb37a6ff9a8bb3c61807d52a7e02b2e78373dc8e0"
+    },
+    {
+      "path": "weak_signal_comparison.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/weak_signal_comparison.pdf",
+      "bytes": 16853,
+      "sha256": "a62e0a241980a14bdfcc44a6c1b82bbced4537a256e8397933ce230e490d2ce4"
+    },
+    {
+      "path": "weak_signal_comparison.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part2-report/weak_signal_comparison.png",
+      "bytes": 98660,
+      "sha256": "8a3c979cc5ee962c22ce06e78203cc3d87068259a209956386c970a526bc0d55"
+    }
+  ]
+}
