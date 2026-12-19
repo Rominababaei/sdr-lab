@@ -5,14 +5,26 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/index.html",
-      "bytes": 51194,
-      "sha256": "4580efc4a898a5da004636e513e76daf93721bc1e3770e61f21907069aead1ba"
+      "bytes": 55283,
+      "sha256": "39e54b0e46f4fd1c8acc3aae16ffa3aad0f65eb9f85229b543fb8509b9109f9e"
     },
     {
       "path": "task3-q1-single-pulse.webp",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q1-single-pulse.webp",
       "bytes": 45834,
       "sha256": "793ced55eb1822a8b0d3dbeae58245eccb71ec622ccfda14cf8da1619e8c6138"
+    },
+    {
+      "path": "task3-q2-decision-samples.webp",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q2-decision-samples.webp",
+      "bytes": 37604,
+      "sha256": "1b4c884350baa2cf3ad8a229e3e051814ed4e9457e20f7ef9c515728035e35af"
+    },
+    {
+      "path": "task3-q2-aligned-signals.webp",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q2-aligned-signals.webp",
+      "bytes": 68960,
+      "sha256": "971e4b4bfe68d43160fab471a3ccc92544c3ff51dd8f2b5842d2a0f62f95d00f"
     }
   ]
 }

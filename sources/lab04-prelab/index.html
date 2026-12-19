@@ -59,6 +59,7 @@
         <nav class="outline-card" aria-label="فهرست تکلیف ۳">
           <h2><a href="#task-3">تکلیف ۳</a></h2>
           <a class="question-link" href="#task-3-q1">بخش ۱ ـ تک‌پالس مربعی و کسینوس بالارفته</a>
+          <a class="question-link" href="#task-3-q2">بخش ۲ ـ نمونه‌های تصمیم پس از فیلتر منطبق</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش چهارم">
@@ -212,6 +213,29 @@
                 <figcaption>در پنل چپ، پالس مربعی ۱۰ میکروثانیه طول دارد و پالس کسینوس بالارفته در دو طرف قله دنباله دارد. در پنل راست، اولین فرورفتگی طیف مربعی نزدیک <bdi dir="ltr">±100 kHz</bdi> دیده می‌شود و طیف کسینوس بالارفته حوالی <bdi dir="ltr">±67.5 kHz</bdi> افت شدیدی دارد.</figcaption>
               </figure>
               <p>فرکانس قطع نظری پالس کسینوس بالارفته از رابطهٔ <bdi dir="ltr">((1 + α)R<sub>s</sub>)/2</bdi> به دست می‌آید. با رول‌آف ۰٫۳۵ و نرخ نماد ۱۰۰ کیلوباد، این مقدار در هر سمت ۶۷٫۵ کیلوهرتز است. شکل ثبت‌شده همین محدوده را نشان می‌دهد و لوب‌های جانبی پالس مربعی تا فرکانس‌های دورتری ادامه دارند.</p>
+            </section>
+            <section id="task-3-q2" aria-labelledby="task-3-q2-title">
+              <h3 class="task-title" id="task-3-q2-title">بخش ۲ ـ سیگنال تصادفی و نمونه‌های تصمیم</h3>
+              <p>منبع را روی <bdi dir="ltr">Random symbols</bdi> گذاشتیم تا بیت‌ها به نمادهای <bdi dir="ltr">+1</bdi> و <bdi dir="ltr">−1</bdi> تبدیل شوند. نرخ نمونه‌برداری <bdi dir="ltr">1 MS/s</bdi> و نرخ نماد <bdi dir="ltr">100 kBaud</bdi> بود. رول‌آف را روی ۰٫۳۵، طول هر فیلتر را روی ۱۱ نماد و دامنهٔ نویز را روی صفر تنظیم کردیم.</p>
+              <h4>ثبت سیگنال و تعیین لحظه‌های تصمیم</h4>
+              <ol>
+                <li>خروجی فیلتر گیرنده، <bdi dir="ltr"><code>rrc_rx</code></bdi>، را با <bdi dir="ltr">File Sink</bdi> به‌صورت نمونه‌های <bdi dir="ltr">float32</bdi> در فایل <bdi dir="ltr"><code>random_rc.f32</code></bdi> ذخیره کردیم.</li>
+                <li>قلهٔ پالس ثبت‌شده در <bdi dir="ltr"><code>single_rc.f32</code></bdi> را پیدا کردیم. باقیماندهٔ تقسیم شمارهٔ نمونهٔ قله بر ۱۰، فاز نمونه‌برداری را مشخص کرد.</li>
+                <li>سیگنال تصادفی را در پایتون رسم کردیم و نمونه‌های همان فاز را با فاصلهٔ ۱۰ نمونه، معادل ۱۰ میکروثانیه، با نقطه‌های نارنجی نشان دادیم.</li>
+              </ol>
+              <figure id="lab04-decision-samples-figure">
+                <a class="figure-media" href="task3-q2-decision-samples.webp" target="_blank" rel="noopener" aria-label="نمایش نمودار نمونه‌های تصمیم در اندازهٔ اصلی">
+                  <img src="task3-q2-decision-samples.webp" width="1804" height="876" loading="lazy" alt="سیگنال آبی پس از فیلتر منطبق و نمونه‌های تصمیم نارنجی نزدیک دو سطح مثبت و منفی یک">
+                </a>
+                <figcaption>سیگنال تصادفی پس از فیلتر منطبق و ۱۶ نمونهٔ تصمیم در فاصله‌های ۱۰ میکروثانیه‌ای. نقطه‌های نارنجی نزدیک دو سطح <bdi dir="ltr">+1</bdi> و <bdi dir="ltr">−1</bdi> قرار دارند.</figcaption>
+              </figure>
+              <p>بین لحظه‌های تصمیم، دامنه گاهی از این دو سطح عبور می‌کند چون دنبالهٔ پالس‌های همسایه روی هم می‌افتد. در خود لحظه‌های تصمیم، سهم پالس‌های همسایه کوچک است و نمونه‌ها نزدیک سطح نماد متناظر می‌مانند.</p>
+              <figure id="lab04-aligned-random-signals-figure">
+                <a class="figure-media" href="task3-q2-aligned-signals.webp" target="_blank" rel="noopener" aria-label="نمایش سه شاخهٔ هم‌تراز در اندازهٔ اصلی">
+                  <img src="task3-q2-aligned-signals.webp" width="2048" height="648" loading="lazy" alt="نمای حوزهٔ زمان در GNU Radio، شامل سیگنال مربعی آبی، خروجی RRC فرستنده به رنگ قرمز و خروجی فیلتر منطبق به رنگ سبز">
+                </a>
+                <figcaption>نمای تکمیلی <bdi dir="ltr">GNU Radio</bdi> از سه شاخهٔ هم‌تراز در حوزهٔ زمان. آبی شاخهٔ مربعی، قرمز خروجی <bdi dir="ltr">RRC</bdi> فرستنده و سبز خروجی فیلتر منطبق گیرنده است. دو شاخهٔ فیلترشده گذار نرم‌تری بین نمادها نشان می‌دهند.</figcaption>
+              </figure>
             </section>
           </section>
         </div>

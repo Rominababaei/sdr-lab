@@ -1,7 +1,7 @@
 {
   "reports": 9,
   "pages": 18,
-  "unchanged_original_assets": 178,
+  "unchanged_original_assets": 180,
   "checks": [
     {
       "page": "reports/lab00-report/index.html",
@@ -182,10 +182,10 @@
     {
       "page": "reports/lab04-prelab/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "2f9ec69aa8a9bf872d421235e92078ed8895dfa9d44f6b5e24e05a9188768f6e",
+      "text_sha256": "5ccfa7ebbb8d1fc6fc9422c42d099b8f817b507e141c738c330ddb65b9766194",
       "table": 2,
-      "img": 2,
-      "figure": 1,
+      "img": 4,
+      "figure": 3,
       "pre": 0,
       "math": 63,
       "svg": 0
