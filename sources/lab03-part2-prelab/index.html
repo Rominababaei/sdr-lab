@@ -55,6 +55,11 @@
           <a class="question-link" href="#task-7-q4">سؤال ۴ ـ ساختار RDS</a>
           <a class="question-link" href="#task-7-q5">سؤال ۵ ـ نویز در باند پایه</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۸">
+          <h2><a href="#task-8">تکلیف ۸</a></h2>
+          <a class="question-link" href="#task-8-design-caption">جدول طراحی جلسهٔ دوم</a>
+          <a class="question-link" href="#task-8-calculations">توضیحات محاسبات</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
         <div class="report">
@@ -218,6 +223,77 @@
               <p><strong>ترتیب مورد انتظار از اولین تا آخرین:</strong> ابتدا RDS، سپس استریو و در آخر مونو.</p>
               <p>البته این ترتیب پیش‌بینی بر اساس مدل سادهٔ نویز در سؤال است؛ در آزمایش واقعی سطح سیگنال هر شاخه، پهنای باند فیلتر و آستانهٔ آشکارسازی هم در نتیجه تأثیر دارند.</p>
             </section>
+          </section>
+        </div>
+        <div class="report" data-task="8">
+          <section class="report-section" id="task-8" aria-labelledby="heading-8">
+            <header class="task-heading"><h2 id="heading-8">تکلیف ۸ ـ محاسبهٔ طراحی دیکودر استریو و RDS</h2></header>
+            <p>برای تکمیل جدول طراحی جلسهٔ دوم، از نرخ نمونه‌برداری و تنظیمات فلوگراف آمادهٔ گیرنده <bdi dir="ltr">lab02_stereo_rds_rx.grc</bdi> استفاده می‌کنیم.</p>
+            <div class="table-block">
+              <p class="table-caption" id="task-8-design-caption">جدول طراحی جلسهٔ دوم (جدول ۵ دستورکار)</p>
+              <div class="table-scroll" role="region" aria-labelledby="task-8-design-caption" tabindex="0">
+                <table aria-labelledby="task-8-design-caption">
+                  <colgroup><col style="width:30%"><col style="width:30%"><col style="width:40%"></colgroup>
+                  <thead><tr><th scope="col">کمیت</th><th scope="col">مقدار</th><th scope="col">دلیل عددی</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">حدود <bdi dir="ltr">Max Phase/sample</bdi> و <bdi dir="ltr">Min Phase/sample</bdi> برای PLL پایلوت در نرخ ۲۴۰ کیلوهرتز</th>
+                      <td><p>حداکثر: <bdi dir="ltr">0.497942 rad/sample</bdi></p><p>حداقل: <bdi dir="ltr">0.496895 rad/sample</bdi></p></td>
+                      <td>برای پایلوت <bdi dir="ltr">19 kHz</bdi>، حدود فرکانس را مطابق فلوگراف <bdi dir="ltr">18.980</bdi> تا <bdi dir="ltr">19.020 kHz</bdi> می‌گیریم و با رابطهٔ <bdi dir="ltr">ω = 2πf/f<sub>s</sub></bdi> به رادیان بر نمونه تبدیل می‌کنیم.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">تأخیر فیلتر پایلوت با <bdi dir="ltr">N</bdi> ضریب و مقدار <bdi dir="ltr">Delay</bdi> لازم</th>
+                      <td><p><bdi dir="ltr">N = 579</bdi> ضریب</p><p><bdi dir="ltr">Delay = 289</bdi> نمونه</p><p><bdi dir="ltr">t = 1.204 ms</bdi></p></td>
+                      <td>فیلتر میان‌گذر همینگ با پهنای گذار ۱ کیلوهرتز طبق الگوریتم <bdi dir="ltr">firdes</bdi> دارای ۵۷۹ ضریب است؛ تأخیر گروهی آن <bdi dir="ltr">(N−1)/2</bdi> نمونه است.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">فرکانس قطع و پهنای گذار فیلترهای <bdi dir="ltr">L+R</bdi> و <bdi dir="ltr">L−R</bdi></th>
+                      <td><p>برای هر دو:</p><p><bdi dir="ltr">f<sub>c</sub> = 15 kHz</bdi></p><p><bdi dir="ltr">Δf<sub>tr</sub> = 2 kHz</bdi></p><p>کاهش نرخ با ضریب ۵</p></td>
+                      <td>هر دو مؤلفهٔ صوتی پس از انتقال تفاضل به باند پایه، تا ۱۵ کیلوهرتز امتداد دارند. باند گذار ۲ کیلوهرتزی پیش از پایلوت ۱۹ کیلوهرتز و فرکانس نایکوئیست خروجی ۲۴ کیلوهرتز پایان می‌یابد.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">نرخ‌های شاخهٔ RDS و تعداد نمونه در هر بیت</th>
+                      <td><p><bdi dir="ltr">240 → 24 → 19 kS/s</bdi></p><p><bdi dir="ltr">16 samples/bit</bdi></p><p><bdi dir="ltr">1187.5 bit/s</bdi> پس از آشکارسازی BPSK</p></td>
+                      <td>ابتدا انتقال زیرحامل ۵۷ کیلوهرتز به صفر و کاهش نرخ ۱۰، سپس بازنمونه‌برداری با نسبت <bdi dir="ltr">19/24</bdi> انجام می‌شود. نرخ بیت <bdi dir="ltr">57000/48</bdi> است و <bdi dir="ltr">19000/1187.5 = 16</bdi> نمونه بر بیت داریم.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <section id="task-8-calculations" aria-labelledby="task-8-calculations-title">
+              <h3 id="task-8-calculations-title">توضیحات محاسبات</h3>
+              <h4>۱. حدود PLL پایلوت</h4>
+              <p>در فلوگراف، PLL پایلوت حول ۱۹ کیلوهرتز با بازهٔ فرکانسی <bdi dir="ltr">±20 Hz</bdi> تنظیم شده است. چون پارامترهای بلوک به رادیان بر نمونه هستند، با نرخ نمونه‌برداری <bdi dir="ltr">240000 Hz</bdi> داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left" rowspacing="0.4em"><mtr><mtd><mrow><msub><mi>ω</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>18980</mn></mrow><mn>240000</mn></mfrac><mo>≈</mo><mn>0.496895</mn><mspace width="0.25em"/><mtext>rad/sample</mtext></mrow></mtd></mtr><mtr><mtd><mrow><msub><mi>ω</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>19020</mn></mrow><mn>240000</mn></mfrac><mo>≈</mo><mn>0.497942</mn><mspace width="0.25em"/><mtext>rad/sample</mtext></mrow></mtd></mtr></mtable></math></div>
+              <p>هر دو حد مثبت هستند، چون PLL پایلوتِ مختلط را در اطراف فرکانس مثبت ۱۹ کیلوهرتز دنبال می‌کند.</p>
+              <h4>۲. تأخیر فیلتر پایلوت</h4>
+              <p>در فلوگراف، فرکانس‌های قطع فیلتر میان‌گذر پایلوت ۱۸۹۸۰ و ۱۹۰۲۰ هرتز و پهنای گذار آن ۱۰۰۰ هرتز است (اختلاف دو فرکانس قطع را نباید به جای پهنای گذار بگذاریم). در GNU Radio 3.10.12، الگوریتم تولید ضرایب برای پنجرهٔ همینگ با تضعیف ۵۳ دسی‌بل ابتدا تعداد ضرایب را حساب می‌کند و در صورت زوج بودن، یک ضریب اضافه می‌کند:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">int</mi><mrow><mo>(</mo><mfrac><mrow><mn>53</mn><mo>×</mo><mn>240000</mn></mrow><mrow><mn>22</mn><mo>×</mo><mn>1000</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>578</mn><mo>⇒</mo><mi>N</mi><mo>=</mo><mn>579</mn></mrow></math></div>
+              <p>برای جبران تأخیر فیلتر FIR فاز خطی، مقدار Delay باید نصف مرتبهٔ فیلتر باشد:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Delay</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>579</mn><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>289</mn><mspace width="0.25em"/><mtext>samples</mtext></mrow></math></div>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi mathvariant="normal">delay</mi></msub><mo>=</mo><mfrac><mn>289</mn><mn>240000</mn></mfrac><mo>≈</mo><mn>1.204</mn><mspace width="0.25em"/><mtext>ms</mtext></mrow></math></div>
+              <p>به همین دلیل در فلوگراف مقدار <code dir="ltr">(len(pilot_taps) - 1) // 2</code> را برای Delay قرار داده‌اند. اگر از تقریب طراحی همینگ در تکلیف ۳ دستورکار (<bdi dir="ltr">N ≈ 3.3 f<sub>s</sub>/Δf<sub>tr</sub></bdi>) استفاده کنیم، تعداد ضرایب تخمینی ۷۹۲ می‌شود و برای تعداد فرد باید ۷۹۳ ضریب و ۳۹۶ نمونه تأخیر در نظر گرفت:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>≈</mo><mfrac><mrow><mn>3.3</mn><msub><mi>f</mi><mi>s</mi></msub></mrow><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">tr</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mn>3.3</mn><mo>×</mo><mn>240000</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>792</mn><mo>⇒</mo><mi>N</mi><mo>=</mo><mn>793</mn><mo>,</mo><mspace width="0.5em"/><mi mathvariant="normal">Delay</mi><mo>=</mo><mn>396</mn></mrow></math></div>
+              <p>این مقدار صرفاً برآورد طراحی است. برای فلوگراف آمادهٔ آزمایش، طبق الگوریتم واقعی <bdi dir="ltr">firdes</bdi> مقدار ۲۸۹ نمونه را به کار می‌بریم. این مقدار از محاسبهٔ تعداد ضرایب به دست آمده، نه اندازه‌گیری تجربی.</p>
+              <h4>۳. فیلترهای صوتی</h4>
+              <p>هدف هر دو فیلتر، عبور مؤلفه‌های صوتی تا ۱۵ کیلوهرتز و حذف مؤلفه‌های اضافی است. انتخاب پهنای گذار ۲ کیلوهرتز موجب می‌شود حتی حد محافظه‌کارانهٔ <bdi dir="ltr">15 + 2 = 17 kHz</bdi> از فرکانس پایلوت ۱۹ کیلوهرتز کمتر باشد. نرخ خروجی و فرکانس نایکوئیست پس از کاهش نرخ برابرند با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi mathvariant="normal">audio</mi></msub><mo>=</mo><mfrac><mn>240</mn><mn>5</mn></mfrac><mo>=</mo><mn>48</mn><mspace width="0.25em"/><mtext>kHz</mtext><mo>,</mo><mspace width="0.5em"/><mfrac><msub><mi>f</mi><mi mathvariant="normal">audio</mi></msub><mn>2</mn></mfrac><mo>=</mo><mn>24</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></math></div>
+              <p>از آنجا که باند صوت و گذار فیلتر زیر ۲۴ کیلوهرتز قرار دارند، کاهش نرخ به ۴۸ کیلوهرتز مناسب است.</p>
+              <h4>۴. زنجیرهٔ نرخ نمونه در شاخهٔ RDS</h4>
+              <p>ابتدا مؤلفهٔ RDS به مرکز صفر منتقل و کاهش نرخ داده می‌شود. سپس با بازنمونه‌بردار گویا به نرخ ۱۹ کیلوهرتز می‌رسیم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>240</mn><mn>10</mn></mfrac><mo>=</mo><mn>24</mn><mspace width="0.25em"/><mtext>kHz</mtext><mo>,</mo><mspace width="0.5em"/><mn>24</mn><mo>×</mo><mfrac><mn>19</mn><mn>24</mn></mfrac><mo>=</mo><mn>19</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></math></div>
+              <p>نرخ بیت RDS و تعداد نمونه در هر بیت برابرند با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mfrac><mn>57000</mn><mn>48</mn></mfrac><mo>=</mo><mn>1187.5</mn><mspace width="0.25em"/><mtext>bit/s</mtext></mrow></math></div>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">SPS</mi><mo>=</mo><mfrac><mn>19000</mn><mn>1187.5</mn></mfrac><mo>=</mo><mn>16</mn><mspace width="0.25em"/><mtext>samples/bit</mtext></mrow></math></div>
+              <p>با این تنظیم، هر نیم‌بیت منچستر ۸ نمونه دارد و بلوک <bdi dir="ltr">Symbol Sync</bdi> با ۱۶ نمونه در هر نماد، یک نمونه به‌ازای هر بیت به آشکارساز BPSK تحویل می‌دهد.</p>
+            </section>
+            <details class="references">
+              <summary>منابع تکلیف ۸</summary>
+              <ul>
+                <li>دستورکار پیش‌ازجلسه، جدول طراحی جلسهٔ دوم، و فلوگراف آمادهٔ <bdi dir="ltr">lab02_stereo_rds_rx.grc</bdi> (GNU Radio 3.10.12.0).</li>
+                <li dir="ltr" lang="en">GNU Radio 3.10.12.0, <a href="https://github.com/gnuradio/gnuradio/blob/v3.10.12.0/gr-filter/lib/firdes.cc">firdes.cc — compute_ntaps</a>; <a href="https://github.com/gnuradio/gnuradio/blob/v3.10.12.0/gr-fft/lib/window.cc">window.cc — max_attenuation</a>.</li>
+              </ul>
+            </details>
           </section>
         </div>
       </article>
