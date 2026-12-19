@@ -54,6 +54,7 @@
           <a class="question-link" href="#task-2-q4">سؤال ۴ ـ خواندن نمودار چشمی</a>
           <a class="question-link" href="#task-2-q5">سؤال ۵ ـ مقایسهٔ RC و RRC</a>
           <a class="question-link" href="#task-2-q6">سؤال ۶ ـ تشخیص رول‌آف از طیف</a>
+          <a class="question-link" href="#task-2-q7">سؤال ۷ ـ انتخاب ضریب رول‌آف</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش چهارم">
@@ -156,6 +157,16 @@
               <p>در سمت مثبت طیف، ناحیهٔ گذار از جایی شروع می‌شود که بخش تخت تمام می‌شود و تا جایی ادامه دارد که طیف به صفر می‌رسد. در این سؤال، این دو فرکانس به‌ترتیب ۳۲٫۵ و ۶۷٫۵ کیلوهرتز هستند.</p>
               <p>برای طیف کسینوس بالارفته، ناحیهٔ گذار از <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-\alpha)R_s/2</annotation></semantics></math> تا <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+\alpha)R_s/2</annotation></semantics></math> است. اختلاف این دو فرکانس برابر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>&#x003B1;</mi><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\alpha R_s</annotation></semantics></math> می‌شود. پس با تقسیم فاصلهٔ دو لبه بر نرخ نماد، ضریب رول‌آف به دست می‌آید.</p>
               <div class="equation" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" dir="ltr"><semantics><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>67.5</mn><mo>&#x02212;</mo><mn>32.5</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\alpha=\frac{67.5-32.5}{100}=0.35</annotation></semantics></math></div>
+            </section>
+            <section id="task-2-q7" aria-labelledby="question-7">
+              <h3 class="task-title" id="question-7">سؤال ۷ ـ انتخاب ضریب رول‌آف</h3>
+              <p>بهترین ضریب رول‌آف به پهنای باند کانال، دقت زمان‌بندی گیرنده و طول فیلتری که می‌توانیم پیاده کنیم بستگی دارد.</p>
+              <ol>
+                <li><strong>پهنای باند و بازده طیفی.</strong> چون <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>B</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">B=(1+\alpha)R_s</annotation></semantics></math> است، در نرخ نماد ثابت، رول‌آف کوچک‌تر پهنای باند کمتری می‌گیرد و بازده طیفی بیشتری می‌دهد.</li>
+                <li><strong>تحمل خطای زمان‌بندی.</strong> با رول‌آف بزرگ‌تر، چشم معمولاً در راستای زمان بازتر است. در نتیجه، اگر گیرنده کمی زودتر یا دیرتر از لحظهٔ درست نمونه بگیرد، تداخل بین نمادها کمتر می‌شود.</li>
+                <li><strong>طول فیلتر و هزینهٔ پیاده‌سازی.</strong> با رول‌آف کوچک‌تر، دنبالهٔ پالس دیرتر افت می‌کند. برای اینکه کوتاه کردن پالس خطای زیادی ایجاد نکند، معمولاً به فیلتر <bdi dir="ltr">FIR</bdi> بلندتری نیاز داریم. فیلتر بلندتر هم محاسبات بیشتری می‌خواهد و هم تأخیر بیشتری دارد.</li>
+              </ol>
+              <p>در عمل، پهنای باند کانال سقف رول‌آف را مشخص می‌کند. در بازهٔ مجاز، مقداری را انتخاب می‌کنیم که با طول فیلتر قابل‌اجرا، چشم به‌اندازهٔ کافی باز بماند.</p>
             </section>
           </section>
         </div>
