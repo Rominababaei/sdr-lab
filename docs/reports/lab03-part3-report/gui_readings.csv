@@ -1,0 +1,20 @@
+measurement,value,unit,conditions,source
+tx_carrier,434000000,Hz,cabled link,transmitter and receiver screenshots
+channel_power_off,-79.75,dBFS,TX off and fixed RX settings,group reading
+channel_power_on_ref,-48.940151,dBFS,TX attenuation 70 dB,screenshot 1 and group setting
+channel_power_on_40,-18.94,dBFS,TX attenuation 40 dB and fixed RX settings,scaled from 70 dB reference
+cnr_40,60.81,dB,TX attenuation 40 dB and fixed RX settings,calculated from on and off powers
+sinad,29.139536,dB,bullet 5 and 1 kHz tone,screenshot 1
+residual_carrier_offset,64.702194,Hz,bullet 5,screenshot 1
+rx_fine_tuning,0,Hz,carrier-null and 3 kHz receive screenshots,screenshots 2 3 4 and 7
+tx_deviation_first_null,2405,Hz,1 kHz tone and 434 MHz carrier,group reading and screenshot 3
+tx_deviation_second_null,5520,Hz,1 kHz tone and 434 MHz carrier,group reading and screenshot 4
+spectrum_peak_1khz,-65,dB,5000 Hz TX deviation,group reading
+spectrum_threshold_1khz,-85,dB,peak minus 20 dB,group reading
+lower_edge_1khz,433992.98,kHz,20 dB down,group reading
+upper_edge_1khz,434007.33,kHz,20 dB down,group reading
+spectrum_peak_3khz,-62,dB,5000 Hz TX deviation,group reading and screenshot 7
+spectrum_threshold_3khz,-82,dB,peak minus 20 dB,group reading
+lower_edge_3khz,433991,kHz,20 dB down,group reading and screenshot 7
+upper_edge_3khz,434009,kHz,20 dB down,group reading and screenshot 7
+tx_attenuation_3khz,70,dB,TX screenshot for 3 kHz,screenshot 6
