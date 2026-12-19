@@ -5,8 +5,8 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/index.html",
-      "bytes": 55283,
-      "sha256": "39e54b0e46f4fd1c8acc3aae16ffa3aad0f65eb9f85229b543fb8509b9109f9e"
+      "bytes": 57871,
+      "sha256": "ef9d5aa824e70a15fc4474da1f257f9cb4a9b6bc21b43b33c323b83ddcdb4e1c"
     },
     {
       "path": "task3-q1-single-pulse.webp",
@@ -25,6 +25,12 @@
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q2-aligned-signals.webp",
       "bytes": 68960,
       "sha256": "971e4b4bfe68d43160fab471a3ccc92544c3ff51dd8f2b5842d2a0f62f95d00f"
+    },
+    {
+      "path": "task3-q3-random-spectra.webp",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab04-prelab/task3-q3-random-spectra.webp",
+      "bytes": 90164,
+      "sha256": "b58663778eb8d2bfefaf2c93ee39da1bc3306f5585eb00c29603b5a0098f2871"
     }
   ]
 }

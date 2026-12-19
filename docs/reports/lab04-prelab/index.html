@@ -63,6 +63,7 @@
 <h2><a href="#task-3">تکلیف ۳</a></h2>
 <a class="question-link" href="#task-3-q1">بخش ۱ ـ تک‌پالس مربعی و کسینوس بالارفته</a>
 <a class="question-link" href="#task-3-q2">بخش ۲ ـ نمونه‌های تصمیم پس از فیلتر منطبق</a>
+<a class="question-link" href="#task-3-q3">بخش ۳ ـ طیف سه شاخه</a>
 </nav>
 </aside>
 <article aria-label="متن پیش‌گزارش آزمایش چهارم" class="report-sheets" id="report">
@@ -239,6 +240,17 @@
 </a>
 <figcaption>نمای تکمیلی <bdi dir="ltr">GNU Radio</bdi> از سه شاخهٔ هم‌تراز در حوزهٔ زمان. آبی شاخهٔ مربعی، قرمز خروجی <bdi dir="ltr">RRC</bdi> فرستنده و سبز خروجی فیلتر منطبق گیرنده است. دو شاخهٔ فیلترشده گذار نرم‌تری بین نمادها نشان می‌دهند.</figcaption>
 </figure>
+</section>
+<section aria-labelledby="task-3-q3-title" id="task-3-q3">
+<h3 class="task-title" id="task-3-q3-title">بخش ۳ ـ مقایسهٔ طیف سه شاخه</h3>
+<p>با همان منبع <bdi dir="ltr">Random symbols</bdi> و رول‌آف ۰٫۳۵، طیف شاخهٔ مربعی، خروجی <bdi dir="ltr">RRC</bdi> فرستنده و خروجی فیلتر منطبق گیرنده را روی یک نمودار <bdi dir="ltr">QT GUI Frequency Sink</bdi> ثبت کردیم. نرخ نمونه‌برداری <bdi dir="ltr">1 MS/s</bdi> بود و برای تخمین طیف از <bdi dir="ltr">FFT</bdi> ۴۰۹۶ نقطه‌ای و پنجرهٔ <bdi dir="ltr">Blackman–Harris</bdi> استفاده کردیم.</p>
+<figure id="lab04-random-spectra-figure">
+<a aria-label="نمایش مقایسهٔ طیف سه شاخه در اندازهٔ اصلی" class="figure-media" href="task3-q3-random-spectra.webp" rel="noopener" target="_blank">
+<img alt="طیف سه سیگنال تصادفی در GNU Radio. شاخهٔ مربعی آبی، RRC فرستنده قرمز و خروجی فیلتر منطبق سبز است." height="760" loading="lazy" src="task3-q3-random-spectra.webp" width="2048"/>
+</a>
+<figcaption>طیف شاخهٔ مربعی به رنگ آبی، <bdi dir="ltr">RRC</bdi> فرستنده به رنگ قرمز و <bdi dir="ltr">RC</bdi> پس از فیلتر منطبق به رنگ سبز. منحنی سبز در بیرون باند پایین‌تر از دو منحنی دیگر قرار می‌گیرد.</figcaption>
+</figure>
+<p>اولین فرورفتگی طیف مربعی نزدیک <bdi dir="ltr">±0.100 MHz</bdi> دیده می‌شود و لوب‌های جانبی آن در فرکانس‌های دورتر هم ادامه دارند. لبهٔ نظری باند پایه برای هر دو پالس <bdi dir="ltr">RRC</bdi> و <bdi dir="ltr">RC</bdi> از رابطهٔ <bdi dir="ltr">(1 + α)R<sub>s</sub>/2</bdi> به دست می‌آید. با نرخ نماد <bdi dir="ltr">100 kBaud</bdi> و رول‌آف ۰٫۳۵، این لبه در <bdi dir="ltr">±0.0675 MHz</bdi> قرار می‌گیرد. هر دو منحنی فیلترشده در همین حوالی افت می‌کنند و عبور از فیلتر گیرنده مؤلفه‌های بیرون باند را بیشتر تضعیف می‌کند.</p>
 </section>
 </section>
 </div>
