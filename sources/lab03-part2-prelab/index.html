@@ -60,6 +60,11 @@
           <a class="question-link" href="#task-8-design-caption">جدول طراحی جلسهٔ دوم</a>
           <a class="question-link" href="#task-8-calculations">توضیحات محاسبات</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۹">
+          <h2><a href="#task-9">تکلیف ۹</a></h2>
+          <a class="question-link" href="#task-9-prediction-caption">جدول پیش‌بینی جلسهٔ دوم</a>
+          <a class="question-link" href="#task-9-calculations">محاسبات پیش‌بینی</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
         <div class="report">
@@ -294,6 +299,53 @@
                 <li dir="ltr" lang="en">GNU Radio 3.10.12.0, <a href="https://github.com/gnuradio/gnuradio/blob/v3.10.12.0/gr-filter/lib/firdes.cc">firdes.cc — compute_ntaps</a>; <a href="https://github.com/gnuradio/gnuradio/blob/v3.10.12.0/gr-fft/lib/window.cc">window.cc — max_attenuation</a>.</li>
               </ul>
             </details>
+          </section>
+        </div>
+        <div class="report" data-task="9">
+          <section class="report-section" id="task-9" aria-labelledby="heading-9">
+            <header class="task-heading"><h2 id="heading-9">تکلیف ۹ ـ جدول پیش‌بینی</h2></header>
+            <p>پیش‌بینی‌ها بر اساس روابط نظری دستورکار، نتایج تکلیف ۷ و تنظیمات فلوگراف‌های آمادهٔ فرستنده و گیرنده انجام شده‌اند. ستون اندازه‌گیری پس از اجرای آزمایش تکمیل می‌شود.</p>
+            <div class="table-block">
+              <p class="table-caption" id="task-9-prediction-caption">جدول ۶ ـ جدول پیش‌بینی جلسهٔ دوم</p>
+              <div class="table-scroll" role="region" aria-labelledby="task-9-prediction-caption" tabindex="0">
+                <table dir="rtl" aria-labelledby="task-9-prediction-caption" style="min-width:650px;table-layout:fixed">
+                  <colgroup><col style="width:9%"><col style="width:43%"><col style="width:32%"><col style="width:16%"></colgroup>
+                  <thead><tr><th scope="col" style="text-align:center">ردیف</th><th scope="col">کمیت</th><th scope="col">پیش‌بینی</th><th scope="col">اندازه‌گیری</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" style="text-align:center">۱</th><td>فرکانس پایلوت، مرکز <bdi dir="ltr">L−R</bdi> و مرکز RDS در طیف باند پایه (<bdi dir="ltr">kHz</bdi>)</td><td><div>پایلوت: <bdi dir="ltr">19 kHz</bdi></div><div><bdi dir="ltr">L−R: 38 kHz</bdi></div><div><bdi dir="ltr">RDS: 57 kHz</bdi></div></td><td>—</td></tr>
+                    <tr><th scope="row" style="text-align:center">۲</th><td>سطح پایلوت نسبت به بیشینهٔ انحراف (<bdi dir="ltr">dB</bdi>)</td><td><bdi dir="ltr">−20 dB</bdi></td><td>—</td></tr>
+                    <tr><th scope="row" style="text-align:center">۳</th><td>تضعیف واتأکید در <bdi dir="ltr">10 kHz</bdi> برای ثابت زمانی محل آزمایش (<bdi dir="ltr">dB</bdi>)</td><td><div><bdi dir="ltr">10.36 dB</bdi> تضعیف</div><div>بهره: <bdi dir="ltr">−10.36 dB</bdi></div><div><bdi dir="ltr">τ = 50 μs</bdi></div></td><td>—</td></tr>
+                    <tr><th scope="row" style="text-align:center">۴</th><td>نرخ گروه RDS (گروه بر ثانیه) و زمان دریافت نام کامل ایستگاه (<bdi dir="ltr">s</bdi>)</td><td><div><bdi dir="ltr">11.42</bdi> گروه بر ثانیه</div><div><bdi dir="ltr">0.3503 s</bdi> (حداقل)</div></td><td>—</td></tr>
+                    <tr><th scope="row" style="text-align:center">۵</th><td>اختلاف چگالی نویز باند پایه در <bdi dir="ltr">57 kHz</bdi> و <bdi dir="ltr">1 kHz</bdi> (<bdi dir="ltr">dB</bdi>)</td><td><bdi dir="ltr">35.12 dB</bdi></td><td>—</td></tr>
+                    <tr><th scope="row" style="text-align:center">۶</th><td>ترتیب از بین رفتن مونو، استریو و RDS با کم شدن سطح سیگنال</td><td>اول RDS، سپس استریو، در نهایت مونو</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <section id="task-9-calculations" aria-labelledby="task-9-calculations-title">
+              <h3 id="task-9-calculations-title">محاسبات پیش‌بینی</h3>
+              <h4>ردیف ۱ ـ فرکانس مؤلفه‌های باند پایه</h4>
+              <p>فرکانس پایلوت ۱۹ کیلوهرتز است. مرکز شاخهٔ تفاضل دو برابر و زیرحامل RDS سه برابر فرکانس پایلوت است:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left"><mtr><mtd><mrow><msub><mi>f</mi><mi>p</mi></msub><mo>=</mo><mn>19</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></mtd></mtr><mtr><mtd><mrow><msub><mi>f</mi><mi mathvariant="normal">L−R</mi></msub><mo>=</mo><mn>2</mn><msub><mi>f</mi><mi>p</mi></msub><mo>=</mo><mn>38</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></mtd></mtr><mtr><mtd><mrow><msub><mi>f</mi><mi mathvariant="normal">RDS</mi></msub><mo>=</mo><mn>3</mn><msub><mi>f</mi><mi>p</mi></msub><mo>=</mo><mn>57</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></mtd></mtr></mtable></math></div>
+              <h4>ردیف ۲ ـ سطح پایلوت</h4>
+              <p>در فلوگراف فرستنده، <code dir="ltr">pilot_gain = 0.1</code> و بیشینهٔ انحراف اسمی ۷۵ کیلوهرتز است. بنابراین انحراف ناشی از پایلوت ۱۰ درصد بیشینهٔ انحراف است:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">pilot</mi></msub><mo>=</mo><mn>0.1</mn><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>0.1</mn><mo>×</mo><mn>75</mn><mo>=</mo><mn>7.5</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow></math></div>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi mathvariant="normal">pilot</mi></msub><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mfrac><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">pilot</mi></msub><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">max</mi></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mfrac><mn>7.5</mn><mn>75</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>20</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
+              <h4>ردیف ۳ ـ تضعیف واتأکید</h4>
+              <p>برای پیش‌بینی از ثابت زمانی ۵۰ میکروثانیه مطابق تنظیم گیرندهٔ آمادهٔ آزمایش استفاده می‌کنیم. با نتیجهٔ سؤال ۳ تکلیف ۷ و قرار دادن فرکانس ۱۰ کیلوهرتز در تابع تبدیل واتأکید داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi mathvariant="normal">de,dB</mi></msub><mo>=</mo><mo>−</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>10000</mn><mo>×</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>≈</mo><mo>−</mo><mn>10.36</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
+              <p>پس بهرهٔ فیلتر منفی ۱۰٫۳۶ دسی‌بل و میزان تضعیف آن ۱۰٫۳۶ دسی‌بل است.</p>
+              <h4>ردیف ۴ ـ نرخ گروه و زمان دریافت نام</h4>
+              <p>نرخ دادهٔ RDS برابر ۱۱۸۷٫۵ بیت بر ثانیه و طول هر گروه ۱۰۴ بیت است. همان‌طور که در سؤال ۴ تکلیف ۷ به دست آوردیم، نام هشت‌کاراکتری ایستگاه در چهار گروه نوع صفر فرستاده می‌شود:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi mathvariant="normal">group</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mi>b</mi></msub><mn>104</mn></mfrac><mo>=</mo><mfrac><mn>1187.5</mn><mn>104</mn></mfrac><mo>≈</mo><mn>11.42</mn><mspace width="0.25em"/><mtext>groups/s</mtext></mrow></math></div>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi mathvariant="normal">PS,min</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mo>×</mo><mn>104</mn></mrow><mn>1187.5</mn></mfrac><mo>≈</mo><mn>0.3503</mn><mspace width="0.25em"/><mtext>s</mtext></mrow></math></div>
+              <p>این زمان، حداقل نظری در حالت ارسال چهار گروه مورد نیازِ پشت سر هم و پس از همگام‌شدن گیرنده است. در عمل ممکن است بیشتر شود.</p>
+              <h4>ردیف ۵ ـ اختلاف چگالی نویز</h4>
+              <p>با توجه به اینکه چگالی نویز خروجی تمایزگر با مربع فرکانس متناسب است، مطابق سؤال ۵ تکلیف ۷ داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>Δ</mo><msub><mi>N</mi><mi mathvariant="normal">dB</mi></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo>(</mo><mrow><mn>57</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow><mo>)</mo></mrow></mrow><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow><mo>)</mo></mrow></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mn>57</mn><mo>)</mo></mrow><mo>≈</mo><mn>35.12</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
+              <h4>ردیف ۶ ـ ترتیب از بین رفتن سیگنال‌ها</h4>
+              <p>با کاهش سطح سیگنال، طبق مدل نویز دستورکار انتظار داریم ابتدا دریافت RDS که در فرکانس بالاتر و با انحراف کمتری ارسال می‌شود دچار خطا شود، سپس جداسازی استریو کاهش یابد و در آخر صدای مونو از بین برود. این یک پیش‌بینی است؛ ترتیب واقعی به شرایط دریافت، پهنای باند و آستانهٔ آشکارسازی هر شاخه نیز بستگی دارد.</p>
+            </section>
           </section>
         </div>
       </article>
