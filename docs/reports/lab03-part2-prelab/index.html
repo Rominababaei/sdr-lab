@@ -52,6 +52,7 @@
         <nav class="outline-card" aria-label="فهرست تکلیف ۷">
           <h2><a href="#task-7">تکلیف ۷</a></h2>
           <a class="question-link" href="#task-7-q1">سؤال ۱ ـ خطوط طیفی MPX</a>
+          <a class="question-link" href="#task-7-q2">سؤال ۲ ـ خطای فاز حامل بازسازی‌شده</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
@@ -116,6 +117,40 @@
                 </div>
               </div>
               <p>بنابراین در طیف یک‌طرفه چهار خط در ۱، ۱۹، ۳۷ و ۳۹ کیلوهرتز دیده می‌شود. در ۳۸ کیلوهرتز خط جداگانه‌ای نداریم، چون حامل شاخهٔ تفاضل حذف شده است. در طیف دوطرفه نیز خطوط متناظر در فرکانس‌های منفی وجود دارند و دامنهٔ هر خط، نصف دامنهٔ سینوسی مربوط به آن است.</p>
+            </section>
+            <section id="task-7-q2" aria-labelledby="task-7-q2-title">
+              <h3 class="task-title" id="task-7-q2-title">سؤال ۲ ـ خطای فاز حامل بازسازی‌شده</h3>
+              <p><strong>صورت سؤال:</strong> نشان دهید اگر حامل ۳۸ کیلوهرتز گیرنده خطای فاز <bdi dir="ltr">φ</bdi> داشته باشد، خروجی شاخهٔ تفاضل <bdi dir="ltr">(L−R) cos φ</bdi> می‌شود. رابطهٔ جداسازی استریو را به دست آورید، مقدار آن را برای زاویه‌های ۵، ۱۰ و ۲۰ درجه حساب کنید و اثر دو برابر شدن فرکانس پایلوت را بر خطای فاز توضیح دهید.</p>
+              <h4>۱. اثر خطای فاز در بازیابی تفاضل</h4>
+              <p>با صرف‌نظر از ضرایب ثابت دامنه که با بهرهٔ گیرنده جبران می‌شوند، شاخهٔ تفاضل فرستنده را به‌صورت <bdi dir="ltr">(L−R) sin(ω<sub>c</sub> t)</bdi> می‌نویسیم، که <bdi dir="ltr">ω<sub>c</sub> = 2π × 38000</bdi> است. در گیرنده این سیگنال را در حامل بازسازی‌شده با خطای فاز <bdi dir="ltr">φ</bdi> و ضریب ۲ برای جبران افت دامنهٔ حاصل از ضرب، ضرب می‌کنیم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>×</mo><mn>2</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>φ</mi></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mo>[</mo><mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow></mrow></math></div>
+              <p>مؤلفهٔ دوم در اطراف ۷۶ کیلوهرتز قرار دارد و با فیلتر پایین‌گذر حذف می‌شود. پس خروجی شاخهٔ تفاضل برابر است با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">LPF</mi><mrow><mo>[</mo><mrow><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mo>[</mo><mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow></math></div>
+              <h4>۲. محاسبهٔ جداسازی استریو</h4>
+              <p>با فرض بازیابی درست شاخهٔ مجموع، خروجی کانال‌های چپ و راست بعد از جمع و تفریق و نرمال‌سازی برابرند با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left"><mtr><mtd><mrow><mover><mi>L</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>[</mo><mrow><mrow><mo>(</mo><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mover><mi>R</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>[</mo><mrow><mrow><mo>(</mo><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mo>)</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mtd></mtr></mtable></math></div>
+              <p>برای اندازه‌گیری جداسازی، فرض می‌کنیم فقط در کانال چپ سیگنال داشته باشیم، یعنی <bdi dir="ltr">R = 0</bdi>. در این حالت:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi>L</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mi>L</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"/><mover><mi>R</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mi>L</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></math></div>
+              <p>کانال چپ خروجی مطلوب و کانال راست خروجی ناخواسته است. بنابراین جداسازی بر حسب دسی‌بل برابر است با نسبت دامنهٔ این دو خروجی:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Sep</mi><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>[</mo><mrow><mo>|</mo><mfrac><mover><mi>L</mi><mo>^</mo></mover><mover><mi>R</mi><mo>^</mo></mover></mfrac><mo>|</mo></mrow><mo>]</mo></mrow><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>[</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>]</mo></mrow><mspace width="0.4em"/><mtext>dB</mtext></mrow></math></div>
+              <div class="table-block">
+                <p class="table-caption" id="task-7-q2-sep-caption">جداسازی استریو برحسب خطای فاز حامل ۳۸ کیلوهرتز</p>
+                <div class="table-scroll" role="region" aria-labelledby="task-7-q2-sep-caption" tabindex="0">
+                  <table aria-labelledby="task-7-q2-sep-caption">
+                    <thead><tr><th scope="col">خطای فاز</th><th scope="col"><bdi dir="ltr">cos φ</bdi></th><th scope="col">جداسازی استریو (<bdi dir="ltr">dB</bdi>)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row"><bdi dir="ltr">5°</bdi></th><td><bdi dir="ltr">0.996195</bdi></td><td><bdi dir="ltr">54.40</bdi></td></tr>
+                      <tr><th scope="row"><bdi dir="ltr">10°</bdi></th><td><bdi dir="ltr">0.984808</bdi></td><td><bdi dir="ltr">42.32</bdi></td></tr>
+                      <tr><th scope="row"><bdi dir="ltr">20°</bdi></th><td><bdi dir="ltr">0.939693</bdi></td><td><bdi dir="ltr">30.15</bdi></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p>همان‌طور که از جدول مشخص است، با افزایش خطای فاز، بخشی از سیگنال چپ در خروجی راست ظاهر می‌شود و جداسازی افت می‌کند.</p>
+              <h4>۳. اثر خطای فاز پایلوت ۱۹ کیلوهرتز</h4>
+              <p>برای ساخت حامل ۳۸ کیلوهرتز از پایلوت، سیگنال مختلط پایلوت را در خودش ضرب می‌کنیم. اگر فرکانس زاویه‌ای پایلوت <bdi dir="ltr">ω<sub>p</sub></bdi> و خطای فاز آن <bdi dir="ltr">φ</bdi> باشد:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>j</mi><mrow><mo>(</mo><mrow><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi><mo>+</mo><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>j</mi><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi><mo>+</mo><mn>2</mn><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></msup></mrow></math></div>
+              <p>پس با دو برابر شدن فرکانس، خطای فاز هم دو برابر می‌شود و به <bdi dir="ltr">2φ</bdi> می‌رسد. مثلاً خطای ۵ درجه در پایلوت، خطای ۱۰ درجه در حامل بازسازی‌شده ایجاد می‌کند.</p>
             </section>
           </section>
         </div>
