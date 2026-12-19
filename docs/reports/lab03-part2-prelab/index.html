@@ -53,6 +53,7 @@
           <h2><a href="#task-7">تکلیف ۷</a></h2>
           <a class="question-link" href="#task-7-q1">سؤال ۱ ـ خطوط طیفی MPX</a>
           <a class="question-link" href="#task-7-q2">سؤال ۲ ـ خطای فاز حامل بازسازی‌شده</a>
+          <a class="question-link" href="#task-7-q3">سؤال ۳ ـ واتأکید</a>
         </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
@@ -151,6 +152,37 @@
               <p>برای ساخت حامل ۳۸ کیلوهرتز از پایلوت، سیگنال مختلط پایلوت را در خودش ضرب می‌کنیم. اگر فرکانس زاویه‌ای پایلوت <bdi dir="ltr">ω<sub>p</sub></bdi> و خطای فاز آن <bdi dir="ltr">φ</bdi> باشد:</p>
               <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>j</mi><mrow><mo>(</mo><mrow><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi><mo>+</mo><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>j</mi><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi><mo>+</mo><mn>2</mn><mi>φ</mi></mrow><mo>)</mo></mrow></mrow></msup></mrow></math></div>
               <p>پس با دو برابر شدن فرکانس، خطای فاز هم دو برابر می‌شود و به <bdi dir="ltr">2φ</bdi> می‌رسد. مثلاً خطای ۵ درجه در پایلوت، خطای ۱۰ درجه در حامل بازسازی‌شده ایجاد می‌کند.</p>
+            </section>
+            <section id="task-7-q3" aria-labelledby="task-7-q3-title">
+              <h3 class="task-title" id="task-7-q3-title">سؤال ۳ ـ واتأکید</h3>
+              <p><strong>صورت سؤال:</strong> فرکانس قطع <bdi dir="ltr">f<sub>1</sub></bdi> را برای ثابت‌های زمانی <bdi dir="ltr">50 μs</bdi> و <bdi dir="ltr">75 μs</bdi> حساب کنید. تضعیف هر کدام در <bdi dir="ltr">10 kHz</bdi> چقدر است؟ اگر فرستنده با ۵۰ میکروثانیه و گیرنده با ۷۵ میکروثانیه کار کند، صدا چه تغییری می‌کند؟</p>
+              <h4>محاسبهٔ فرکانس قطع و تضعیف</h4>
+              <p>طبق رابطهٔ (۹) دستورکار، تابع تبدیل فیلتر واتأکید و فرکانس قطع آن به‌صورت زیر هستند:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>H</mi><mi mathvariant="normal">de</mi></msub><mrow><mo>(</mo><mi>f</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mfrac><mi>f</mi><msub><mi>f</mi><mn>1</mn></msub></mfrac></mrow></mfrac><mo>,</mo><mspace width="0.6em"/><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>τ</mi></mrow></mfrac></mrow></math></div>
+              <p>با گرفتن قدر مطلق تابع تبدیل، دامنهٔ پاسخ فیلتر را به دست می‌آوریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo>|</mo><mrow><msub><mi>H</mi><mi mathvariant="normal">de</mi></msub><mrow><mo>(</mo><mi>f</mi><mo>)</mo></mrow></mrow><mo>|</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mi>f</mi><msub><mi>f</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math></div>
+              <p>برای محاسبهٔ بهره بر حسب دسی‌بل از رابطهٔ زیر استفاده می‌کنیم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi mathvariant="normal">dB</mi></msub><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>|</mo><mrow><msub><mi>H</mi><mi mathvariant="normal">de</mi></msub><mrow><mo>(</mo><mi>f</mi><mo>)</mo></mrow></mrow><mo>|</mo></mrow><mo>=</mo><mo>−</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>τ</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></math></div>
+              <p>با جای‌گذاری ثابت‌های زمانی و فرکانس ۱۰ کیلوهرتز در این روابط، نتایج زیر به دست می‌آیند:</p>
+              <div class="table-block">
+                <p class="table-caption" id="task-7-q3-deemph-caption">فرکانس قطع و تضعیف فیلتر واتأکید</p>
+                <div class="table-scroll" role="region" aria-labelledby="task-7-q3-deemph-caption" tabindex="0">
+                  <table aria-labelledby="task-7-q3-deemph-caption">
+                    <thead><tr><th scope="col">ثابت زمانی (<bdi dir="ltr">μs</bdi>)</th><th scope="col">فرکانس قطع (<bdi dir="ltr">Hz</bdi>)</th><th scope="col">دامنهٔ پاسخ در <bdi dir="ltr">10 kHz</bdi></th><th scope="col">بهره در <bdi dir="ltr">10 kHz</bdi> (<bdi dir="ltr">dB</bdi>)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row"><bdi dir="ltr">50</bdi></th><td><bdi dir="ltr">3183.10</bdi></td><td><bdi dir="ltr">0.3033</bdi></td><td><bdi dir="ltr">−10.36</bdi></td></tr>
+                      <tr><th scope="row"><bdi dir="ltr">75</bdi></th><td><bdi dir="ltr">2122.07</bdi></td><td><bdi dir="ltr">0.2076</bdi></td><td><bdi dir="ltr">−13.66</bdi></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p>پس میزان تضعیف در ۱۰ کیلوهرتز به‌ترتیب ۱۰٫۳۶ و ۱۳٫۶۶ دسی‌بل است. هرچه ثابت زمانی بیشتر باشد، فرکانس قطع کمتر شده و مؤلفه‌های فرکانس بالای صدا بیشتر تضعیف می‌شوند.</p>
+              <h4>اثر متفاوت بودن ثابت زمانی فرستنده و گیرنده</h4>
+              <p>پیش‌تأکید فرستنده قرار است با واتأکید گیرنده خنثی شود. اما اگر ثابت زمانی فرستنده ۵۰ و گیرنده ۷۵ میکروثانیه باشد، پاسخ کلی دو فیلتر دیگر برابر یک نیست:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>H</mi><mi mathvariant="normal">total</mi></msub><mrow><mo>(</mo><mi>f</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>τ</mi><mi mathvariant="normal">TX</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>τ</mi><mi mathvariant="normal">RX</mi></msub></mrow></mfrac></mrow></math></div>
+              <p>مثلاً در فرکانس ۱۰ کیلوهرتز، بهرهٔ کل نسبت به پیام اصلی برابر می‌شود با:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi mathvariant="normal">total,dB</mi></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mfrac><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>10000</mn><mo>×</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>10000</mn><mo>×</mo><mn>75</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mo>−</mo><mn>3.29</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
+              <p>در واقع گیرنده فرکانس‌های بالا را بیشتر از مقدار تقویت‌شده در فرستنده تضعیف می‌کند. به همین دلیل صدا کمی خفه‌تر شنیده می‌شود و فرکانس‌های زیر و جزئیات صوتی کمتر به گوش می‌رسند، در حالی که فرکانس‌های پایین تقریباً بدون تغییر باقی می‌مانند.</p>
             </section>
           </section>
         </div>
