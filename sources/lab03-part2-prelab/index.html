@@ -47,6 +47,10 @@
           <a class="question-link" href="#task-6-audio">بازیابی صدای مونو و استریو</a>
           <a class="question-link" href="#task-6-rds">استخراج RDS و نمایش نام ایستگاه</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۷">
+          <h2><a href="#task-7">تکلیف ۷</a></h2>
+          <a class="question-link" href="#task-7-q1">سؤال ۱ ـ خطوط طیفی MPX</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
         <div class="report">
@@ -79,6 +83,38 @@
                 <li dir="ltr" lang="en">ITU-R <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-4-201910-I%21%21PDF-E.pdf">BS.450-4</a> and <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.643-3-201105-S%21%21PDF-E.pdf">BS.643-3</a>.</li>
               </ul>
             </details>
+          </section>
+        </div>
+        <div class="report" data-task="7">
+          <section class="report-section" id="task-7" aria-labelledby="heading-7">
+            <header class="task-heading"><h2 id="heading-7">تکلیف ۷ ـ پرسش‌های نظری</h2></header>
+            <section id="task-7-q1" aria-labelledby="task-7-q1-title">
+              <h3 class="task-title" id="task-7-q1-title">سؤال ۱ ـ خطوط طیفی MPX</h3>
+              <p><strong>صورت سؤال:</strong> برای <bdi dir="ltr">L = cos(2π × 1000 t)</bdi> و <bdi dir="ltr">R = 0</bdi>، همهٔ خطوط طیفی <bdi dir="ltr">m(t)</bdi> در رابطهٔ (۱۰)، بدون RDS، را با فرکانس و دامنه مشخص کنید.</p>
+              <p>طبق رابطهٔ (۱۰) دستورکار، اگر RDS را در نظر نگیریم، داریم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>m</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0.9</mn><mo>[</mo><mfrac><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><mn>2</mn></mfrac><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>]</mo><mo>+</mo><mn>0.1</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><msub><mi>ω</mi><mi>p</mi></msub><mi>t</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
+              <p>با جای‌گذاری مقادیر چپ و راست و با توجه به اینکه فرکانس پایلوت ۱۹ کیلوهرتز و فرکانس حامل تفاضل ۳۸ کیلوهرتز است:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>m</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0.45</mn><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>1000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mn>0.45</mn><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>1000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>38000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mn>0.1</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>19000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow></mrow></math></div>
+              <p>برای جداکردن مؤلفه‌های فرکانسی حاصل از ضرب سینوس و کسینوس، از رابطهٔ زیر استفاده می‌کنیم:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mrow><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mi>A</mi><mo>−</mo><mi>B</mi></mrow><mo>)</mo></mrow></mrow></mrow><mn>2</mn></mfrac></mrow></math></div>
+              <p>در نتیجه، سیگنال مرکب به شکل زیر نوشته می‌شود:</p>
+              <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnalign="left" rowspacing="0.35em"><mtr><mtd><mrow><mrow><mi>m</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0.45</mn><mrow><mi mathvariant="normal">cos</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>1000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mn>0.10</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>19000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow></mrow></mtd></mtr><mtr><mtd><mrow><mo>+</mo><mn>0.225</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>37000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mn>0.225</mn><mrow><mi mathvariant="normal">sin</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>π</mi><mo>×</mo><mn>39000</mn><mi>t</mi></mrow><mo>)</mo></mrow></mrow></mrow></mtd></mtr></mtable></math></div>
+              <div class="table-block">
+                <p class="table-caption" id="task-7-q1-spectrum-caption">جدول خطوط طیفی MPX</p>
+                <div class="table-scroll" role="region" aria-labelledby="task-7-q1-spectrum-caption" tabindex="0">
+                  <table aria-labelledby="task-7-q1-spectrum-caption">
+                    <thead><tr><th scope="col">مؤلفه</th><th scope="col">فرکانس مثبت (<bdi dir="ltr">kHz</bdi>)</th><th scope="col">دامنهٔ سینوسی</th><th scope="col">فرکانس‌های طیف دوطرفه (<bdi dir="ltr">kHz</bdi>)</th><th scope="col">قدر مطلق ضریب هر خط دوطرفه</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">مؤلفهٔ مونو</th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">0.45</bdi></td><td><bdi dir="ltr">±1</bdi></td><td><bdi dir="ltr">0.225</bdi></td></tr>
+                      <tr><th scope="row">پایلوت</th><td><bdi dir="ltr">19</bdi></td><td><bdi dir="ltr">0.10</bdi></td><td><bdi dir="ltr">±19</bdi></td><td><bdi dir="ltr">0.050</bdi></td></tr>
+                      <tr><th scope="row">باند جانبی پایین تفاضل</th><td><bdi dir="ltr">37</bdi></td><td><bdi dir="ltr">0.225</bdi></td><td><bdi dir="ltr">±37</bdi></td><td><bdi dir="ltr">0.1125</bdi></td></tr>
+                      <tr><th scope="row">باند جانبی بالای تفاضل</th><td><bdi dir="ltr">39</bdi></td><td><bdi dir="ltr">0.225</bdi></td><td><bdi dir="ltr">±39</bdi></td><td><bdi dir="ltr">0.1125</bdi></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p>بنابراین در طیف یک‌طرفه چهار خط در ۱، ۱۹، ۳۷ و ۳۹ کیلوهرتز دیده می‌شود. در ۳۸ کیلوهرتز خط جداگانه‌ای نداریم، چون حامل شاخهٔ تفاضل حذف شده است. در طیف دوطرفه نیز خطوط متناظر در فرکانس‌های منفی وجود دارند و دامنهٔ هر خط، نصف دامنهٔ سینوسی مربوط به آن است.</p>
+            </section>
           </section>
         </div>
       </article>
