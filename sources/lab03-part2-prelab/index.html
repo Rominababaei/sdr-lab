@@ -65,6 +65,12 @@
           <a class="question-link" href="#task-9-prediction-caption">جدول پیش‌بینی جلسهٔ دوم</a>
           <a class="question-link" href="#task-9-calculations">محاسبات پیش‌بینی</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۱۰">
+          <h2><a href="#task-10">تکلیف ۱۰</a></h2>
+          <a class="question-link" href="#task-10-pilot">تأخیر فیلتر پایلوت</a>
+          <a class="question-link" href="#task-10-tau">ثابت زمانی واتأکید</a>
+          <a class="question-link" href="#task-10-rds">همگام‌سازی RDS</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
         <div class="report">
@@ -345,6 +351,26 @@
               <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>Δ</mo><msub><mi>N</mi><mi mathvariant="normal">dB</mi></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo>(</mo><mrow><mn>57</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow><mo>)</mo></mrow></mrow><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mspace width="0.25em"/><mtext>kHz</mtext></mrow><mo>)</mo></mrow></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>20</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><mrow><mo>(</mo><mn>57</mn><mo>)</mo></mrow><mo>≈</mo><mn>35.12</mn><mspace width="0.25em"/><mtext>dB</mtext></mrow></math></div>
               <h4>ردیف ۶ ـ ترتیب از بین رفتن سیگنال‌ها</h4>
               <p>با کاهش سطح سیگنال، طبق مدل نویز دستورکار انتظار داریم ابتدا دریافت RDS که در فرکانس بالاتر و با انحراف کمتری ارسال می‌شود دچار خطا شود، سپس جداسازی استریو کاهش یابد و در آخر صدای مونو از بین برود. این یک پیش‌بینی است؛ ترتیب واقعی به شرایط دریافت، پهنای باند و آستانهٔ آشکارسازی هر شاخه نیز بستگی دارد.</p>
+            </section>
+          </section>
+        </div>
+        <div class="report" data-task="10">
+          <section class="report-section" id="task-10" aria-labelledby="heading-10">
+            <header class="task-heading"><h2 id="heading-10">تکلیف ۱۰ ـ فهرست ریسک‌ها</h2></header>
+            <section id="task-10-pilot" aria-labelledby="task-10-pilot-title">
+              <h3 class="task-title" id="task-10-pilot-title">۱. جبران نکردن تأخیر فیلتر پایلوت</h3>
+              <p>اگر مقدار بلوک <bdi dir="ltr">Delay</bdi> اشتباه باشد، حامل ۳۸ کیلوهرتزی بازسازی‌شده با سیگنال <bdi dir="ltr">MPX</bdi> هم‌فاز نخواهد بود. در این حالت بخشی از صدای چپ در کانال راست و برعکس شنیده می‌شود و جداسازی استریو کاهش می‌یابد.</p>
+              <p><strong>راه پیشگیری:</strong> تأخیر را با رابطهٔ <bdi dir="ltr">(N−1)/2</bdi> و تعداد واقعی ضرایب فیلتر پایلوت تنظیم می‌کنیم. بهتر است همان عبارت <code dir="ltr">(len(pilot_taps) - 1) // 2</code> در فلوگراف باقی بماند تا اگر تعداد ضرایب تغییر کرد، تأخیر هم خودکار به‌روز شود. با ارسال یک تن در فقط یکی از کانال‌ها می‌توانیم بررسی کنیم که نشت سیگنال به کانال دیگر کم باشد.</p>
+            </section>
+            <section id="task-10-tau" aria-labelledby="task-10-tau-title">
+              <h3 class="task-title" id="task-10-tau-title">۲. انتخاب اشتباه ثابت زمانی واتأکید</h3>
+              <p>اگر ثابت زمانی واتأکید گیرنده با پیش‌تأکید فرستنده یکسان نباشد، فرکانس‌های بالای صدا درست بازسازی نمی‌شوند. مثلاً با فرستندهٔ ۵۰ میکروثانیه و گیرندهٔ ۷۵ میکروثانیه، صدا کمی خفه‌تر شنیده می‌شود.</p>
+              <p><strong>راه پیشگیری:</strong> قبل از شروع آزمایش ثابت زمانی مورد استفاده در فرستنده یا ایستگاه را بررسی می‌کنیم و مقدار <bdi dir="ltr">Tau</bdi> را در هر دو بلوک <bdi dir="ltr">FM Deemphasis</bdi> سمت گیرنده یکسان و مطابق آن قرار می‌دهیم. در تنظیم پیش‌بینی‌شدهٔ این آزمایش مقدار ۵۰ میکروثانیه را به کار می‌بریم.</p>
+            </section>
+            <section id="task-10-rds" aria-labelledby="task-10-rds-title">
+              <h3 class="task-title" id="task-10-rds-title">۳. تنظیم اشتباه نرخ نمونه‌برداری و همگام‌سازی RDS</h3>
+              <p>اگر نرخ بازنمونه‌بردار یا تعداد نمونه در هر بیت درست تنظیم نشود، بلوک <bdi dir="ltr">Symbol Sync</bdi> ممکن است زمان صحیح نمادها را پیدا نکند. در نتیجه بیت‌های RDS به‌درستی دیکد نمی‌شوند، حتی اگر صدای رادیو واضح باشد و مؤلفهٔ ۵۷ کیلوهرتز در طیف دیده شود.</p>
+              <p><strong>راه پیشگیری:</strong> نرخ شاخهٔ RDS را طبق طراحی با کاهش نرخ ۱۰ و سپس نسبت بازنمونه‌برداری <bdi dir="ltr">19/24</bdi> تنظیم می‌کنیم تا نرخ نهایی <bdi dir="ltr">19 kS/s</bdi> و تعداد نمونه در هر بیت ۱۶ باشد. در زمان اجرا، صورت فلکی BPSK و شمارندهٔ گروه‌های معتبر RDS را بررسی می‌کنیم تا قبل از تفسیر نام ایستگاه از درستی دریافت مطمئن شویم.</p>
             </section>
           </section>
         </div>
