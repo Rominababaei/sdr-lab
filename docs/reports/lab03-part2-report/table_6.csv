@@ -1,0 +1,4 @@
+rf_gain_dB,channel_power_dBFS,discriminator_pilot19_dB,discriminator_noise17_dB,pll_pilot19_dB,pll_noise17_dB,listening_observation
+30,-74,,-44.1,,-58.8,شنیده نشد کلا
+35,-76,-40.8,-47.39,-51.2,-61.6,تقریبا شنیده نشد
+40,-70,-39.3,-49.3,-54.2,-56.3,با کیفیت کمی شنیده شد
