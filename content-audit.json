@@ -1,6 +1,6 @@
 {
-  "reports": 11,
-  "pages": 20,
+  "reports": 12,
+  "pages": 21,
   "unchanged_original_assets": 202,
   "checks": [
     {
@@ -177,6 +177,17 @@
       "figure": 11,
       "pre": 4,
       "math": 77,
+      "svg": 0
+    },
+    {
+      "page": "reports/lab03-part2-prelab/index.html",
+      "verification": "exact Persian text match",
+      "text_sha256": "87186f0b6827070952e646af6014d4c884e95941ad8cee94c250c84ab63de964",
+      "table": 0,
+      "img": 1,
+      "figure": 0,
+      "pre": 0,
+      "math": 0,
       "svg": 0
     },
     {
