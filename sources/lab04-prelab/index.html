@@ -64,6 +64,10 @@
           <a class="question-link" href="#task-3-q4">بخش ۴ ـ نمودار چشمی قبل و بعد از فیلتر منطبق</a>
           <a class="question-link" href="#task-3-q5">بخش ۵ ـ جدول بازشدگی چشم</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۴">
+          <h2><a href="#task-4">تکلیف ۴</a></h2>
+          <a class="question-link" href="#lab04-prediction-table">جدول پیش‌بینی</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش چهارم">
         <div class="report" data-task="1">
@@ -297,6 +301,41 @@
               <p><strong>اثر رول‌آف.</strong> در طول ثابت ۱۱ نماد، با افزایش رول‌آف از ۰٫۲۰ به ۱، بازشدگی چشم از ۰٫۹۸۲ به ۰٫۹۹۷۸ رسید. در این چهار اجرا، بازشدگی با افزایش رول‌آف بیشتر شد و در همهٔ حالت‌ها به یک نزدیک بود.</p>
               <p><strong>اثر طول فیلتر.</strong> در رول‌آف ثابت ۰٫۳۵، افزایش طول از ۲ به ۱۲ نماد بازشدگی چشم را از ۰٫۶۵ به ۰٫۹۹۵ رساند. بیشترین افزایش بین طول‌های ۲ و ۴ نماد دیده شد. این روند با اثر کوتاه کردن فیلتر سازگار است. وقتی فیلتر خیلی کوتاه باشد، بخش بیشتری از دنبالهٔ پالس قطع می‌شود و پاسخ کلی از شکل ایدئال کسینوس بالارفته فاصله می‌گیرد. در نتیجه در لحظهٔ تصمیم تداخل بیشتری از پالس‌های همسایه باقی می‌ماند.</p>
             </section>
+          </section>
+        </div>
+        <div class="report" data-task="4">
+          <section class="report-section" id="task-4" aria-labelledby="heading-4">
+            <header class="task-heading">
+              <h2 id="heading-4">تکلیف ۴ ـ جدول پیش‌بینی</h2>
+            </header>
+            <p>پیش‌بینی‌ها برای نرخ نماد <bdi dir="ltr">100 kBaud</bdi> نوشته شده‌اند. بازشدگی‌های چشم از شبیه‌سازی آفلاین به دست آمده‌اند. ستون اندازه‌گیری برای ثبت نتیجهٔ جلسه است.</p>
+            <div class="table-scroll">
+              <table id="lab04-prediction-table" aria-label="جدول پیش‌بینی آزمایش شکل‌دهی پالس و فیلتر منطبق" style="overflow-wrap: anywhere">
+                <colgroup>
+                  <col style="width: 10%">
+                  <col style="width: 31%">
+                  <col style="width: 35%">
+                  <col style="width: 24%">
+                </colgroup>
+                <thead><tr><th scope="col">ردیف</th><th scope="col">کمیت</th><th scope="col">پیش‌بینی</th><th scope="col">اندازه‌گیری</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">۱</th><td>پهنای باند اشغالی برای سه رول‌آف</td><td>رول‌آف ۰٫۲۰، ۰٫۳۵ و ۰٫۵۰ به‌ترتیب <bdi dir="ltr">120</bdi>، <bdi dir="ltr">135</bdi> و <bdi dir="ltr">150 kHz</bdi></td><td>—</td></tr>
+                  <tr><th scope="row">۲</th><td>بازشدگی چشم با فیلتر منطبق، رول‌آف ۰٫۳۵ و طول ۱۱ نماد</td><td><bdi dir="ltr">0.9901</bdi></td><td>—</td></tr>
+                  <tr><th scope="row">۳</th><td>بازشدگی چشم بدون فیلتر گیرنده، با تنظیمات اجرای پایه</td><td><bdi dir="ltr">0.69</bdi></td><td>—</td></tr>
+                  <tr><th scope="row">۴</th><td>بازشدگی چشم با طول ۲ و ۴ نماد، در رول‌آف ۰٫۳۵</td><td>به‌ترتیب <bdi dir="ltr">0.65</bdi> و <bdi dir="ltr">0.87</bdi></td><td>—</td></tr>
+                  <tr><th scope="row">۵</th><td>رول‌آف با قلهٔ بلندتر، ۰٫۲ یا ۰٫۵</td><td>پیش‌بینی می‌شود ۰٫۲ قلهٔ بلندتری ایجاد کند.</td><td>—</td></tr>
+                  <tr><th scope="row">۶</th><td>تأخیر کل دو فیلتر با طول ۱۱ نماد</td><td>۱۱۰ میکروثانیه</td><td>—</td></tr>
+                  <tr><th scope="row">۷</th><td>توان در ورودی گیرنده با تنظیمات آغازین</td><td><bdi dir="ltr">−21 dBm</bdi> با فرض‌های زیر</td><td>—</td></tr>
+                  <tr><th scope="row">۸</th><td>پهنای باند و کمترین طول فیلتر برای بازشدگی ۰٫۹ با رول‌آف تیم</td><td>با فرض رول‌آف ۰٫۳۵، <bdi dir="ltr">135 kHz</bdi> و ۸ نماد بین طول‌های آزموده‌شده</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>مبنای پیش‌بینی‌ها</h3>
+            <p><strong>پهنای باند و تأخیر.</strong> پهنای باند نظری را از <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mi>B</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">B=(1+\alpha)R_s</annotation></semantics></math> حساب کردیم. هر فیلتر ۱۱۱ ضریب دارد و تأخیر گروهی آن <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" dir="ltr"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mn>111</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">(111-1)/2=55</annotation></semantics></math> نمونه است. تأخیر دو فیلتر ۱۱۰ نمونه می‌شود که در نرخ <bdi dir="ltr">1 MS/s</bdi> برابر ۱۱۰ میکروثانیه است.</p>
+            <p><strong>بازشدگی چشم.</strong> برای اجرای پایه، خروجی فیلتر منطبق و سیگنال پیش از فیلتر گیرنده را با همان تنظیمات مقایسه کردیم. بازشدگی اندازه‌گیری‌شده در شبیه‌سازی از ۰٫۶۹ پیش از فیلتر به ۰٫۹۹۰۱ پس از فیلتر رسید. برای طول‌های ۲ و ۴ نماد، مقادیر از جدول تکلیف ۳ گرفته شدند.</p>
+            <p><strong>قلهٔ شکل موج.</strong> با رول‌آف کوچک‌تر، دنباله‌های پالس دیرتر افت می‌کنند. وقتی سهم چند پالس همسایه در یک لحظه هم‌علامت جمع شود، این دنباله‌ها می‌توانند قلهٔ بلندتری در سیگنال فرستنده ایجاد کنند. بر این اساس، پیش‌بینی ما رول‌آف ۰٫۲ است.</p>
+            <p><strong>توان ورودی گیرنده.</strong> برای پیش‌بینی، توان خروجی فرستنده را <bdi dir="ltr">−20 dBm</bdi> و مجموع تلفات کابل و اتصالات را <bdi dir="ltr">1 dB</bdi> فرض کردیم. با کم کردن تلفات مسیر از توان خروجی فرستنده، توان ورودی گیرنده <bdi dir="ltr">−21 dBm</bdi> به دست می‌آید.</p>
+            <p><strong>رول‌آف تیم.</strong> برای این ردیف رول‌آف ۰٫۳۵ را فرض کردیم. پهنای باند پیش‌بینی‌شده ۱۳۵ کیلوهرتز است. در این رول‌آف، بازشدگی چشم برای طول ۴ نماد ۰٫۸۷ و برای طول ۸ نماد ۰٫۹۶۵ بود. بنابراین ۸ نماد کوتاه‌ترین طول بین تنظیمات آزموده‌شده است که بازشدگی را به حداقل ۰٫۹ می‌رساند.</p>
           </section>
         </div>
       </article>

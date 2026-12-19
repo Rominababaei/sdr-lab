@@ -193,12 +193,12 @@
     {
       "page": "reports/lab04-prelab/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "8d3dd5e2b67c914d3f34c1a3e3eab6488283abec85fc3154a3819fcd96cce623",
-      "table": 4,
+      "text_sha256": "e7e8df2e40ae38e4b79f05887b0724528d8ac92eb1ab3c5d06fb2d27ef72cef5",
+      "table": 5,
       "img": 6,
       "figure": 5,
       "pre": 0,
-      "math": 63,
+      "math": 65,
       "svg": 0
     },
     {
