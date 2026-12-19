@@ -1,0 +1,460 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[top=22mm,bottom=18mm,left=21mm,right=21mm,headheight=16pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[bidi=default]{babel}
+\babelprovide[import,main]{persian}
+\babelprovide[import]{english}
+\babelfont[persian]{rm}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[persian]{sf}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[english]{rm}{Latin Modern Roman}
+\babelfont[english]{sf}{Latin Modern Sans}
+\babelfont[english]{tt}[BoldFont=lmmonolt10-bold.otf]{Latin Modern Mono}
+
+\definecolor{Ink}{HTML}{152A39}
+\definecolor{Teal}{HTML}{126E68}
+\definecolor{Muted}{HTML}{4F616E}
+\definecolor{Tint}{HTML}{E9F3F2}
+\definecolor{Rule}{HTML}{D3E1E6}
+\definecolor{Pale}{HTML}{F4F8FA}
+\graphicspath{{figures/}}
+\hypersetup{
+  pdftitle={FM Receiver Lab Report - Section 1},
+  pdfauthor={Romina Babaei},
+  pdfsubject={Non-coherent FM detection, stereo pilot, carrier offset, and channel CNR}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{7pt}
+\linespread{1.19}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\color{Ink}
+
+\newcommand{\en}[1]{\mbox{\foreignlanguage{english}{#1}}}
+\newcommand{\code}[1]{\mbox{\foreignlanguage{english}{\mdseries\ttfamily #1}}}
+\newcolumntype{J}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=centering,
+  singlelinecheck=false,skip=4pt}
+\addto\captionspersian{%
+  \renewcommand{\figurename}{شکل}%
+  \renewcommand{\tablename}{جدول}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{Muted}\beginR آزمایشگاه رادیو نرم‌افزار\endR}
+\fancyhead[L]{\small\color{Muted}\beginR آزمایش ۳ \enspace|\enspace بخش ۱\endR}
+\fancyfoot[R]{\small\color{Muted}\beginR گیرندهٔ \en{FM} با آشکارساز ناهمدوس\endR}
+\fancyfoot[L]{\small\color{Teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\newcommand{\reportsection}[2]{%
+  \par\noindent{\Large\color{Teal}\bfseries \if\relax\detokenize{#1}\relax\else #1\enspace\fi #2\par}%
+  \vspace{2pt}%
+}
+\newcommand{\subtopic}[1]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{Ink} #1\par}%
+  \vspace{1pt}%
+}
+\newcommand{\strip}[1]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \beginL\colorbox{Tint}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+      \selectlanguage{persian}\raggedleft #1
+    \end{minipage}%
+  }%
+  \endL\endgroup\par
+}
+\newcommand{\metric}[2]{%
+  \begin{minipage}[t]{.234\linewidth}%
+    \centering{\large\bfseries\color{Teal} #1\par}%
+    {\small #2\par}%
+  \end{minipage}%
+}
+\newcommand{\shot}[3][.94]{%
+  \par\begingroup\centering\setlength{\fboxsep}{0pt}%
+  \beginL\fcolorbox{Rule}{white}{\includegraphics[width=#1\linewidth]{#2}}\endL\par
+  \captionsetup{width=#1\linewidth}%
+  \captionof{figure}{#3}\par
+  \endgroup\vspace{3pt}%
+}
+\newcommand{\shotpanel}[3]{%
+  \begin{minipage}[t]{#1\linewidth}%
+    \centering\setlength{\fboxsep}{0pt}%
+    \beginL\fcolorbox{Rule}{white}{\includegraphics[width=.98\linewidth]{#2}}\endL\par
+    \captionof{figure}{#3}%
+  \end{minipage}%
+}
+
+\begin{document}
+
+{\small\bfseries\color{Teal} دانشکدهٔ مهندسی برق، دانشگاه صنعتی شریف\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{Ink} گیرندهٔ \en{FM} با آشکارساز ناهمدوس\par}
+\vspace{4pt}
+{\large\color{Muted} گزارش آزمایش ۳، جلسهٔ اول، بخش ۱\par}
+\vspace{5pt}
+{\normalsize رومینا بابائی\par}
+\vspace{6pt}
+
+\strip{%
+  \metric{$90.0\,\mathrm{MHz}$}{فرکانس ایستگاه}\hfill
+  \metric{$40\,\mathrm{dB}$}{بهرهٔ گیرنده}\hfill
+  \metric{$+1.77\,\mathrm{ppm}$}{آفست نسبی پیش از اصلاح}\hfill
+  \metric{$2.96\,\mathrm{dB}$}{برآورد \en{CNR}}%
+}
+
+{\small\color{Muted}شماره‌گذاری آزمایش‌ها در آرشیو سایت با دستورکار تفاوت دارد. گزارش حاضر به بخش اول «آزمایش ۲، رادیو \en{FM}» در دستورکار مربوط است.\par}
+
+\subtopic{خلاصهٔ اجرا}
+هر شش گام بخش اول دستورکار \cite{manual} انجام شد. صدای ایستگاه در
+فرکانس ۹۰ مگاهرتز با بهرهٔ ۴۰ دسی‌بل شنیده شد. دو مقدار واتأکید را
+مقایسه کردیم و در خروجی آشکارساز، پایلوت استریو را نزدیک ۱۹ کیلوهرتز دیدیم.
+از سه قرائت آفست، میانگین $+158.92\,\mathrm{Hz}$ به دست آمد و تنظیم ریز
+را روی $+160\,\mathrm{Hz}$ گذاشتیم. توان کانال ایستگاه و کانال خالی مجاور
+را ثبت کردیم و از ایستگاه یک فایل \en{I/Q} گرفتیم.
+
+\reportsection{۱.}{راه‌اندازی گیرنده و دریافت ایستگاه}
+آنتن را به ورودی \en{RX} دستگاه متصل کردیم و فلوگراف
+\code{lab02\_fm\_rx.grc} را در \en{GNU Radio Companion} اجرا کردیم.
+فرکانس سیگنال را روی ۹۰ مگاهرتز گذاشتیم و در منوی آشکارساز،
+\en{Quadrature Demod} را انتخاب کردیم. با پهنای صوتی ۱۵ کیلوهرتز،
+انحراف تنظیمی ۷۵ کیلوهرتز و بهرهٔ دستی ۴۰ دسی‌بل، صدای برنامهٔ ایستگاه
+از هدفون شنیده شد. در طیف کانال نیز بالا آمدن سطح سیگنال حوالی فرکانس
+ایستگاه قابل مشاهده بود.
+
+\begingroup\small
+\captionof{table}{تنظیمات دریافت ایستگاه و مسیر نرخ نمونه‌برداری}
+\begin{tabularx}{\linewidth}{P{.43\linewidth}J}
+\toprule
+\rowcolor{Pale}\textbf{مقدار یا عملکرد} & \textbf{کمیت یا مرحله} \\
+\midrule
+$90.000\,\mathrm{MHz}$ & فرکانس مرکزی ایستگاه، $f_c$ \\
+$40\,\mathrm{dB}$، حالت دستی & بهرهٔ ورودی گیرنده \\
+\en{Quadrature Demod} & آشکارساز انتخاب‌شده برای شنیدن \\
+$75\,\mathrm{kHz}$ و $15\,\mathrm{kHz}$ & انحراف تنظیمی و پهنای باند صوت \\
+$2.4\,\mathrm{MS/s}$ & نرخ نمونه‌برداری منبع \en{SDR} \\
+$240\,\mathrm{kS/s}$، کاهش نرخ به نسبت ۱۰ & نرخ سیگنال مختلط پس از انتقال فرکانس \\
+$48\,\mathrm{kS/s}$، کاهش نرخ به نسبت ۵ & نرخ خروجی شاخهٔ صوت \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+در معماری گیرنده، نوسان‌ساز محلی روی $f_c-250\,\mathrm{kHz}$ قرار دارد.
+فیلتر \en{Frequency Xlating FIR} مؤلفهٔ مطلوب را به حوالی صفر می‌آورد
+و نرخ را به ۲۴۰ هزار نمونه بر ثانیه می‌رساند. تمایزگر زاویهٔ حاصل‌ضرب
+هر نمونه در مزدوج نمونهٔ قبلی را می‌گیرد. خروجی این مرحله سیگنال باند پایهٔ
+مرکب است. شاخهٔ صوت، بخش تا ۱۵ کیلوهرتز را جدا می‌کند و پس از حذف مؤلفهٔ
+ثابت و اعمال واتأکید، صدا را پخش می‌کند.~\cite{prelab,manual}
+
+\newpage
+
+\reportsection{۲.}{مقایسهٔ واتأکید ۵۰ و ۷۵ میکروثانیه}
+در دو حالت واتأکید، فرکانس ایستگاه، بهرهٔ گیرنده و
+کنترل \en{Volume} به‌ترتیب $90\,\mathrm{MHz}$، $40\,\mathrm{dB}$ و
+$0.3$ بودند. تفاوت شنیداری گزارش‌شده ملایم بود. شکل‌های ۱ و ۲
+مقدار انتخاب‌شده در رابط و طیف \en{RF} را ثبت می‌کنند.
+
+\shot[.84]{01_deemphasis_50us.png}{انتخاب واتأکید ۵۰ میکروثانیه در فرکانس ۹۰ مگاهرتز.}
+\shot[.84]{02_deemphasis_75us.png}{انتخاب واتأکید ۷۵ میکروثانیه با همان فرکانس و بهره.}
+
+در مدل مرتبهٔ اول، $H_\tau(f)=1/(1+j2\pi f\tau)$ و
+$f_{-3\,\mathrm{dB}}=1/(2\pi\tau)$ است. فرکانس قطع برای ۵۰ میکروثانیه
+حدود $3.18\,\mathrm{kHz}$ و برای ۷۵ میکروثانیه حدود $2.12\,\mathrm{kHz}$
+است. در ۱۰ کیلوهرتز، تضعیف نظری به‌ترتیب ۱۰٫۳۶ و ۱۳٫۶۶ دسی‌بل است.
+بنابراین در حالت ۷۵ میکروثانیه انتظار می‌رود فرکانس‌های بالای صوت و
+خش‌خشِ همان ناحیه بیشتر تضعیف شوند و صدا کمی نرم‌تر به گوش برسد.
+این فیلتر پس از دمدولاسیون قرار دارد و اثر آن در پاسخ صوتی ظاهر
+می‌شود.~\cite{prelab}
+
+{\small\color{Muted}
+در نسخهٔ اولیهٔ کد، ضریب فیلتر واتأکید هنگام ایجاد بلوک تنظیم می‌شود.
+برای آزمون کمّی با این نسخه، هر مقدار اولیه را می‌توان در یک اجرای مستقل
+آزمایش کرد. تصاویر بالا انتخاب رابط را ثبت کرده‌اند و مشاهدهٔ شنیداری
+به‌صورت کیفی گزارش شده است.~\cite{flowgraph}\par}
+
+\newpage
+
+\reportsection{۳.}{بررسی طیف خروجی آشکارساز}
+نمودار \en{Detector outputs} با \en{FFT} به طول ۴۰۹۶ بررسی شد.
+منحنی آبی خروجی تمایزگر ناهمدوس است. در نمای کامل، قله‌های باریک در
+فرکانس‌های نزدیک $\pm19\,\mathrm{kHz}$ دیده می‌شوند. تقارن دو سوی محور
+با حقیقی‌بودن سیگنال خروجی سازگار است.
+
+\shot[.94]{03_detector_overview.png}{نمای کامل خروجی آشکارسازها و مشاهدهٔ پایلوت استریو در دو سوی صفر.}
+\shot[.94]{04_pilot_19khz.png}{بزرگ‌نمایی پایلوت مثبت. سطح قلهٔ منحنی آبی از روی محور عمودی حدود $-38\,\mathrm{dB}$ خوانده می‌شود.}
+\shot[.94]{05_stereo_band_38khz.png}{بزرگ‌نمایی ناحیهٔ اطراف ۳۸ کیلوهرتز با فعال‌بودن \en{Max Hold}.}
+
+قلهٔ نزدیک ۱۹ کیلوهرتز، پایلوت استریو است. فاصلهٔ نقاط فرکانسی
+\en{FFT} حدود $240000/4096=58.59\,\mathrm{Hz}$ است.
+در اطراف ۳۸ کیلوهرتز خط مستقلی تفکیک نشد. اختلاف صوت چپ و راست
+به‌صورت دو باند جانبی پیرامون حاملِ سرکوب‌شدهٔ ۳۸ کیلوهرتز قرار می‌گیرد
+و بازهٔ تقریبی ۲۳ تا ۵۳ کیلوهرتز را می‌پوشاند. بنابراین انتظار اصلی در این
+ناحیه وجود انرژی باندهای جانبی است. مؤلفهٔ \en{RDS} نزدیک ۵۷ کیلوهرتز
+در این تصاویر با اطمینان تفکیک نشد.~\cite{prelab}
+
+\newpage
+
+\reportsection{۴.}{اندازه‌گیری و اصلاح آفست حامل}
+ابتدا \en{Fine tuning} را روی صفر قرار دادیم و عدد نمایشگر
+\en{Carrier frequency offset (Hz)} را سه بار خواندیم. علامت هر قرائت
+در جدول حفظ شده است.
+
+\begingroup\small
+\captionof{table}{قرائت آفست روی ایستگاه ۹۰ مگاهرتز پیش از تنظیم ریز}
+\begin{tabularx}{\linewidth}{c c J}
+\toprule
+\rowcolor{Pale}\textbf{مرجع تصویری} & \textbf{آفست بر حسب هرتز} & \textbf{قرائت} \\
+\midrule
+شکل ۶ & $+398.148651$ & اول \\
+شکل ۷ & $+162.802734$ & دوم \\
+شکل ۸ & $-84.192505$ & سوم \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\noindent
+\shotpanel{.321}{06_cfo_reading_1.png}{قرائت اول.}\hfill
+\shotpanel{.321}{07_cfo_reading_2.png}{قرائت دوم.}\hfill
+\shotpanel{.321}{08_cfo_reading_3.png}{قرائت سوم.}\par
+
+\[
+\begin{aligned}
+\overline{\delta f}
+  &=\frac{398.148651+162.802734-84.192505}{3}
+   =+158.919627\,\mathrm{Hz},\\
+\epsilon_{\mathrm{ppm}}
+  &=\frac{\overline{\delta f}}{90\times10^6}\times10^6
+   =+1.765774\,\mathrm{ppm}\simeq+1.77\,\mathrm{ppm}.
+\end{aligned}
+\]
+میانگین را با گام ۱۰ هرتزی کنترل گرد کردیم و
+\en{Fine tuning} را روی $+160\,\mathrm{Hz}$ گذاشتیم. انتقال دیجیتال
+از $250000$ به $250160\,\mathrm{Hz}$ افزایش یافت. باقی‌ماندهٔ محاسباتی
+با فرض ثابت‌بودن میانگین آفست برابر $158.92-160=-1.08\,\mathrm{Hz}$
+است. این مقدار پیش‌بینی ناشی از گردکردن است. سه تصویر، قرائت‌های پیش از
+تنظیم را مستند می‌کنند.
+
+\shot[.95]{carrier_offset.pdf}{سه قرائت ثبت‌شده و میانگین آن‌ها. نمودار از داده‌های عددی خام جدول بازتولید شده است.}
+
+پراکندگی نمونه‌ای قرائت‌ها از
+$s_{\delta f}=\sqrt{\sum_{i=1}^3(\delta f_i-\overline{\delta f})^2/(3-1)}$
+حدود $241.19\,\mathrm{Hz}$، معادل $2.68\,\mathrm{ppm}$، است.
+دامنهٔ تغییر حدود $482.34\,\mathrm{Hz}$ بود. این نوسان دقت عملی خواندن
+میانگین را محدود می‌کند. در گزارش، ارقام کامل نمایشگر برای بازتولید
+محاسبه و ارقام گرد‌شده برای بیان نتیجه آمده‌اند.
+
+\subtopic{سهم گردکردن در خطا}
+فاصلهٔ تنظیم ریز از میانگین سه قرائت، $1.08\,\mathrm{Hz}$ یا $0.68\%$ میانگین است. با گام ۱۰ هرتز، خطای گردکردن به نزدیک‌ترین پله حداکثر ۵ هرتز است. پراکندگی قرائت‌ها بسیار بزرگ‌تر از این گام است. برای سنجش اثر واقعی جبران، قرائت تازه‌ای پس از تنظیم لازم است.
+
+\newpage
+
+\reportsection{۵.}{اندازه‌گیری توان کانال و محاسبهٔ \en{CNR}}
+توان را از نمایشگر عددی \en{Channel power (dBFS)} در بهرهٔ کاری
+۴۰ دسی‌بل خواندیم. ابتدا روی ایستگاه ۹۰ مگاهرتز اندازه گرفتیم و سپس
+تنظیم فرکانس را به ۹۰٫۲ مگاهرتز بردیم. در کانال دوم صدای نویز شنیده شد
+و توان آن را برآورد کف نویز کانال ایستگاه گرفتیم. در هر دو قرائت،
+بهره و تنظیم پهنای کانال ثابت بودند. پهنای نامیِ مبنا در دستورکار
+۲۰۰ کیلوهرتز است.~\cite{manual}
+
+\begingroup\small
+\captionof{table}{توان‌های ثبت‌شده در بهرهٔ کاری ۴۰ دسی‌بل}
+\begin{tabularx}{\linewidth}{c c J}
+\toprule
+\rowcolor{Pale}\textbf{توان بر حسب \en{dBFS}} & \textbf{فرکانس بر حسب \en{MHz}} & \textbf{وضعیت کانال} \\
+\midrule
+$-69.928299$ & $90.000$ & ایستگاه، سیگنال به‌علاوهٔ نویز ($P_{\mathrm{on}}$) \\
+$-74.663551$ & $90.200$ & کانال خالی، برآورد نویز ($P_{\mathrm{off}}$) \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\noindent
+\shotpanel{.476}{09_station_power.png}{توان روی ایستگاه ۹۰ مگاهرتزی.}\hfill
+\shotpanel{.476}{10_empty_channel_power.png}{توان روی کانال خالی ۹۰٫۲ مگاهرتزی.}\par
+
+توان‌های نمایشگر را با $p=10^{P_{\mathrm{dBFS}}/10}$ به مقیاس خطی
+نسبت به تمام‌مقیاس تبدیل کردیم. به این ترتیب، مؤلفهٔ نویز را از
+توان روی ایستگاه کم کردیم و نسبت زیر به دست آمد.
+\[
+\begin{aligned}
+p_{\mathrm{on}} &=10^{-69.928299/10}=1.0166468\times10^{-7},\\
+p_{\mathrm{off}}&=10^{-74.663551/10}=3.4169994\times10^{-8},\\
+p_{\mathrm{signal}}&=p_{\mathrm{on}}-p_{\mathrm{off}}
+                     =6.7494687\times10^{-8},\\
+\mathrm{CNR}_{\mathrm{lin}}&=\frac{p_{\mathrm{signal}}}{p_{\mathrm{off}}}
+                              =1.975262,\\
+\mathrm{CNR}_{\mathrm{dB}}&=10\log_{10}(1.975262)
+                            \simeq\boxed{2.96\,\mathrm{dB}}.
+\end{aligned}
+\]
+اختلاف مستقیم دو قرائت، $4.735252\,\mathrm{dB}$، نسبت
+\en{(signal + noise) / noise} است. خطای برآورد نویز در کانال مجاور
+بر نتیجه اثر می‌گذارد. در این نقطه، تغییر کوچک یک دسی‌بلی در اختلاف
+دو قرائت تقریباً ۱٫۵ دسی‌بل \en{CNR} محاسبه‌شده را جابه‌جا می‌کند.
+عنوان \en{Channel spectrum (240 kHz)} به گسترهٔ نمایش اشاره دارد.
+پهنای مؤثر نویز به پاسخ دو فیلتر آبشاری وابسته است.~\cite{flowgraph}
+
+\subtopic{حساسیت به انتخاب کانال خالی}
+اگر توان روی ایستگاه را ثابت بگیریم و توان نویز را یک دسی‌بل بیشتر از قرائت کانال خالی فرض کنیم، برآورد \en{CNR} به $1.35\,\mathrm{dB}$ می‌رسد. با فرض یک دسی‌بل نویز کمتر، نتیجه $4.39\,\mathrm{dB}$ می‌شود. این دو عدد حاصل تغییر فرض محاسبه‌اند و قرائت تازه‌ای انجام نشده است.
+
+\reportsection{۶.}{ضبط دادهٔ \en{I/Q}}
+فرکانس را به ۹۰ مگاهرتز برگرداندیم و با گزینهٔ \en{Record I/Q}
+ضبط ده‌ثانیه‌ای دستورکار را انجام دادیم. ضبط در نرخ
+$240\,\mathrm{kS/s}$ با قالب مختلط \code{.cf32} انجام می‌شود.
+برای ۱۰ ثانیه، حجم مورد انتظار
+$240000\times10\times8=19{,}200{,}000$ بایت، حدود ۱۹٫۲ مگابایت است.
+نسخهٔ خام ضبط به‌دلیل حجم آن در پیوست این گزارش قرار نگرفته است.
+
+\newpage
+
+\reportsection{}{پاسخ پرسش‌های دستورکار}
+\subtopic{پرسش ۱. اثر کاهش انحراف تنظیمی گیرنده به ۳۷٫۵ کیلوهرتز}
+
+برای یک سیگنال ثابت در ورودی تمایزگر، اختلاف فاز نمونه‌های پیاپی
+به انحراف واقعی سیگنال وابسته است. پارامتر \code{dev} در گیرنده،
+ضریب تبدیل اختلاف فاز به دامنهٔ باند پایه را طبق رابطهٔ زیر تعیین می‌کند.
+\[
+G_{\mathrm{det}}=\frac{f_q}{2\pi\,\mathrm{dev}},
+\qquad f_q=240000\,\mathrm{samples/s}.
+\]
+در حالت $\mathrm{dev}=75\,\mathrm{kHz}$ بهرهٔ تمایزگر حدود $0.5093$
+و در حالت $\mathrm{dev}=37.5\,\mathrm{kHz}$ حدود $1.0186$ است.
+با ثابت‌بودن فیلترها و \en{Volume} و در ناحیهٔ خطی، دامنهٔ مؤلفه‌های
+صوتی دوبرابر می‌شود. افزایش سطح دامنه در واحد دسی‌بل
+$20\log_{10}(2)=6.02\,\mathrm{dB}$ است.
+
+تغییر این بهره در شاخهٔ دمدولاسیون، شکل موج دریافتی در ورودی
+\en{RF} را تغییر نمی‌دهد. در فلوگراف تحویلی، پهنای فیلتر کانال نیز از
+\code{min(2*(dev + audio\_bw), 200e3)} به دست می‌آید. با پهنای صوتی
+۱۵ کیلوهرتز، تغییر \code{dev} در همین نسخه پهنای نامی فیلتر را از
+۱۸۰ به ۱۰۵ کیلوهرتز می‌رساند. بنابراین هر تغییر در لبه‌های نمودار
+\en{Channel spectrum} با این تنظیم وابسته می‌تواند از فیلتر باشد.
+برای آزمون اثر خالص \(G_{\mathrm{det}}\)، پهنای فیلتر کانال را ثابت
+نگه می‌داریم.~\cite{flowgraph,manual}
+
+\subtopic{پرسش ۲. علت مؤلفهٔ ثابت و مقایسه با آزمایش ۱}
+
+فرض می‌کنیم $\delta f$ اختلاف بین حامل واقعی و مرکز تنظیم گیرنده
+پیش از تنظیم ریز و $m[n]$ پیام نرمال‌شده باشد. با شرط
+$|\delta f+\Delta f\,m[n]|<f_q/2$، اختلاف فاز از بازهٔ اصلی
+زاویه بیرون نمی‌رود و خروجی از روابط زیر به دست می‌آید.
+\[
+\begin{aligned}
+\arg\!\bigl(x[n]x^*[n-1]\bigr)
+  &=\frac{2\pi}{f_q}\bigl(\delta f+\Delta f\,m[n]\bigr),\\
+y[n]
+  &=\frac{\delta f}{\mathrm{dev}}
+    +\frac{\Delta f}{\mathrm{dev}}\,m[n].
+\end{aligned}
+\]
+آفست ثابت فرکانس در فاز تجمعی به شکل رمپ خطی ظاهر می‌شود.
+تفاضل نمونه‌به‌نمونهٔ فاز، شیب رمپ را به مقدار ثابت
+$\delta f/\mathrm{dev}$ تبدیل می‌کند. برای پیام با میانگین تقریباً
+صفر، میانگین‌گیری از $y[n]$ و ضرب در \code{dev}، آفست را بر حسب
+هرتز می‌دهد. این همان مسیر قرائت آفست در فلوگراف است. بلوک
+\en{DC Blocker} در شاخهٔ صوت، مؤلفهٔ ثابت را تضعیف می‌کند.~\cite{flowgraph,prelab}
+
+در بخش اول آزمایش ۱، میانگین آفست نسبی حاصل از دو دور قرائت
+سه حامل \en{GSM900} برابر $+1.4013\,\mathrm{ppm}$ گزارش شد.
+در این آزمایش، میانگین نسبی از سه قرائت روی ایستگاه \en{FM} برابر
+$+1.7658\,\mathrm{ppm}$ است. فاصلهٔ دو برآورد
+$|1.7658-1.4013|\simeq0.3645\,\mathrm{ppm}$ است. اگر مقدار مرجع
+آزمایش ۱ را به فرکانس ۹۰ مگاهرتز ببریم، معادل $+126.12\,\mathrm{Hz}$
+می‌شود، حدود $32.80\,\mathrm{Hz}$ کمتر از میانگین این آزمایش.
+این فاصله از پراکندگی $241.19\,\mathrm{Hz}$ در قرائت‌های حاضر
+کوچک‌تر است. بنابراین از نظر مرتبهٔ بزرگی و میانگین، دو مشاهده با هم
+سازگارند. هر دو برآورد به دقت مرجع ایستگاه، روش تعیین فرکانس و
+پایداری نوسان‌ساز در زمان آزمایش وابسته‌اند.~\cite{labone}
+
+\newpage
+
+\reportsection{}{پیش‌بینی و مشاهده}
+\begingroup\small
+\captionof{table}{مقایسهٔ پیش‌بینی‌ها با اندازه‌گیری‌های بخش اول}
+\begin{tabularx}{\linewidth}{J P{.26\linewidth} P{.24\linewidth}}
+\toprule
+\rowcolor{Pale}\textbf{مشاهده و حدود دقت} & \textbf{پیش‌بینی یا مبنا} & \textbf{کمیت} \\
+\midrule
+قله نزدیک ۱۹ کیلوهرتز دیده شد. اختلاف کوچک‌تر را از مقیاس این تصویر
+نمی‌توان با دقت گزارش کرد. گام \en{FFT} حدود $58.59\,\mathrm{Hz}$ است.
+& $19\,\mathrm{kHz}$ & پایلوت استریو \\
+خط مجزایی تفکیک نشد. نمودار بخشی از بازهٔ باندهای جانبی را نشان می‌دهد.
+& حامل سرکوب‌شده در $38\,\mathrm{kHz}$ & ناحیهٔ اختلاف چپ و راست \\
+$+160\,\mathrm{Hz}$ در کنترل وارد شد. آفست باقیمانده از تصاویر موجود
+قابل قرائت نیست.
+& جبران $+158.92\,\mathrm{Hz}$ و گردکردن به گام ۱۰ هرتز
+& تنظیم ریز حامل \\
+$+1.7658\,\mathrm{ppm}$، اختلاف $0.3645\,\mathrm{ppm}$ با مبنا
+& برآورد آزمایش ۱، $+1.4013\,\mathrm{ppm}$
+& مرتبهٔ آفست نسبی \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\subtopic{اختلاف نسبی و حدود تفکیک}
+اختلاف نسبی دو برآورد آفست با مبنا قراردادن میانگین آزمایش ۱ حدود $26.01\%$ است. این مقایسه میزان اختلاف دو برآورد را نشان می‌دهد. خطای مطلق گیرنده نسبت به یک مرجع کالیبره معلوم نیست. برای پایلوت، یک گام فرکانسی معادل $0.31\%$ فرکانس نامی است. بدون قرائت دقیق محل قله نمی‌توان این نسبت را خطای اندازه‌گیری دانست. در ناحیهٔ ۳۸ کیلوهرتز نیز خط مجزایی برای تعیین خطای نسبی در دست نیست.
+
+\subtopic{آنچه در تکرار آزمایش بهتر اندازه می‌گرفتیم}
+برای آفست، به‌جای سه قرائت لحظه‌ای، دنبالهٔ طولانی‌تری قبل و بعد از
+جبران ذخیره می‌کردیم تا میانگین و پایداری آن قابل مقایسه باشد. برای
+\en{CNR}، توان چند کانال خالی نزدیک ایستگاه را با یک پهنای فیلتر و بهرهٔ
+یکسان می‌سنجیدیم تا حساسیت برآورد به انتخاب کانال خالی مشخص شود.
+دو مقایسهٔ واتأکید را هم با دو اجرای مستقل و با ورودی صوتی یکسان
+تکرار می‌کردیم.
+
+\subtopic{داده‌ها و بازتولید محاسبات}
+ده تصویر اصلی و جدول قرائت‌های عددی در بستهٔ گزارش قرار دارند.
+اسکریپت \code{analyze\_part1.py} میانگین و پراکندگی آفست، مقدار
+\en{ppm} و \en{CNR} را از جدول محاسبه و شکل قرائت‌ها را رسم می‌کند.
+با فراهم‌بودن فایل ضبط گروه، گزینهٔ \code{--iq} همان اسکریپت،
+طیف باند پایهٔ حاصل از تمایزگر را هم رسم می‌کند.
+
+\subtopic{سهم کار و اعلام استفاده از ابزار}
+\begingroup\small
+\captionof{table}{تقسیم کار بخش اول}
+\begin{tabularx}{\linewidth}{J P{.24\linewidth}}
+\toprule
+\rowcolor{Pale}\textbf{شرح فعالیت} & \textbf{مسئول} \\
+\midrule
+اجرای عملی، مشاهدهٔ خروجی‌ها و تهیهٔ شواهد را گروه آزمایش انجام داد. & گروه آزمایش \\
+رومینا بابائی گزارش این بخش را تدوین کرد. & رومینا بابائی \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+از \en{ChatGPT} برای
+ساختاربندی متن، بازخوانی شواهد، بازبینی محاسبات و آماده‌سازی کد
+بازتولید استفاده شد.
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\renewcommand{\refname}{منابع}
+\begin{thebibliography}{9}
+  \bibitem{manual}
+  آزمایشگاه رادیو نرم‌افزار. «آزمایش ۲، رادیو \en{FM}، دستورکار».
+  صفحهٔ ۶، بخش گیرنده با آشکارساز ناهمدوس، و جدول‌های ۲ و ۳.
+  \bibitem{prelab}
+  آزمایشگاه رادیو نرم‌افزار. «آزمایش ۲، رادیو \en{FM}، استریو و
+  \en{RDS}، راهنمای پیش از جلسه». صفحه‌های ۲ تا ۴.
+  \bibitem{flowgraph}
+  بستهٔ همراه آزمایش ۲. فلوگراف \code{lab02\_fm\_rx.grc} و
+  نسخهٔ پایتون \code{lab02\_fm\_rx.py}.
+  \bibitem{labone}
+  گزارش گروه. «آزمایش ۱، پایش طیف، بخش اول»، تحلیل دو دور
+  قرائت حامل‌ها و جدول ۱۱.
+\end{thebibliography}
+\endgroup
+
+\end{document}

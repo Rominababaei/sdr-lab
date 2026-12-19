@@ -1,0 +1,132 @@
+{
+  "id": "lab03-part1-report",
+  "origin": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/",
+  "files": [
+    {
+      "path": "01_deemphasis_50us.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/01_deemphasis_50us.png",
+      "bytes": 835373,
+      "sha256": "414155ce2487d2b82458ed6f8056b8320420f00e641be5e5d08cb1bfbf4d4f6e"
+    },
+    {
+      "path": "02_deemphasis_75us.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/02_deemphasis_75us.png",
+      "bytes": 836989,
+      "sha256": "58d2bc08edc167c967541908c04104781ae9816f13d6044cf92cab07d765ecaf"
+    },
+    {
+      "path": "03_detector_overview.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/03_detector_overview.png",
+      "bytes": 651500,
+      "sha256": "33112c54690d0582f055b6b2f2b0bf6dcf60c9c5ea4708c1a3b55628ffc568ee"
+    },
+    {
+      "path": "04_pilot_19khz.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/04_pilot_19khz.png",
+      "bytes": 617741,
+      "sha256": "3a85f0f3d3e806377b570da40489ba4ae441fd6fc00713df23af6039dbe99123"
+    },
+    {
+      "path": "05_stereo_band_38khz.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/05_stereo_band_38khz.png",
+      "bytes": 631586,
+      "sha256": "3dfa4d9d9130d801e86d080f6aed67ce44d01cd7f08952f519d4d0c49c5259ec"
+    },
+    {
+      "path": "06_cfo_reading_1.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/06_cfo_reading_1.png",
+      "bytes": 41292,
+      "sha256": "d6215ad4a062f3d991150b0b078ac9639e1983ccdb96ffc7f048341219b9da7f"
+    },
+    {
+      "path": "07_cfo_reading_2.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/07_cfo_reading_2.png",
+      "bytes": 39429,
+      "sha256": "aa211ca6884c2453d06d8ed26aa023909920dc8116e80ffa56095e2463f0cf82"
+    },
+    {
+      "path": "08_cfo_reading_3.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/08_cfo_reading_3.png",
+      "bytes": 41947,
+      "sha256": "b891b21904fdc423b1162d767f0cc67f24ecefa1d477c91de48f9e26f3ff4c10"
+    },
+    {
+      "path": "09_station_power.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/09_station_power.png",
+      "bytes": 35313,
+      "sha256": "e4012c0e5a4171f0a1dd4729adca65dcfe6e559df566692d39c65212e206dc1f"
+    },
+    {
+      "path": "10_empty_channel_power.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/10_empty_channel_power.png",
+      "bytes": 33923,
+      "sha256": "5a1be0d53955f02ff3d666bcb870036f825ab50a60c98d1bad5f9aaeab882034"
+    },
+    {
+      "path": "FM_Lab_Part1_Overleaf.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/FM_Lab_Part1_Overleaf.zip",
+      "bytes": 3831693,
+      "sha256": "d7d0e4a29dc8b07035f479a8009cfb17e4be164530880a041a78629e8635d934"
+    },
+    {
+      "path": "analyze_part1.py",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/analyze_part1.py",
+      "bytes": 4606,
+      "sha256": "779bced90b5e9555efe031251210925ee524a522795203c5960ced7ee78de7f8"
+    },
+    {
+      "path": "carrier_offset.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/carrier_offset.pdf",
+      "bytes": 13955,
+      "sha256": "69c640075e6499b31092fe0933edccebd6530a2c8dc5d3868a4c86597624ff83"
+    },
+    {
+      "path": "carrier_offset.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/carrier_offset.png",
+      "bytes": 43651,
+      "sha256": "f6fa1c25e172f3c51b69b2f47943a1c45242ef94f7649256b683f4d6013db6f7"
+    },
+    {
+      "path": "fm-part1.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm-part1.pdf",
+      "bytes": 2796132,
+      "sha256": "f9b0db2f2ef06b552c356ac34ea47f7ab435958e94f1945e020fb30e85a4768f"
+    },
+    {
+      "path": "fm-part1.tex",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm-part1.tex",
+      "bytes": 27688,
+      "sha256": "5bdb59bad15ecae83983e642e88ef6165f4289826a03efd1a005efa0b614538c"
+    },
+    {
+      "path": "fm-receiver.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm-receiver.zip",
+      "bytes": 24193,
+      "sha256": "b4398053f81fad85b12e3ce31a11df2b5e1c225294615c7b74cc8606962e3cc1"
+    },
+    {
+      "path": "fm.css",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm.css",
+      "bytes": 9591,
+      "sha256": "38586108ba8291a86b150bb1efe1783b604f68104104056298265f1490a0b35b"
+    },
+    {
+      "path": "fm.js",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm.js",
+      "bytes": 5376,
+      "sha256": "553f9034699457ce65e408da57bdce363f356b362a201a72472abb9026c08826"
+    },
+    {
+      "path": "index.html",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/index.html",
+      "bytes": 77595,
+      "sha256": "6cf6c9b654fe497b269e2ed840b8cf97f9705363f74a040fb3e78e25ff5d566d"
+    },
+    {
+      "path": "measurements.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/measurements.csv",
+      "bytes": 443,
+      "sha256": "171299ba1b220cb3fd57361de7fcd48bdb8d6683e1457b5448e66cfa9f032c5e"
+    }
+  ]
+}
