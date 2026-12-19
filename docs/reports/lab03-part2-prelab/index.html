@@ -44,6 +44,11 @@
         <nav class="outline-card" aria-label="فهرست پیش‌گزارش">
           <h2><a href="#intro">مقدمه</a></h2>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۶">
+          <h2><a href="#task-6">تکلیف ۶</a></h2>
+          <a class="question-link" href="#task-6-audio">بازیابی صدای مونو و استریو</a>
+          <a class="question-link" href="#task-6-rds">استخراج RDS و نمایش نام ایستگاه</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۲">
         <div class="report">
@@ -51,6 +56,31 @@
             <h2 id="intro-title">مقدمه</h2>
             <p>دستورکار پیش‌گزارش رادیو <bdi dir="ltr">FM</bdi>، استریو و <bdi dir="ltr">RDS</bdi> شامل تکالیف هر دو جلسه است. تکالیف ۱ تا ۵ مربوط به جلسهٔ اول هستند و پیش‌تر در <a href="../lab03-part1-prelab/index.html">پیش‌گزارش آزمایش ۳ بخش ۱</a> به‌طور کامل پاسخ داده شده‌اند.</p>
             <p>در این پیش‌گزارش به تکالیف ۶ تا ۱۰، مربوط به جلسهٔ دوم و پردازش سیگنال استریو و <bdi dir="ltr">RDS</bdi>، می‌پردازیم.</p>
+          </section>
+        </div>
+        <div class="report" data-task="6">
+          <section class="report-section" id="task-6" aria-labelledby="heading-6">
+            <h2 id="heading-6">تکلیف ۶ ـ خلاصهٔ یک‌صفحه‌ای</h2>
+            <p>خروجی آشکارساز <bdi dir="ltr">FM</bdi> سیگنال مرکب <bdi dir="ltr">MPX</bdi> با نرخ <bdi dir="ltr">240 kHz</bdi> است. این سیگنال شامل مجموع دو کانال صوتی تا ۱۵ کیلوهرتز، پایلوت ۱۹ کیلوهرتز، تفاضل دو کانال در اطراف ۳۸ کیلوهرتز و داده‌های <bdi dir="ltr">RDS</bdi> در اطراف ۵۷ کیلوهرتز است.</p>
+            <section id="task-6-audio" aria-labelledby="task-6-audio-title">
+              <h3 id="task-6-audio-title">بازیابی صدای مونو و استریو</h3>
+              <p>ابتدا با فیلتر میان‌گذر، پایلوت ۱۹ کیلوهرتز را جدا می‌کنیم. <bdi dir="ltr">PLL</bdi> از این پایلوت یک مرجع پایدار و هم‌فاز می‌سازد. خروجی مختلط آن را در خودش ضرب کرده و بخش موهومی را می‌گیریم تا حامل ۳۸ کیلوهرتز بازسازی شود. با بلوک <bdi dir="ltr">Delay</bdi> تأخیر فیلتر پایلوت را در مسیر اصلی <bdi dir="ltr">MPX</bdi> جبران می‌کنیم تا جداسازی استریو به‌هم نخورد.</p>
+              <p>فیلتر پایین‌گذر ۱۵ کیلوهرتز، مؤلفهٔ مجموع را جدا می‌کند. برای استخراج تفاضل، <bdi dir="ltr">MPX</bdi> تأخیریافته را در حامل بازسازی‌شده ضرب می‌کنیم و حاصل را پایین‌گذر می‌کنیم. نرخ هر دو شاخه با ضریب ۵ به <bdi dir="ltr">48 kHz</bdi> می‌رسد. بعد از تنظیم بهره و علامت، با تعریف <bdi dir="ltr">M = (L+R)/2</bdi> و <bdi dir="ltr">S = (L−R)/2</bdi>، نهایتاً <bdi dir="ltr">L = M+S</bdi> و <bdi dir="ltr">R = M−S</bdi> به دست می‌آیند. در حالت مونو فقط مجموع پخش می‌شود. فیلتر واتأکید، پیش‌تأکید فرستنده را جبران می‌کند و پس از تنظیم حجم صدا، هر دو کانال به کارت صدا می‌روند.</p>
+            </section>
+            <section id="task-6-rds" aria-labelledby="task-6-rds-title">
+              <h3 id="task-6-rds-title">استخراج داده‌های RDS و نمایش نام ایستگاه</h3>
+              <p>در شاخهٔ <bdi dir="ltr">RDS</bdi>، بلوک <bdi dir="ltr">Frequency Xlating FIR Filter</bdi> مؤلفهٔ ۵۷ کیلوهرتز را به صفر منتقل می‌کند، سایر مؤلفه‌ها را حذف می‌کند و نرخ را به <bdi dir="ltr">24 kHz</bdi> می‌رساند. بازنمونه‌بردار با نسبت <bdi dir="ltr">19/24</bdi> نرخ را به <bdi dir="ltr">19 kHz</bdi> می‌رساند تا با نرخ دادهٔ <bdi dir="ltr">1187.5 bit/s</bdi>، برای هر بیت ۱۶ نمونه داشته باشیم.</p>
+              <p>فیلتر منطبق با پالس منچستر تشخیص نماد در حضور نویز را بهتر می‌کند. <bdi dir="ltr">AGC</bdi> دامنه را تنظیم می‌کند و <bdi dir="ltr">Symbol Sync</bdi> زمان درست نمونه‌برداری از نمادها را پیدا می‌کند. <bdi dir="ltr">Constellation Receiver</bdi> خطای باقی‌ماندهٔ فاز و فرکانس را اصلاح و نمادهای <bdi dir="ltr">BPSK</bdi> را به بیت تبدیل می‌کند. دیکودر تفاضلی بیت‌های اصلی را بازیابی می‌کند، بدون اینکه ابهام ۱۸۰ درجه‌ای فاز مشکلی ایجاد کند.</p>
+              <p>در پایان، <bdi dir="ltr">RDS Decoder</bdi> مرز بلوک‌ها را پیدا کرده، خطاها را بررسی می‌کند و گروه‌های معتبر ۱۰۴ بیتی را به <bdi dir="ltr">RDS Parser</bdi> می‌دهد. نام هشت‌کاراکتری ایستگاه (<bdi dir="ltr">PS</bdi>) در گروه‌های نوع صفر، هر بار دو کاراکتر ارسال می‌شود. <bdi dir="ltr">Parser</bdi> این قسمت‌ها را کنار هم می‌گذارد و نام ایستگاه در <bdi dir="ltr">RDS Panel</bdi> نمایش داده می‌شود.</p>
+            </section>
+            <details class="references">
+              <summary>منابع تکلیف ۶</summary>
+              <ul>
+                <li>دستورکار پیش‌ازجلسهٔ رادیو FM، استریو و RDS، بخش باند پایهٔ استریو و زنجیرهٔ نرخ نمونه؛ فلوگراف <bdi dir="ltr">lab02_stereo_rds_rx.grc</bdi>.</li>
+                <li dir="ltr" lang="en">M. Lichtman, PySDR, <a href="https://pysdr.org/content/rds">End-to-End Example with RDS</a>.</li>
+                <li dir="ltr" lang="en">ITU-R <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.450-4-201910-I%21%21PDF-E.pdf">BS.450-4</a> and <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.643-3-201105-S%21%21PDF-E.pdf">BS.643-3</a>.</li>
+              </ul>
+            </details>
           </section>
         </div>
       </article>
