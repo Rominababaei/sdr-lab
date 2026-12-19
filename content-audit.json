@@ -160,12 +160,12 @@
     {
       "page": "reports/lab03-part1-prelab/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "aa45266655c631eb505d02cf67ff0aaaecea901c4fd72afc627cd153fddd3931",
-      "table": 2,
+      "text_sha256": "19960adc27886c71a8d337ccc36e40c83f08286e28b23d59eea2559894dce1a0",
+      "table": 3,
       "img": 1,
       "figure": 0,
       "pre": 0,
-      "math": 106,
+      "math": 117,
       "svg": 0
     },
     {

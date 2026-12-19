@@ -61,6 +61,10 @@
           <h2><a href="#task-3">تکلیف ۳</a></h2>
           <a class="question-link" href="#task-3-design-caption">جدول طراحی جلسهٔ اول</a>
         </nav>
+        <nav class="outline-card" aria-label="فهرست تکلیف ۴">
+          <h2><a href="#task-4">تکلیف ۴</a></h2>
+          <a class="question-link" href="#task-4-prediction-caption">جدول پیش‌بینی جلسهٔ اول</a>
+        </nav>
       </aside>
       <article class="report-sheets" id="report" aria-label="متن پیش‌گزارش آزمایش ۳ بخش ۱">
         <div class="report" data-task="1">
@@ -292,6 +296,48 @@
             <h3 class="task-title">نکات طراحی</h3>
             <p>تعداد ضرایب فیلتر از رابطهٔ تقریبی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≈</mo><mfrac><mrow><mn>3.3</mn><msub><mi>f</mi><mi>s</mi></msub></mrow><mrow><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mi mathvariant="normal">tr</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">N\approx\frac{3.3f_s}{\Delta f_{\mathrm{tr}}}</annotation></semantics></math> و با نرخ ورودی فیلتر <bdi dir="ltr">2.4 MS/s</bdi> محاسبه شده است. در هر دو حالت تعداد ضرایب را به عدد فرد بعدی گرد کردیم. فرکانس قطع اسمی در وسط باند گذار در نظر گرفته شده است؛ لبه‌های باند عبور و توقف برای WFM به ترتیب ۹۰ و ۱۱۰ کیلوهرتز و برای NBFM به ترتیب ۸ و ۱۰ کیلوهرتز هستند. پهنای گذارها انتخاب طراحی هستند.</p>
             <p>برای PLL طبق رابطهٔ (۷)، پهنای باند نویز حلقه را به‌عنوان مقدار اولیه دو برابر بیشترین فرکانس پیام انتخاب کردیم: <bdi dir="ltr">30 kHz</bdi> برای WFM و <bdi dir="ltr">6 kHz</bdi> برای NBFM. حدود فرکانس نیز بر اساس انحراف اسمی و با فرض جبران آفست حامل، از رابطهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>Δ</mi><mi>f</mi></mrow><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\omega_{\max}=\frac{2\pi\Delta f}{f_s}</annotation></semantics></math> محاسبه شده‌اند. این مقادیر اولیه‌اند و در عمل باید پهنای حلقه و حاشیهٔ حدود فرکانس را با توجه به قفل‌شدن حلقه و اعوجاج خروجی تنظیم کنیم.</p>
+          </section>
+        </div>
+        <div class="report" data-task="4">
+          <section class="report-section" id="task-4" aria-labelledby="heading-4">
+            <header class="task-heading"><h2 id="heading-4">تکلیف ۴ ـ جدول پیش‌بینی</h2></header>
+            <p>پیش‌بینی‌ها بر اساس روابط نظری دستورکار و پارامترهای طراحی جلسهٔ اول انجام شده‌اند. مقادیر اندازه‌گیری پس از اجرای آزمایش ثبت می‌شوند.</p>
+            <div class="table-block">
+              <p class="table-caption" id="task-4-prediction-caption">جدول ۴ ـ جدول پیش‌بینی جلسهٔ اول</p>
+              <div class="table-scroll" role="region" aria-labelledby="task-4-prediction-caption" tabindex="0">
+                <table dir="rtl" aria-labelledby="task-4-prediction-caption" style="min-width:650px;table-layout:fixed">
+                  <colgroup><col style="width:9%"><col style="width:43%"><col style="width:32%"><col style="width:16%"></colgroup>
+                  <thead><tr><th scope="col">ردیف</th><th scope="col">کمیت</th><th scope="col">پیش‌بینی</th><th scope="col">اندازه‌گیری</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">۱</th><td>دو انحرافی که حامل با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn><mspace width="0.2em"/><mi mathvariant="normal">kHz</mi></mrow><annotation encoding="application/x-tex">f_m=1\,\mathrm{kHz}</annotation></semantics></math> در آن‌ها صفر می‌شود (هرتز؛ اختیاری)</td><td><bdi dir="ltr">2404.8 Hz</bdi> و <bdi dir="ltr">5520.1 Hz</bdi></td><td>—</td></tr>
+                    <tr><th scope="row">۲</th><td>پهنای باند اشغالی پیوند <bdi dir="ltr">NBFM</bdi> با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>=</mo><mn>5</mn><mspace width="0.2em"/><mi mathvariant="normal">kHz</mi></mrow><annotation encoding="application/x-tex">\Delta f=5\,\mathrm{kHz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>3</mn><mspace width="0.2em"/><mi mathvariant="normal">kHz</mi></mrow><annotation encoding="application/x-tex">f_m=3\,\mathrm{kHz}</annotation></semantics></math> (اختیاری)</td><td><bdi dir="ltr">16 kHz</bdi></td><td>—</td></tr>
+                    <tr><th scope="row">۳</th><td>توان در ورودی گیرنده با تضعیف فرستندهٔ <bdi dir="ltr">40 dB</bdi> (اختیاری)</td><td><bdi dir="ltr">−63.5 dBm</bdi></td><td>—</td></tr>
+                    <tr><th scope="row">۴</th><td>خطای فرکانس میان فرستنده و گیرنده در فرکانس کار تیم (هرتز؛ اختیاری)</td><td>حداکثر <bdi dir="ltr">13020 Hz</bdi> با فرض فرکانس <bdi dir="ltr">434 MHz</bdi> و خطای <bdi dir="ltr">30 ppm</bdi></td><td>—</td></tr>
+                    <tr><th scope="row">۵</th><td>کمترین <bdi dir="ltr">Loop Bandwidth</bdi> که صدای ایستگاه <bdi dir="ltr">WFM</bdi> را بدون اعوجاج می‌دهد</td><td><div>تخمین اولیه: <bdi dir="ltr">0.059</bdi></div><div>مقدار شروع پیشنهادی: <bdi dir="ltr">0.118</bdi></div></td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <h3 class="task-title">محاسبات پیش‌بینی</h3>
+            <h4>ردیف ۱ ـ صفر شدن حامل</h4>
+            <p>دو ریشهٔ اول تابع بسل مرتبهٔ صفر برابر ۲٫۴۰۴۸ و ۵٫۵۲۰۱ هستند. با استفاده از رابطهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>f</mi></mrow><mrow><msub><mi>f</mi><mi>m</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\beta=\frac{\Delta f}{f_m}</annotation></semantics></math> و فرکانس پیام یک کیلوهرتز، داریم:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mn>1</mn></msub><mo>=</mo><mn>2.4048</mn><mo>×</mo><mn>1000</mn><mo>=</mo><mn>2404.8</mn><mspace width="0.2em"/><mi mathvariant="normal">Hz</mi></mrow><annotation encoding="application/x-tex">\Delta f_1=2.4048\times1000=2404.8\,\mathrm{Hz}</annotation></semantics></math></div>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>Δ</mi><mi>f</mi></mrow><mn>2</mn></msub><mo>=</mo><mn>5.5201</mn><mo>×</mo><mn>1000</mn><mo>=</mo><mn>5520.1</mn><mspace width="0.2em"/><mi mathvariant="normal">Hz</mi></mrow><annotation encoding="application/x-tex">\Delta f_2=5.5201\times1000=5520.1\,\mathrm{Hz}</annotation></semantics></math></div>
+            <h4>ردیف ۲ ـ پهنای باند NBFM</h4>
+            <p>برای محاسبهٔ پهنای باند اشغالی از قاعدهٔ کارسون استفاده می‌کنیم:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>T</mi></msub><mo>≈</mo><mn>2</mn><mo>(</mo><mi>Δ</mi><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><mn>2</mn><mo>(</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>16</mn><mspace width="0.2em"/><mi mathvariant="normal">kHz</mi></mrow><annotation encoding="application/x-tex">B_T\approx 2(\Delta f+f_m)=2(5+3)=16\,\mathrm{kHz}</annotation></semantics></math></div>
+            <h4>ردیف ۳ ـ توان ورودی گیرنده</h4>
+            <p>مطابق مثال ۴ دستورکار، توان خروجی فرستنده را ۷ دسی‌بل‌میلی‌وات، تضعیف داخلی را ۴۰ دسی‌بل، تضعیف‌کنندهٔ ثابت را ۳۰ دسی‌بل و تلفات کابل را ۰٫۵ دسی‌بل در نظر می‌گیریم:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi mathvariant="normal">RX</mi></msub><mo>=</mo><mn>7</mn><mo>−</mo><mn>40</mn><mo>−</mo><mn>30</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mo>−</mo><mn>63.5</mn><mspace width="0.2em"/><mi mathvariant="normal">dBm</mi></mrow><annotation encoding="application/x-tex">P_{\mathrm{RX}}=7-40-30-0.5=-63.5\,\mathrm{dBm}</annotation></semantics></math></div>
+            <h4>ردیف ۴ ـ خطای فرکانس</h4>
+            <p>چون فرکانس کار تیم و خطای واقعی نوسان‌سازها در این پیش‌گزارش مشخص نیستند، مقادیر مثال سؤال ۶ را مبنا قرار می‌دهیم. با فرض ۴۳۴ مگاهرتز و مجموع خطای ۳۰ ppm، بیشینهٔ خطای پیش‌بینی‌شده برابر است با:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>|</mo><mi>δ</mi><mi>f</mi><mo>|</mo><mo>=</mo><mn>434</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>×</mo><mn>30</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>=</mo><mn>13020</mn><mspace width="0.2em"/><mi mathvariant="normal">Hz</mi></mrow><annotation encoding="application/x-tex">|\delta f|=434\times10^6\times30\times10^{-6}=13020\,\mathrm{Hz}</annotation></semantics></math></div>
+            <h4>ردیف ۵ ـ پهنای حلقهٔ PLL</h4>
+            <p>بیشترین فرکانس صدای مونو در WFM برابر ۱۵ کیلوهرتز است. از رابطهٔ (۷) دستورکار، برای پهنای باند نویز حلقه در حدود همین مقدار به‌عنوان تخمین اولیه، داریم:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Loop Bandwidth</mi><mo>=</mo><mfrac><mrow><msub><mi>B</mi><mi>L</mi></msub></mrow><mrow><mn>1.06</mn><msub><mi>f</mi><mi>s</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>15</mn></mrow><mrow><mn>1.06</mn><mo>×</mo><mn>240</mn></mrow></mfrac><mo>≈</mo><mn>0.059</mn></mrow><annotation encoding="application/x-tex">\mathrm{Loop\ Bandwidth}=\frac{B_L}{1.06f_s}=\frac{15}{1.06\times240}\approx0.059</annotation></semantics></math></div>
+            <p>برای شروع آزمایش، مطابق طراحی تکلیف ۳، پهنای باند نویز حلقه را ۳۰ کیلوهرتز انتخاب می‌کنیم:</p>
+            <div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Loop Bandwidth</mi><mo>=</mo><mfrac><mrow><mn>30</mn></mrow><mrow><mn>1.06</mn><mo>×</mo><mn>240</mn></mrow></mfrac><mo>≈</mo><mn>0.118</mn></mrow><annotation encoding="application/x-tex">\mathrm{Loop\ Bandwidth}=\frac{30}{1.06\times240}\approx0.118</annotation></semantics></math></div>
+            <p>عدد ۰٫۰۵۹ تنها یک تخمین اولیه است و بدون اعوجاج بودن خروجی را تضمین نمی‌کند. در آزمایش، از مقدار ۰٫۱۱۸ شروع می‌کنیم و با کاهش تدریجی پهنای حلقه، کمترین مقدار قابل قبول را بر اساس کیفیت صدا و حفظ قفل تعیین می‌کنیم.</p>
           </section>
         </div>
       </article>
