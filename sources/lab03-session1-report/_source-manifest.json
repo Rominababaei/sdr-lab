@@ -5,8 +5,8 @@
     {
       "path": "FM_Lab_Supplementary_Overleaf.zip",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/FM_Lab_Supplementary_Overleaf.zip",
-      "bytes": 170537,
-      "sha256": "53fa8efe9acf72d402570466542a894114233a028b7f0abc2b509455e08ec2c0"
+      "bytes": 171268,
+      "sha256": "b13be324c385719805421a55b8e66444543b975b4bb719362f4a1625118e63de"
     },
     {
       "path": "detector_metrics.csv",
@@ -47,20 +47,20 @@
     {
       "path": "fm-session1.pdf",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-session1.pdf",
-      "bytes": 7868428,
-      "sha256": "e594aff95f1523cd88558098ea777058ed3a535ab2a5da35904ff5b4f3cfa57b"
+      "bytes": 7873291,
+      "sha256": "22fb2e02d3c12d48ea4206fabb0d45ac7e3a091b37b0394ce23deb6317a2d03e"
     },
     {
       "path": "fm-supplementary.pdf",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-supplementary.pdf",
-      "bytes": 81231,
-      "sha256": "00d8ece0ffe826de570ee160ab298024fcdb825a4e23cf5890b2ba0ea2267288"
+      "bytes": 86906,
+      "sha256": "c7a01563b534ce0756eb5d1c5f851ae595649a2645af38453e9d063bebeb4cf1"
     },
     {
       "path": "fm-supplementary.tex",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-supplementary.tex",
-      "bytes": 13559,
-      "sha256": "638b5adeea5127414b88675bd5653a977436e838b7c92a9a9d4c98358428d72c"
+      "bytes": 16223,
+      "sha256": "4bcb12eb0717132549d8b9af7cc6a70eb4f72ae5cc5f8e73a14dce2e1b158c7d"
     },
     {
       "path": "fm_optional.py",
@@ -71,8 +71,8 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/index.html",
-      "bytes": 290403,
-      "sha256": "2d48fef5838277e77c7274fea9072e64de865ec8e03db94c60b02289bd771b49"
+      "bytes": 290404,
+      "sha256": "f4b1eb67b368f5968a8dac846f8946001d07d73aa42998f9c710de63d10c5fd9"
     },
     {
       "path": "session.css",

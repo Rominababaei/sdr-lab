@@ -237,7 +237,7 @@
     {
       "page": "reports/lab03-session1-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "2f46b93d45e73e95e6b337b9a8f8cc82c8649a35a9d80dfb28fc3a02d5b0a189",
+      "text_sha256": "a8edf07e3218f8363c5cde11b5438107d48d0e2c78c31d117e037d6ec19cbf5b",
       "table": 21,
       "img": 30,
       "figure": 26,

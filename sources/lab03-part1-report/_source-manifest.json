@@ -65,8 +65,8 @@
     {
       "path": "FM_Lab_Part1_Overleaf.zip",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/FM_Lab_Part1_Overleaf.zip",
-      "bytes": 3831693,
-      "sha256": "d7d0e4a29dc8b07035f479a8009cfb17e4be164530880a041a78629e8635d934"
+      "bytes": 3831608,
+      "sha256": "c0be95459b9b757f514b184be079e7a4dbcee88a827064502c8831cd5e12268c"
     },
     {
       "path": "analyze_part1.py",
@@ -89,14 +89,14 @@
     {
       "path": "fm-part1.pdf",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm-part1.pdf",
-      "bytes": 2796481,
-      "sha256": "005da594d3833b92ab21fb336e26bf103a4012c756735d6e7e8686ece4707105"
+      "bytes": 2796118,
+      "sha256": "176982e35cc2cc12e673bc06672dcc24323de75cbf24e9aed1485e9ca88c7a66"
     },
     {
       "path": "fm-part1.tex",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-part1-report/fm-part1.tex",
-      "bytes": 27795,
-      "sha256": "190f13e0c2604afc20b7769f51958bfb5f1627a796fb8ae3199542d8dbaa7067"
+      "bytes": 27566,
+      "sha256": "a6ba576762661c79ae5cad782a39ee4197001f94397bdc9252ef3a25452edfba"
     },
     {
       "path": "fm-receiver.zip",
