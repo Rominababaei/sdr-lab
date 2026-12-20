@@ -37,5 +37,5 @@
       2
     ]
   },
-  "measurement_note": "Power and counts at 84 dB and the other team's CNR threshold are team-reported measurements. The sweep order, panel text and audio quality at 84 dB are unspecified."
+  "measurement_note": "The team reported the power, counts and audio quality at 84 dB and the other team's CNR threshold. The sweep order and panel text at 84 dB are unspecified."
 }

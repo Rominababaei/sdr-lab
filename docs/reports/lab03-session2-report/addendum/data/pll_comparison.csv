@@ -1,0 +1,5 @@
+signal,method,input_rate_sps,audio_rate_sps,deemphasis_us,left_separation_db,right_separation_db,left_sinad_db
+high,Python pilot PLL model,240000,48000,50,39.35,39.42,37.47
+high,GNU Radio WBFM Receive PLL (direct),240000,48000,50,40.21,38.51,38.39
+low,Python pilot PLL model,240000,48000,50,40.13,39.62,22.52
+low,GNU Radio WBFM Receive PLL (direct),240000,48000,50,39.18,40.57,21.98

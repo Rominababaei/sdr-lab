@@ -33,7 +33,7 @@ python3 analysis/fm_exercises.py --part2 /path/to/part2 --part4 /path/to/part4
 python3 analysis/additional_measurements.py --part2 /path/to/part2 --part4 /path/to/part4 --station90 /path/to/broadcast.cf32
 ~~~
 
-اسکریپت زیر مخصوص بازپخش مستقیم با GNU Radio 3.10 و NumPy است. مسیر recordings به پوشه‌ای اشاره دارد که ضبط تن چپ بخش دوم و ضبط‌های قوی و ضعیف بخش چهارم با نام اصلی در آن قرار دارند. مقایسهٔ عددیِ پیوست با مدل پایتونی PLL اجرا شد. خروجی اجرای مستقیم بلوک آمادهٔ GNU Radio در پیوست موجود نیست.
+اسکریپت زیر مخصوص بازپخش مستقیم با GNU Radio 3.10 و NumPy است. مسیر recordings به پوشه‌ای اشاره دارد که ضبط تن چپ بخش دوم و ضبط‌های قوی و ضعیف بخش چهارم با نام اصلی در آن قرار دارند. جدول ۲ نتایج مدل پایتونی PLL و اجرای مستقیم بلوک WBFM Receive PLL در GNU Radio را کنار هم نشان می‌دهد. داده‌های مقایسه در data/pll_comparison.csv با نرخ ورودی ۲۴۰ کیلونمونه بر ثانیه، نرخ صوت ۴۸ کیلونمونه بر ثانیه و ثابت زمانی واتأکید ۵۰ میکروثانیه آمده‌اند.
 
 ~~~bash
 python3 analysis/gnuradio_benchmark.py --recordings /path/to/recordings --output replay_results
