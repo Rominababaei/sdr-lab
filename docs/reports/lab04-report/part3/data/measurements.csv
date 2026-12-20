@@ -1,0 +1,9 @@
+alpha,sps,eye_opening,main_db,side_db,eye_image,spectrum_image
+0.35,2,0.51,-40.15,-72.28,01-eye-a035-s02.png,06-spectrum-a035-s02.png
+0.35,6,0.70,-36.76,-74.00,02-eye-a035-s06.png,07-spectrum-a035-s06.png
+0.35,8,0.74,-35.37,-75.37,03-eye-a035-s08.png,08-spectrum-a035-s08.png
+0.35,12,0.80,-33.54,-77.53,04-eye-a035-s12.png,09-spectrum-a035-s12.png
+0.20,2,0.49,-41.0,-72.5,,13-spectrum-a020-s02.png
+0.20,6,0.69,-37.5,-69.8,,12-spectrum-a020-s06.png
+0.20,8,0.74,-35.4,-68.6,,11-spectrum-a020-s08.png
+0.20,12,0.80,-33,-67,,10-spectrum-a020-s12.png
