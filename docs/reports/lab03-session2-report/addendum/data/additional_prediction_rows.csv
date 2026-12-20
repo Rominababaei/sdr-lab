@@ -1,0 +1,7 @@
+quantity,unit,reference,observed,relative_difference_percent
+"L-R center, strong cabled capture",Hz,38000,38000.00061878911,1.6283923987003845e-06
+"RDS centroid, strong cabled capture",Hz,57000,56993.56212975544,0.011294509200987513
+Pilot relative to full-scale deviation,linear amplitude,0.1,0.09933417436891204,0.6658256310879684
+50 us de-emphasis at 10 kHz,linear amplitude,0.30331447105335285,0.26560704881438324,12.431791370856448
+PS completion time versus minimum,s,0.3503157894736842,2.2770529473684213,550.000090144231
+57 kHz / 1 kHz noise PSD ratio,power ratio,3249,2611.7704942817027,19.613096513336327

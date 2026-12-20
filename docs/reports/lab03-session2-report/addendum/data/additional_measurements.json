@@ -1,0 +1,75 @@
+{
+  "spectrum_comparisons": {
+    "band_psd_bin_hz": 14.6484375,
+    "difference_center_hz": 38000.00061878911,
+    "rds_centroid_hz": 56993.56212975544,
+    "pilot": {
+      "amplitude": 0.09933417436891204,
+      "std_amplitude": 2.7667184246615284e-05,
+      "number_of_1s_windows": 9
+    },
+    "weak_noise_near_1k_db_per_hz": -104.11872774837795,
+    "weak_noise_near_57k_db_per_hz": -69.94937763584763,
+    "weak_noise_ratio_linear": 2611.7704942817027,
+    "weak_noise_ratio_db": 34.169350112530324,
+    "noise_model_continuous_ratio": 3249,
+    "noise_model_discrete_ratio": 2689.2561130500353,
+    "noise_model_discrete_relative_error_percent": 2.881303063413021
+  },
+  "cable_text": {
+    "messages_type_2a": 144,
+    "text": "SDR LAB",
+    "ab_flag": 0,
+    "ps": "TEAM-Rom",
+    "ps_complete_s_from_capture_start": 2.349921,
+    "ps_elapsed_s_from_first_valid_group_start": 2.2770529473684213,
+    "ps_min_s": 0.3503157894736842,
+    "extra_group_slots": 22
+  },
+  "station_90_rds": {
+    "groups_passing_four_crc_checks": 2,
+    "identifier": "8202"
+  },
+  "counting_uncertainty": {
+    "steps_tx_atten_db": [
+      81,
+      80
+    ],
+    "nominal_groups_per_step": 171,
+    "group_error_std_percentage_points": [
+      3.818302415122895,
+      3.1174827714695326
+    ],
+    "count_only_cnr_std_db": 0.11616975732663787,
+    "illustrative_window_counts": {
+      "window_duration_s": 5,
+      "rows": [
+        {
+          "tx_atten_db": 81,
+          "counts": [
+            26,
+            27,
+            28
+          ],
+          "mean_group_count": 27,
+          "group_error_percent": 52.63157894736843,
+          "group_count_std": 1.0,
+          "group_error_se_percentage_points": 1.0128952091046066
+        },
+        {
+          "tx_atten_db": 80,
+          "counts": [
+            44,
+            45,
+            46
+          ],
+          "mean_group_count": 45,
+          "group_error_percent": 21.052631578947366,
+          "group_count_std": 1.0,
+          "group_error_se_percentage_points": 1.0128952091046066
+        }
+      ],
+      "count_only_cnr_std_db": 0.03085891735165739
+    }
+  }
+}

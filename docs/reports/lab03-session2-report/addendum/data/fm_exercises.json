@@ -1,0 +1,102 @@
+{
+  "stereo_comparison": [
+    {
+      "capture": "high",
+      "decoder": "Pilot phase estimator",
+      "separation_left_1k_db": 39.34426057427486,
+      "separation_right_2p5k_db": 39.41799307132938,
+      "left_tones_to_residual_db": 37.47016723984592,
+      "right_tones_to_residual_db": 35.77857868311659
+    },
+    {
+      "capture": "high",
+      "decoder": "Pilot PLL reference",
+      "separation_left_1k_db": 39.35016318428238,
+      "separation_right_2p5k_db": 39.42428867519108,
+      "left_tones_to_residual_db": 37.47497182069943,
+      "right_tones_to_residual_db": 35.78709392543267
+    },
+    {
+      "capture": "low",
+      "decoder": "Pilot phase estimator",
+      "separation_left_1k_db": 39.904094650709204,
+      "separation_right_2p5k_db": 39.4131420219787,
+      "left_tones_to_residual_db": 22.516039054270138,
+      "right_tones_to_residual_db": 20.849543248800565
+    },
+    {
+      "capture": "low",
+      "decoder": "Pilot PLL reference",
+      "separation_left_1k_db": 40.126216604269736,
+      "separation_right_2p5k_db": 39.62325653146199,
+      "left_tones_to_residual_db": 22.51710093348943,
+      "right_tones_to_residual_db": 20.85409259508679
+    }
+  ],
+  "emphasis": {
+    "awgn_seed": 20261125,
+    "trials": [
+      {
+        "input_cnr_db": 24,
+        "emphasis_pair": false,
+        "audio_snr_db": 33.61320508093249,
+        "peak_steady_tx_deviation_hz": 9000.0
+      },
+      {
+        "input_cnr_db": 24,
+        "emphasis_pair": true,
+        "audio_snr_db": 43.325723707128915,
+        "peak_steady_tx_deviation_hz": 28516.65787806849
+      },
+      {
+        "input_cnr_db": 30,
+        "emphasis_pair": false,
+        "audio_snr_db": 39.61876522722095,
+        "peak_steady_tx_deviation_hz": 9000.0
+      },
+      {
+        "input_cnr_db": 30,
+        "emphasis_pair": true,
+        "audio_snr_db": 49.33109670017327,
+        "peak_steady_tx_deviation_hz": 28516.65787806849
+      },
+      {
+        "input_cnr_db": 36,
+        "emphasis_pair": false,
+        "audio_snr_db": 45.61990323741856,
+        "peak_steady_tx_deviation_hz": 9000.0
+      },
+      {
+        "input_cnr_db": 36,
+        "emphasis_pair": true,
+        "audio_snr_db": 55.33217359620841,
+        "peak_steady_tx_deviation_hz": 28516.65787806849
+      }
+    ],
+    "reference_audio_corner_hz": 3183.098861837907,
+    "deemphasis_10k_analog_amplitude": 0.30331447105335285,
+    "deemphasis_10k_digital_amplitude": 0.26560704881438324
+  },
+  "rf_pll_loop_bw_rad_per_sample": 0.2,
+  "rf_pll_limit_rad_per_sample": 2.617993877991494,
+  "detector_comparison": [
+    {
+      "detector": "Quadrature discriminator",
+      "mpx_1000_peak_db_per_hz": -14.363800335567305,
+      "mpx_19000_peak_db_per_hz": -26.084615097074693,
+      "mpx_37000_peak_db_per_hz": -20.723926541188156,
+      "mpx_39000_peak_db_per_hz": -20.771052041545644,
+      "mono_1k_amplitude": 0.3658010096384691,
+      "mono_sinad_db": 57.901180249057035
+    },
+    {
+      "detector": "RF tracking PLL",
+      "mpx_1000_peak_db_per_hz": -14.362389828628563,
+      "mpx_19000_peak_db_per_hz": -31.10441928716537,
+      "mpx_37000_peak_db_per_hz": -35.494247042044655,
+      "mpx_39000_peak_db_per_hz": -36.35855401064139,
+      "mono_1k_amplitude": 0.36586036290389096,
+      "mono_sinad_db": 58.39104636990023
+    }
+  ]
+}

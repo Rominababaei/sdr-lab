@@ -48,6 +48,9 @@ def predict_threshold(cnr_50, context):
         "power_ratio_b_to_a": ratio ** 2,
         "predicted_shift_db": change_db,
         "predicted_cnr_50_b_db": cnr_50 + change_db,
+        "hypothetical_cnr_50_b_db": context["other_team_hypothetical_cnr_50_db"],
+        "hypothetical_shift_db": round(context["other_team_hypothetical_cnr_50_db"] - cnr_50, 2),
+        "hypothetical_minus_prediction_db": round(context["other_team_hypothetical_cnr_50_db"] - (cnr_50 + change_db), 2),
         "measured_cnr_50_b_db": context["other_team_measured_cnr_50_db"],
     }
 
@@ -109,6 +112,10 @@ def main():
         row["groups_in_15s_derived"] = ""
         if row["source"] == "measured":
             row["groups_in_15s_derived"] = round(groups * context["windows_per_measured_step"])
+        elif row["tx_atten_db"] == "84":
+            counts = context["hypothetical_window_counts_84_db"]
+            assert len(counts) == 3 and sum(counts) / len(counts) == groups
+            row["groups_in_15s_derived"] = sum(counts)
         row["ger_percent"] = float(row["ger_percent"])
         row["cnr_db"] = cnr_db(float(row["p_on_dbfs"]), p_off)
 

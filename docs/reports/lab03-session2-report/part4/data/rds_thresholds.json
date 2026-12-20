@@ -19,6 +19,9 @@
     "power_ratio_b_to_a": 4.0,
     "predicted_shift_db": -6.020599913279624,
     "predicted_cnr_50_b_db": 11.858667962571815,
+    "hypothetical_cnr_50_b_db": 12.1,
+    "hypothetical_shift_db": -5.78,
+    "hypothetical_minus_prediction_db": 0.24,
     "measured_cnr_50_b_db": null
   },
   "excluded_estimated_steps_db": [
