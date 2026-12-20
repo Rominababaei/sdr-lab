@@ -1,0 +1,5 @@
+alpha,bw99_khz,modulation,sample_rate_hz,symbol_rate_baud,sps,filter,span_symbols,taps,noise_rms,phase_deg,duration_s,samples,format,bytes
+0.20,106.87,BPSK,1000000,100000,10,RRC,11,111,0,25,2,2000000,cf32_le,16000000
+0.35,116.24,BPSK,1000000,100000,10,RRC,11,111,0,25,2,2000000,cf32_le,16000000
+0.50,126.82,BPSK,1000000,100000,10,RRC,11,111,0,25,2,2000000,cf32_le,16000000
+1.00,163.17,BPSK,1000000,100000,10,RRC,11,111,0,25,2,2000000,cf32_le,16000000
