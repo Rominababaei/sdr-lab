@@ -171,7 +171,7 @@
     {
       "page": "reports/lab03-part1-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "763ece7442f1380d0571af26db6c1aa8c76ca83a7d689f16c54d5bd649f9d099",
+      "text_sha256": "13cfc3a7759ca1a50e160e10e4ae4b86688ef93bb6af23370056c274ff0a16f0",
       "table": 5,
       "img": 12,
       "figure": 11,
@@ -193,7 +193,7 @@
     {
       "page": "reports/lab03-part2-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "67e83be0d4c579f414de8f0d65c65f0313b2fe04cf361b91444a321c01905cc9",
+      "text_sha256": "a7b5175b14138c059c383daf643c445a83770e5c49c5964c62bc40d70f33d309",
       "table": 3,
       "img": 6,
       "figure": 5,
@@ -204,7 +204,7 @@
     {
       "page": "reports/lab03-part3-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "7b67c4ca52ab53a3e0d19acc4b922a52deb10f0aa6be6e99c3070b3e6b7b8a68",
+      "text_sha256": "8b4d2273132c4006960c8a961dad01c855d8cebf2400933124dddc9a6c813ebb",
       "table": 6,
       "img": 9,
       "figure": 8,
@@ -237,8 +237,8 @@
     {
       "page": "reports/lab03-session1-report/index.html",
       "verification": "exact Persian text match",
-      "text_sha256": "2f40f20525af83352a9e2ff4887b04b971b87556998087a0baf3094da19aa6b6",
-      "table": 18,
+      "text_sha256": "2f46b93d45e73e95e6b337b9a8f8cc82c8649a35a9d80dfb28fc3a02d5b0a189",
+      "table": 21,
       "img": 30,
       "figure": 26,
       "pre": 18,
