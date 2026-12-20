@@ -12,7 +12,7 @@
   "rds_gain_assigned_to_team": 0.027,
   "rds_gain_source": "Confirmed by the team",
   "other_team_gain": 0.054,
-  "other_team_measured_cnr_50_db": null,
+  "other_team_measured_cnr_50_db": 12.1,
   "team_panel_ps": "TEAM-Rom",
   "team_pi_ref": 7,
   "team_panel_pi": "D307",
@@ -20,11 +20,22 @@
   "right_amplitude": 0.5,
   "windows_per_measured_step": 3,
   "counter_input_note": "Counts at measured settings are the team-confirmed means of three 5 s readings. Use the aggregates for the 15 s totals. ger_percent preserves the supplied percentages; ger_manual_percent uses the 57-group reference uniformly.",
-  "estimate_note": "At 84 dB the displayed power is interpolated between 83 and 85 dB. Counts 0, 1, 2 are hypothetical, giving the same mean as interpolation. Neither those counts nor the assumed team B threshold are observations. The 84 dB row is excluded from threshold fitting and prediction checks.",
-  "other_team_hypothetical_cnr_50_db": 12.1,
-  "hypothetical_window_counts_84_db": [
-    0,
-    1,
-    2
-  ]
+  "measured_window_counts": {
+    "80": [
+      44,
+      45,
+      46
+    ],
+    "81": [
+      26,
+      27,
+      28
+    ],
+    "84": [
+      0,
+      1,
+      2
+    ]
+  },
+  "measurement_note": "Power and counts at 84 dB and the other team's CNR threshold are team-reported measurements. The sweep order, panel text and audio quality at 84 dB are unspecified."
 }

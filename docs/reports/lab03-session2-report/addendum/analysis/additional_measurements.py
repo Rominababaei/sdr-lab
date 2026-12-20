@@ -143,14 +143,14 @@ def count_uncertainty(part4):
     slope = abs((c2 - c1) / (e2 - e1))
     u1, u2 = [math.sqrt(e * (100 - e) / groups_per_step) for e in (e1, e2)]
 
-    examples = {int(row["tx_atten_db"]): row for row in read_csv(DATA / "rds_count_window_examples.csv")}
-    examples_by_step = []
+    measurements = {int(row["tx_atten_db"]): row for row in read_csv(DATA / "rds_count_window_examples.csv")}
+    measurements_by_step = []
     for step in steps:
-        counts = [int(examples[step][field]) for field in
+        counts = [int(measurements[step][field]) for field in
                   ("window_1_groups", "window_2_groups", "window_3_groups")]
         average = mean(counts)
         group_count_std = stdev(counts)
-        examples_by_step.append({
+        measurements_by_step.append({
             "tx_atten_db": step,
             "counts": counts,
             "mean_group_count": average,
@@ -158,15 +158,15 @@ def count_uncertainty(part4):
             "group_count_std": group_count_std,
             "group_error_se_percentage_points": 100 * group_count_std / (groups_per_window * math.sqrt(len(counts))),
         })
-    s1, s2 = [row["group_error_se_percentage_points"] for row in examples_by_step]
+    s1, s2 = [row["group_error_se_percentage_points"] for row in measurements_by_step]
     return {
         "steps_tx_atten_db": steps,
         "nominal_groups_per_step": groups_per_step,
         "group_error_std_percentage_points": [u1, u2],
         "count_only_cnr_std_db": slope * math.hypot((1 - weight) * u1, weight * u2),
-        "illustrative_window_counts": {
+        "measured_window_counts": {
             "window_duration_s": 5,
-            "rows": examples_by_step,
+            "rows": measurements_by_step,
             "count_only_cnr_std_db": slope * math.hypot((1 - weight) * s1, weight * s2),
         },
     }

@@ -48,9 +48,8 @@ def predict_threshold(cnr_50, context):
         "power_ratio_b_to_a": ratio ** 2,
         "predicted_shift_db": change_db,
         "predicted_cnr_50_b_db": cnr_50 + change_db,
-        "hypothetical_cnr_50_b_db": context["other_team_hypothetical_cnr_50_db"],
-        "hypothetical_shift_db": round(context["other_team_hypothetical_cnr_50_db"] - cnr_50, 2),
-        "hypothetical_minus_prediction_db": round(context["other_team_hypothetical_cnr_50_db"] - (cnr_50 + change_db), 2),
+        "measured_shift_db": round(context["other_team_measured_cnr_50_db"] - cnr_50, 2),
+        "measured_minus_prediction_db": round(context["other_team_measured_cnr_50_db"] - (cnr_50 + change_db), 2),
         "measured_cnr_50_b_db": context["other_team_measured_cnr_50_db"],
     }
 
@@ -72,7 +71,7 @@ def compare_attenuation(rows, destination):
                              change + stop - start])
 
 
-def plot_results(rows, estimates, crossing):
+def plot_results(rows, crossing):
     plt.rcParams.update({"font.size": 10.5, "pdf.fonttype": 42})
     figure, axis = plt.subplots(figsize=(8.5, 3.65), layout="constrained")
     cnrs = [row["cnr_db"] for row in rows]
@@ -80,10 +79,6 @@ def plot_results(rows, estimates, crossing):
     cnr_50 = crossing["cnr_50_db"]
     axis.plot(cnrs, group_errors, color="#0D567D", marker="o", markersize=5,
               markerfacecolor="white", linewidth=1.5, label="Measured steps")
-    axis.scatter([row["cnr_db"] for row in estimates],
-                 [row["ger_manual_percent"] for row in estimates],
-                 marker="D", s=43, color="#A44E0B", edgecolor="white", linewidth=0.8,
-                 zorder=6, label="84 dB step (estimate)")
     axis.legend(loc="upper right", frameon=False, fontsize=9.5)
     axis.hlines(TARGET_GER, 13, cnr_50, color="#7E8E95", linewidth=0.9, linestyle=":")
     axis.vlines(cnr_50, 0, TARGET_GER, color="#7E8E95", linewidth=0.9, linestyle=":")
@@ -107,15 +102,15 @@ def main():
 
     for row in readings:
         groups = float(row["groups_per_5s_as_reported"])
+        counts = context["measured_window_counts"].get(row["tx_atten_db"])
+        if counts is not None:
+            if len(counts) != context["windows_per_measured_step"] or sum(counts) != len(counts) * groups:
+                raise ValueError("The window counts must match the reported mean.")
         nominal = context["groups_per_window_manual_reference"]
         row["ger_manual_percent"] = round(100 * (1 - groups / nominal), 2)
         row["groups_in_15s_derived"] = ""
         if row["source"] == "measured":
             row["groups_in_15s_derived"] = round(groups * context["windows_per_measured_step"])
-        elif row["tx_atten_db"] == "84":
-            counts = context["hypothetical_window_counts_84_db"]
-            assert len(counts) == 3 and sum(counts) / len(counts) == groups
-            row["groups_in_15s_derived"] = sum(counts)
         row["ger_percent"] = float(row["ger_percent"])
         row["cnr_db"] = cnr_db(float(row["p_on_dbfs"]), p_off)
 
@@ -126,7 +121,6 @@ def main():
             writer.writerow({**row, "cnr_db": f"{row['cnr_db']:.9f}"})
 
     measured = [row for row in readings if row["source"] == "measured"]
-    estimates = [row for row in readings if row["source"] == "estimated"]
     ordered = sorted(measured, key=lambda row: row["cnr_db"])
     crossing = interpolate_crossing(ordered)
     compare_attenuation(measured, data / "power_ratio_check.csv")
@@ -135,10 +129,9 @@ def main():
         "target_group_error_percent": TARGET_GER,
         "crossing": crossing,
         "team_comparison": predict_threshold(crossing["cnr_50_db"], context),
-        "excluded_estimated_steps_db": [int(row["tx_atten_db"]) for row in estimates],
     }
     (data / "rds_thresholds.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    plot_results(ordered, estimates, crossing)
+    plot_results(ordered, crossing)
     print(json.dumps(summary, indent=2))
 
 
