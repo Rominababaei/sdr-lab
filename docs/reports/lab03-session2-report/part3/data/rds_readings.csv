@@ -1,0 +1,17 @@
+parameter,value,unit_or_format,evidence
+receiver_center_frequency,434000000,Hz,receiver configuration in screenshot 1
+receiver_rf_gain,20.7,dB,receiver configuration in screenshot 1
+receiver_fine_tuning,0,Hz,receiver configuration in screenshot 1
+receiver_mode,Stereo,text,receiver configuration in screenshot 1
+ps_name_setting,Team_Romina,string,group notes
+ps_received,TEAM-Rom,string,RDS panel in screenshot 1
+pi_ref_setting,7,decimal,group notes
+pi_expected,D307,hexadecimal,lab rule applied to pi_ref
+pi_received,D307,hexadecimal,RDS panel in screenshot 1
+program_type_received,Serious Classical,string,RDS panel in screenshot 1
+radio_text_received,SDR LAB,string,RDS panel in screenshot 1
+alternative_frequency_received,89.8,MHz,RDS panel metadata in screenshot 1
+rds_gain_reference,0.027,dimensionless,lab manual reference setting
+rds_rate_reference,1187.5,bit/s,nominal RDS rate
+group_rate_reference,11.4182692308,group/s,nominal bit rate divided by 104
+group_rate_observed,11.425,group/s,457 groups in eight nominal five-second windows
