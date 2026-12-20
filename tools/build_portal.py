@@ -17,6 +17,8 @@ NUMBERS=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
 def fa(value):return str(value).translate(NUMBERS)
 
 def experiment_name(exp):
+    if exp["number"] == 3 and exp.get("session") in (1, 2):
+        return "آزمایش سه جلسه " + ("اول" if exp["session"] == 1 else "دوم")
     name = f"آزمایش {fa(exp['number'])}"
     if 'part' in exp:
         name += f" بخش {fa(exp['part'])}"
@@ -37,7 +39,7 @@ def fragment(markup):
 
 def header(prefix='',current=None):
     theme=asset_version('report-theme.css')
-    links=''.join(f'<li><a href="{prefix}reports/{key}/index.html?theme={theme}"'+(' aria-current="page"' if current==key else '')+f'>{html.escape(doc["label"])} {doc["experiment"]}</a></li>' for key,doc in DOCS.items())
+    links=''.join(f'<li><a href="{prefix}reports/{key}/index.html?theme={theme}"'+(' aria-current="page"' if current==key else '')+f'>{html.escape("گزارش" if key=="lab03-session1-report" else doc["label"])} {doc["experiment"]}</a></li>' for key,doc in DOCS.items())
     return f'''<header class="hub-header" id="top" data-hub-shell>
       <div class="hub-header-inner"><a class="hub-brand" href="{prefix}index.html"><img src="{prefix}assets/mark.svg" width="42" height="42" alt=""><span>آزمایشگاه رادیوی نرم‌افزار<small lang="en" dir="ltr">SOFTWARE DEFINED RADIO</small></span></a>
       <nav class="hub-top-nav" aria-label="پیمایش آزمایشگاه"><a href="{prefix}index.html#archive">آرشیو آزمایش‌ها</a><a href="{prefix}index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul>{links}</ul></details></nav></div></header>'''
@@ -78,6 +80,8 @@ def experiments():
         name = experiment_name(exp)
         cards = ''.join(document_card(doc, name) for doc in exp['documents'])
         label, title = name, html.escape(exp.get('title', ''))
+        if exp["number"] == 3 and exp.get("session") in (1, 2):
+            label, title = "", name
         if not title:
             pending = all(doc.get('pending') for doc in exp['documents'])
             label, title = ('در انتظار انتشار' if pending else ''), name
