@@ -1,0 +1,5 @@
+source_image,noise_rms,snr_display_db,eye_matched,eye_without,width_matched_T,width_without_T,phase_matched,phase_without
+05-noise-000.png,0.00,758.563782,0.990285,0.705927,0.636364,0.818182,1,6
+07-noise-020.png,0.20,13.973688,0.835649,0.336991,0.636364,0.545455,1,6
+06-noise-040.png,0.40,7.899842,0.636021,0.098524,0.454545,0.181818,1,7
+09-noise-015.png,0.15,16.432035,0.860520,0.517204,0.636364,0.545455,1,7
