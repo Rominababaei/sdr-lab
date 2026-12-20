@@ -1,0 +1,3 @@
+condition,tone_hz,tau_s,audio_bandwidth_hz,deviation_before_preemphasis_hz,sample_rate_hz,output_snr_db
+bypass,10000,0.000075,15000,10000,240000,26.42
+matched_pair,10000,0.000075,15000,10000,240000,40.08
