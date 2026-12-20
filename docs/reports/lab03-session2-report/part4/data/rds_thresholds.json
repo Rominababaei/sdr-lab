@@ -1,0 +1,27 @@
+{
+  "p_off_linear_ref_full_scale": 1.4309247647560757e-08,
+  "target_group_error_percent": 50.0,
+  "crossing": {
+    "cnr_50_db": 17.87926787585144,
+    "bracket_cnr_db": [
+      17.792221498284448,
+      18.83743997872766
+    ],
+    "bracket_tx_atten_db": [
+      81,
+      80
+    ],
+    "half_bracket_width_db": 0.5226092402216054
+  },
+  "team_comparison": {
+    "gain_a": 0.027,
+    "gain_b": 0.054,
+    "power_ratio_b_to_a": 4.0,
+    "predicted_shift_db": -6.020599913279624,
+    "predicted_cnr_50_b_db": 11.858667962571815,
+    "measured_cnr_50_b_db": null
+  },
+  "excluded_estimated_steps_db": [
+    84
+  ]
+}

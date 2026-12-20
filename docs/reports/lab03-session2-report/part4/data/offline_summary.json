@@ -1,0 +1,107 @@
+{
+  "iq_sample_rate_hz": 240000,
+  "rds_sample_rate_hz": 19000,
+  "measured_p_off_dbfs": -78.443832,
+  "common_group_interval_start_s": 0.1,
+  "common_group_interval_duration_s": 20.0,
+  "power_bin_duration_s": 0.02,
+  "group_acceptance": "All four CRCs valid; C or C-prime must agree with block B; no bit correction.",
+  "captures": [
+    {
+      "region_as_listed_by_group": "above_transition",
+      "file_name": "Team-00_lab02_434000000_240000_20.7_20261125T103510.cf32",
+      "raw_sha256": "e828fd0745d3d2469ab72a8ca02539a4da96a277c1875b95365be28aa4febf1b",
+      "raw_bytes": 40029392,
+      "raw_complex_samples": 5003674,
+      "raw_duration_s": 20.848641666666666,
+      "p_on_full_capture_dbfs": -49.519230188884656,
+      "cnr_full_capture_db": 28.91903505187841,
+      "minimum_20ms_power_dbfs": -49.53402833437948,
+      "near_noise_20ms_bins": 0,
+      "first_near_noise_bin_start_s": null,
+      "last_near_noise_bin_end_s": null,
+      "rds_band_to_adjacent_psd_db": 10.26919042211286,
+      "pilot_frequency_hz": 18999.999949648092,
+      "chosen_symbol_clock_offset_samples_at_19k": 8.500000022525853,
+      "valid_groups_in_common_interval": 227,
+      "groups_per_five_second_window": [
+        57,
+        57,
+        57,
+        56
+      ],
+      "nominal_group_deficit_percent": 0.5978947368421084,
+      "pi_values": [
+        {
+          "pi_hex": "D307",
+          "groups": 227
+        }
+      ],
+      "program_service": "TEAM-Rom"
+    },
+    {
+      "region_as_listed_by_group": "transition",
+      "file_name": "Team-00_lab02_434000000_240000_20.7_20261125T103651.cf32",
+      "raw_sha256": "3a1db55cc6395bd5905e86758321009daa5abd7cec7f2634901e0a683e8e62b0",
+      "raw_bytes": 38744888,
+      "raw_complex_samples": 4843111,
+      "raw_duration_s": 20.17962916666667,
+      "p_on_full_capture_dbfs": -57.56724502480867,
+      "cnr_full_capture_db": 20.840949554292774,
+      "minimum_20ms_power_dbfs": -78.54465485846417,
+      "near_noise_20ms_bins": 16,
+      "first_near_noise_bin_start_s": 5.5200000000000005,
+      "last_near_noise_bin_end_s": 5.859999999999999,
+      "rds_band_to_adjacent_psd_db": 0.9962949689037309,
+      "pilot_frequency_hz": 18999.994233655743,
+      "chosen_symbol_clock_offset_samples_at_19k": 8.000002427935161,
+      "valid_groups_in_common_interval": 172,
+      "groups_per_five_second_window": [
+        16,
+        45,
+        55,
+        56
+      ],
+      "nominal_group_deficit_percent": 24.682105263157894,
+      "pi_values": [
+        {
+          "pi_hex": "D307",
+          "groups": 172
+        }
+      ],
+      "program_service": "TEAM-Rom"
+    },
+    {
+      "region_as_listed_by_group": "below_transition",
+      "file_name": "Team-00_lab02_434000000_240000_20.7_20261125T103801.cf32",
+      "raw_sha256": "688b562d5970dbd456ac928be0ee60ef24a6c78013afacb542bfcb8cdd35462d",
+      "raw_bytes": 39147112,
+      "raw_complex_samples": 4893389,
+      "raw_duration_s": 20.389120833333333,
+      "p_on_full_capture_dbfs": -64.46834119460256,
+      "cnr_full_capture_db": 13.798040172681034,
+      "minimum_20ms_power_dbfs": -64.54404910321722,
+      "near_noise_20ms_bins": 0,
+      "first_near_noise_bin_start_s": null,
+      "last_near_noise_bin_end_s": null,
+      "rds_band_to_adjacent_psd_db": 1.1488649285549781,
+      "pilot_frequency_hz": 19000.000582374807,
+      "chosen_symbol_clock_offset_samples_at_19k": 3.999999877394781,
+      "valid_groups_in_common_interval": 2,
+      "groups_per_five_second_window": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nominal_group_deficit_percent": 99.12421052631579,
+      "pi_values": [
+        {
+          "pi_hex": "D307",
+          "groups": 2
+        }
+      ],
+      "program_service": null
+    }
+  ]
+}
