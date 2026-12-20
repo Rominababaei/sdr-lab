@@ -1,0 +1,3 @@
+detector,recovered_tone_hz,amplitude,rms,phase_degrees
+Quadrature Demod,1000,1.000001,0.707862,0.0003
+PLL,1000,1.000171,0.707256,-3.5377

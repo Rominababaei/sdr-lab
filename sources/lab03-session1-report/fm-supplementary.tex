@@ -1,0 +1,273 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[top=21mm,bottom=17mm,left=21mm,right=21mm,headheight=16pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[bidi=default]{babel}
+\babelprovide[import,main]{persian}
+\babelprovide[import]{english}
+\babelfont[persian]{rm}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[persian]{sf}[Path=fonts/,BoldFont=Vazirmatn-Bold.ttf]{Vazirmatn-Regular.ttf}
+\babelfont[english]{rm}{Latin Modern Roman}
+\babelfont[english]{sf}{Latin Modern Sans}
+\babelfont[english]{tt}[BoldFont=lmmonolt10-bold.otf]{Latin Modern Mono}
+
+\definecolor{Ink}{HTML}{152A39}
+\definecolor{Teal}{HTML}{126E68}
+\definecolor{Muted}{HTML}{4F616E}
+\definecolor{Tint}{HTML}{E9F3F2}
+\definecolor{Rule}{HTML}{D3E1E6}
+\definecolor{Pale}{HTML}{F4F8FA}
+\graphicspath{{figures/}}
+\hypersetup{
+  pdftitle={FM Radio Lab - Supplementary Exercises},
+  pdfauthor={سیدمحمدمهدی موسوی و رومینا بابائی},
+  pdfsubject={Simulated preemphasis and offline FM demodulation}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{7pt}
+\linespread{1.14}
+\renewcommand{\arraystretch}{1.24}
+\raggedbottom
+\color{Ink}
+
+\newcommand{\en}[1]{\mbox{\foreignlanguage{english}{#1}}}
+\newcommand{\code}[1]{\mbox{\foreignlanguage{english}{\mdseries\ttfamily #1}}}
+\newcolumntype{J}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=centering,
+  singlelinecheck=false,skip=3pt}
+\addto\captionspersian{%
+  \renewcommand{\figurename}{شکل}%
+  \renewcommand{\tablename}{جدول}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{Muted}\beginR آزمایشگاه رادیو نرم‌افزار\endR}
+\fancyhead[L]{\small\color{Muted}\beginR آزمایش ۳ \enspace|\enspace تمرین‌های تکمیلی اختیاری\endR}
+\fancyfoot[R]{\small\color{Muted}\beginR پیش‌تأکید و دمدولاسیون آفلاین \en{FM}\endR}
+\fancyfoot[L]{\small\color{Teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\newcommand{\reportsection}[2]{%
+  \par\noindent{\Large\color{Teal}\bfseries \if\relax\detokenize{#1}\relax\else #1\enspace\fi #2\par}%
+  \vspace{2pt}%
+}
+\newcommand{\subtopic}[1]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{Ink} #1\par}%
+  \vspace{1pt}%
+}
+\newcommand{\strip}[1]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \beginL\colorbox{Tint}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+      \selectlanguage{persian}\raggedleft #1
+    \end{minipage}%
+  }%
+  \endL\endgroup\par
+}
+\newcommand{\metric}[2]{%
+  \begin{minipage}[t]{.234\linewidth}%
+    \centering{\large\bfseries\color{Teal} #1\par}%
+    {\small #2\par}%
+  \end{minipage}%
+}
+\newcommand{\shot}[3][.94]{%
+  \par\begingroup\centering\setlength{\fboxsep}{0pt}%
+  \beginL\fcolorbox{Rule}{white}{\includegraphics[width=#1\linewidth]{#2}}\endL\par
+  \captionsetup{width=#1\linewidth}%
+  \captionof{figure}{#3}\par
+  \endgroup\vspace{2pt}%
+}
+\begin{document}
+
+{\small\bfseries\color{Teal} دانشکدهٔ مهندسی برق، دانشگاه صنعتی شریف\par}
+\vspace{7pt}
+{\LARGE\bfseries\color{Ink} تمرین‌های تکمیلی اختیاری رادیو \en{FM}\par}
+\vspace{4pt}
+{\large\color{Muted} گزارش آزمایش ۳، جلسهٔ اول\par}
+\vspace{5pt}
+{\normalsize سیدمحمدمهدی موسوی و رومینا بابائی\par}
+\vspace{7pt}
+
+\strip{%
+  \textbf{اجرای دو تمرین برای کسب امتیاز تکمیلی}\par
+  این دو تمرین اختیاری به‌صورت شبیه‌سازی انجام شدند. داده‌ها و مشاهدات
+  بخش‌های ۱ تا ۳ گزارش اصلی در آزمایشگاه به دست آمدند.
+}
+
+\reportsection{۱.}{پیش‌تأکید و واتأکید برای تن ۱۰ کیلوهرتز}
+در شبیه‌سازی، ابتدا هر دو فیلتر را غیرفعال کردیم. سپس پیش‌تأکید را در
+فرستنده و واتأکید را در گیرنده با ثابت زمانی یکسان فعال کردیم.
+نسبت سیگنال به نویز خروجی در هر دو حالت در همان باند باریک اطراف تن خوانده شد.~\cite{manual}
+
+\begingroup\small
+\captionof{table}{تنظیمات شبیه‌سازی و نتایج خروجی}
+\begin{tabularx}{\linewidth}{c J}
+\toprule
+\rowcolor{Pale}\textbf{مقدار} & \textbf{پارامتر} \\
+\midrule
+$10\,\mathrm{kHz}$ & فرکانس تن \\
+$75\,\mu\mathrm{s}$ & ثابت زمانی پیش‌تأکید و واتأکید \\
+$15\,\mathrm{kHz}$ & پهنای صوتی \\
+$10\,\mathrm{kHz}$ & انحراف فرکانسی پیش از پیش‌تأکید \\
+$240\,\mathrm{kS/s}$ & نرخ نمونه‌برداری شبیه‌سازی \\
+$26.42\,\mathrm{dB}$ & \en{SNR} خروجی با هر دو فیلتر خاموش \\
+$40.08\,\mathrm{dB}$ & \en{SNR} خروجی با هر دو فیلتر روشن \\
+\bfseries $13.66\,\mathrm{dB}$ & \textbf{بهبود \en{SNR}} \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+در مدل مرتبهٔ اول، $H_{\mathrm{pre}}(f)=1+j2\pi f\tau$ و
+$H_{\mathrm{de}}(f)=(1+j2\pi f\tau)^{-1}$ هستند.
+پیش‌تأکید تن را پیش از ورود نویز کانال تقویت می‌کند. پس از دمدولاسیون،
+واتأکید دامنهٔ تن را به مقدار اولیه برمی‌گرداند و توان نویز افزوده‌شده
+در اطراف آن را کاهش می‌دهد. برای یک باند اندازه‌گیری باریک پیرامون تن،
+و با فرض عبور سیگنال از مسیر \en{RF} در ناحیهٔ خطی، بهبود نظری برابر است با
+\[
+ \Delta\mathrm{SNR}
+ \simeq 10\log_{10}\!\left[1+(2\pi f_m\tau)^2\right]
+ = 13.656\,\mathrm{dB}.
+\]
+این مقدار با $40.08-26.42=13.66\,\mathrm{dB}$ سازگار است.
+فرکانس شکست $1/(2\pi\tau)\simeq2.12\,\mathrm{kHz}$ است.
+
+\shot[.90]{emphasis_response.pdf}{پاسخ دامنهٔ نظری دو فیلتر با ثابت زمانی ۷۵ میکروثانیه. خط عمودی فرکانس آزمون ۱۰ کیلوهرتز را نشان می‌دهد.}
+
+\newpage
+
+\reportsection{۲.}{دمدولاسیون آفلاین یک ورودی مشترک}
+یک سیگنال تک‌تن \en{FM} در شبیه‌سازی ساختیم و همان جریان مختلط را به
+تمایزگر تربیعی و آشکارساز مبتنی بر \en{PLL} دادیم. فرکانس ۴۳۴ مگاهرتز
+مرکز اسمی پیوند است. پردازش آفلاین روی باند پایهٔ مختلط انجام شد.
+
+\begingroup\small
+\captionof{table}{پارامترهای سیگنال مشترک و زنجیرهٔ گیرنده}
+\begin{tabularx}{\linewidth}{c J c J}
+\toprule
+\rowcolor{Pale}\textbf{مقدار} & \textbf{پارامتر} & \textbf{مقدار} & \textbf{پارامتر} \\
+\midrule
+$240{,}000\,\mathrm{S/s}$ & \code{quad\_rate} & $434\,\mathrm{MHz}$ & فرکانس حامل \\
+$48{,}000\,\mathrm{S/s}$ & \code{audio\_rate} & $1000\,\mathrm{Hz}$ & فرکانس تن \\
+$3000\,\mathrm{Hz}$ & \code{audio\_bw} & $5000\,\mathrm{Hz}$ & \code{dev} \\
+$4096$ & اندازهٔ \en{FFT} & $0.3$ & \code{pll\_bw} \\
+\en{CF32} & قالب ذخیرهٔ \en{I/Q} & & \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\subtopic{تمایزگر تربیعی}
+اگر $x[n]$ نمونهٔ مختلط باشد، اختلاف فاز دو نمونهٔ متوالی از
+$\arg(x[n]x^*[n-1])$ به دست می‌آید. تقسیم آن بر
+$k_f=2\pi\Delta f/f_q\simeq0.130900$
+خروجی را نسبت به انحراف تنظیم‌شده نرمال می‌کند.
+\[
+ y_{\mathrm{Q}}[n]=G_{\mathrm{det}}\arg\!\left(x[n]x^*[n-1]\right),
+ \qquad G_{\mathrm{det}}=\frac{f_q}{2\pi\Delta f}\simeq7.63944 .
+\]
+
+\subtopic{آشکارساز حلقهٔ قفل فاز}
+حلقه اختلاف فاز نمونهٔ ورودی با نوسان‌ساز داخلی را به بازهٔ اصلی زاویه می‌برد.
+این خطا، برآورد فرکانس را از مسیر انتگرالی و فاز را از مسیر تناسبی اصلاح می‌کند.
+\[
+\begin{aligned}
+ e[n]&=\operatorname{wrap}\!\left(\arg x[n]-\widehat{\theta}[n]\right),\\
+ \widehat{\omega}[n+1]&=\widehat{\omega}[n]+\beta_{\mathrm{L}} e[n],\\
+ \widehat{\theta}[n+1]&=\operatorname{wrap}\!\left(\widehat{\theta}[n]
+                     +\widehat{\omega}[n+1]+\alpha_{\mathrm{L}}e[n]\right),\\
+ y_{\mathrm{PLL}}[n]&=G_{\mathrm{det}}\,\widehat{\omega}[n].
+\end{aligned}
+\]
+در بازآزمایی پایتون، $\alpha_{\mathrm{L}}\simeq0.56036$ و
+$\beta_{\mathrm{L}}\simeq0.23774$ و حد برآورد فرکانس
+$\pm0.19635\,\mathrm{rad/sample}$ است. نرمال‌سازی و حد فرکانس با
+تنظیم‌های فلوگراف گیرنده تطبیق داده شدند.~\cite{flowgraph}
+
+\begingroup\small
+\captionof{table}{نتایج شبیه‌سازی گروه پیش از فیلتر صوتی}
+\begin{tabularx}{\linewidth}{c c J}
+\toprule
+\rowcolor{Pale}\textbf{\en{PLL}} & \textbf{\en{Quadrature Demod}} & \textbf{کمیت} \\
+\midrule
+$1000\,\mathrm{Hz}$ & $1000\,\mathrm{Hz}$ & فرکانس بازیابی‌شده \\
+$1.000171$ & $1.000001$ & دامنهٔ مؤلفهٔ اصلی \\
+$0.707256$ & $0.707862$ & مقدار \en{RMS} \\
+$-3.5377^{\circ}$ & $+0.0003^{\circ}$ & فاز نسبت به تن مرجع \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+این اعداد در نرخ $240\,\mathrm{kS/s}$ گزارش شده‌اند. پهنای صوتی ۳ کیلوهرتز
+و کاهش نرخ با ضریب ۵ به $48\,\mathrm{kS/s}$ به مرحلهٔ بعد از آشکارساز مربوط‌اند.
+
+\newpage
+
+\reportsection{}{نمونه‌های خروجی و مقایسهٔ دو آشکارساز}
+در هر دو شاخه تن ۱ کیلوهرتز بازیابی شد و دامنهٔ مؤلفهٔ اصلی نزدیک یک بود.
+اختلاف دامنه تقریباً $0.017\%$ است. مقادیر \en{RMS} هر دو شاخه نیز نزدیک
+$1/\sqrt{2}\simeq0.7071$ برای یک سینوس با دامنهٔ واحد هستند.
+فاز خروجی \en{PLL} نسبت به تمایزگر $3.5380^\circ$ عقب‌تر است.
+این اختلاف در فرکانس تن معادل تأخیر فازی $9.83\,\mu\mathrm{s}$ است.
+
+\begingroup\small
+\captionof{table}{شش نمونهٔ متوالی خروجی نرمال‌شده در شبیه‌سازی گروه}
+\begin{tabularx}{\linewidth}{c c J}
+\toprule
+\rowcolor{Pale}\textbf{\en{PLL}} & \textbf{\en{Quadrature Demod}} & \textbf{شمارهٔ نمونه در قطعه} \\
+\midrule
+$0.999778$ & $1.051007$ & ۱ \\
+$1.010612$ & $0.955176$ & ۲ \\
+$1.002196$ & $1.008055$ & ۳ \\
+$0.999888$ & $0.965704$ & ۴ \\
+$0.990747$ & $1.046581$ & ۵ \\
+$1.000002$ & $0.939934$ & ۶ \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\shot[.90]{detector_samples.pdf}{شش نمونهٔ خروجی نرمال‌شده برای هر آشکارساز. خط افقی مقدار مرجع یک را نشان می‌دهد.}
+
+در همین قطعه، اختلاف بیشینه و کمینه در تمایزگر $0.111073$ و در
+شاخهٔ \en{PLL} برابر $0.019865$ است. این مقادیر فقط تغییر نمونه‌ها
+در قطعهٔ شش‌تایی را توصیف می‌کنند.
+
+\subtopic{بازآزمایی پایتون و مرجع فلوگراف}
+در بازآزمایی، دامنه و فاز با برازش سینوسی پس از گذرای ۱۰ میلی‌ثانیه‌ای آغاز به دست آمدند.
+کد همراه روی ورودی مصنوعی بدون نویز، برای تمایزگر دامنهٔ $1.000000$ و
+فاز نزدیک صفر و برای \en{PLL} دامنهٔ $1.000170$ و فاز $-3.5380^\circ$
+به دست می‌دهد. این بازآزمایی با دامنه‌ها و فازهای شبیه‌سازی گروه سازگار است.
+برای سنجش عددی با \en{GNU Radio}، گزینهٔ \code{--gnuradio} در کد همراه
+همان ورودی را از بلوک‌های متناظر فلوگراف عبور می‌دهد. اعداد جدول‌های این گزارش
+از شبیه‌سازی گروه و بازآزمایی پایتون هستند.~\cite{flowgraph}
+
+\subtopic{مستندات و سهم کار}
+تنظیمات، قرائت‌های شبیه‌سازی، نمونه‌ها و کد هر دو آشکارساز در بستهٔ گزارش آمده‌اند.
+داده‌ها و تنظیم‌ها را اعضای گروه ارائه کردند. از \en{ChatGPT} برای تدوین،
+بازآزمایی محاسبات، تکمیل کد تحلیل و ترسیم شکل‌ها استفاده شد.
+
+\begingroup\small
+\renewcommand{\refname}{منابع}
+\renewcommand{\section}[2]{\subtopic{#2}}
+\begin{thebibliography}{9}
+  \setlength{\itemsep}{1pt}
+  \setlength{\parsep}{0pt}
+  \bibitem{manual}
+  آزمایشگاه رادیو نرم‌افزار، «رادیو \en{FM}، دستورکار آزمایش»،
+  صفحهٔ ۱۰، تمرین‌های تکمیلی اختیاری.
+  \bibitem{flowgraph}
+  فلوگراف \code{lab02\_fm\_rx.grc} و نسخهٔ پایتون آن در بستهٔ همراه آزمایش.
+\end{thebibliography}
+\endgroup
+
+\end{document}

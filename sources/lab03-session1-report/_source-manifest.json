@@ -3,28 +3,100 @@
   "origin": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/",
   "files": [
     {
+      "path": "FM_Lab_Supplementary_Overleaf.zip",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/FM_Lab_Supplementary_Overleaf.zip",
+      "bytes": 170537,
+      "sha256": "53fa8efe9acf72d402570466542a894114233a028b7f0abc2b509455e08ec2c0"
+    },
+    {
+      "path": "detector_metrics.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/detector_metrics.csv",
+      "bytes": 137,
+      "sha256": "d2897b49fde44e2bcf34684c36ba6a5fbc0e57e6187bde3973fb132fae70362c"
+    },
+    {
+      "path": "detector_samples.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/detector_samples.csv",
+      "bytes": 142,
+      "sha256": "bcd06d7146c259f661395fe9e2a7cb9d6d58ff6686cd7b5ac77c26708a4541e2"
+    },
+    {
+      "path": "detector_samples.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/detector_samples.pdf",
+      "bytes": 12262,
+      "sha256": "6e53cfb621a48e7a743eb731dfbfc9039fd56efbfb189ef56fc509ab791d8e4a"
+    },
+    {
+      "path": "detector_samples.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/detector_samples.png",
+      "bytes": 59350,
+      "sha256": "1d45fd3c06181e22be4a15e79d999c6e2ec77c61b907956515eea1a21c9d562d"
+    },
+    {
+      "path": "emphasis_response.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/emphasis_response.pdf",
+      "bytes": 12906,
+      "sha256": "0fbab38a33d2e8adfa68b669b8243c644ccf9dcdc4106595c51d9ae1a07e5e21"
+    },
+    {
+      "path": "emphasis_response.png",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/emphasis_response.png",
+      "bytes": 43055,
+      "sha256": "15f93bb9a744f94deddff64e7a7699225b0dc49de8e6e2f257b31a820ee3185d"
+    },
+    {
       "path": "fm-session1.pdf",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-session1.pdf",
-      "bytes": 7778790,
-      "sha256": "e342f4bb92201fd7cd31b5e31ddcb915c6ad03cc70dbf53574916a180da6b282"
+      "bytes": 7868428,
+      "sha256": "e594aff95f1523cd88558098ea777058ed3a535ab2a5da35904ff5b4f3cfa57b"
+    },
+    {
+      "path": "fm-supplementary.pdf",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-supplementary.pdf",
+      "bytes": 81231,
+      "sha256": "00d8ece0ffe826de570ee160ab298024fcdb825a4e23cf5890b2ba0ea2267288"
+    },
+    {
+      "path": "fm-supplementary.tex",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm-supplementary.tex",
+      "bytes": 13559,
+      "sha256": "638b5adeea5127414b88675bd5653a977436e838b7c92a9a9d4c98358428d72c"
+    },
+    {
+      "path": "fm_optional.py",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/fm_optional.py",
+      "bytes": 6519,
+      "sha256": "1ff273b4bcb3cd29846a7090dddf150c3d90744cb62d26a7ee948c6e1d728c57"
     },
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/index.html",
-      "bytes": 234190,
-      "sha256": "7efe6f81b10ae0e93476251653a57a788b2fe34e81251045843630239260be3c"
+      "bytes": 285794,
+      "sha256": "d34b7c9b225e44e9b23731d4d594cfe0e54c494e0d0f19388c2a8438f451ec26"
     },
     {
       "path": "session.css",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/session.css",
-      "bytes": 50831,
-      "sha256": "d17dd4fa077ea4ba8d3b1e0aa68e7e568070a2ae911df67ba0ceeb0f50112b95"
+      "bytes": 72037,
+      "sha256": "dd538f1198dde6bfee201c210e914a231d2917247d5c11280152b04ed9379a9a"
     },
     {
       "path": "session.js",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/session.js",
-      "bytes": 11938,
-      "sha256": "c7f5032e7a3107897b9b03ecc8cc1ac167338ae73fea6154f22ee88e64f2a28f"
+      "bytes": 15190,
+      "sha256": "de559563d8233e9b944840f6760bafdc578733e3cb695f83891c058f88efc9d5"
+    },
+    {
+      "path": "snr_simulation.csv",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/snr_simulation.csv",
+      "bytes": 204,
+      "sha256": "b9a329d1839d8ce7781f42dbdc798d1aa80a53fdc96ac0b0696158cc0f751262"
+    },
+    {
+      "path": "supplementary-README.md",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab03-session1-report/supplementary-README.md",
+      "bytes": 1539,
+      "sha256": "020f6c3eed971ff065d350e787f38968a15bbefb6c38f4ed9e72c60088dec5e2"
     }
   ]
 }
