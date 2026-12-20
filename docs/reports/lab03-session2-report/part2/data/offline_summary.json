@@ -1,0 +1,19 @@
+{
+  "input_name": "Team-00_lab02_434000000_240000_20.7_20261125T095528.cf32",
+  "input_sha256": "14fd9cd1c0d9e55db93aecc5344b49a0700192343ad2c64c86876c9c49d60fd6",
+  "input_bytes": 20254720,
+  "iq_samples_in_recording": 2531840,
+  "recording_duration_s": 10.549333333333333,
+  "iq_sample_rate_hz": 240000,
+  "iq_samples_used_from_start": 2400000,
+  "trimmed_audio_duration_s": 9.6,
+  "audio_sample_rate_hz": 48000,
+  "pilot_estimate_hz": 19000.00029897361,
+  "test_tone_estimate_hz": 999.9999532132242,
+  "difference_lower_sideband_hz": 37000.00058622868,
+  "difference_upper_sideband_hz": 39000.000609526294,
+  "offline_lr_gain": -2.1,
+  "left_tone_amplitude_db_re_normalized_deviation": -2.2931982537016804,
+  "right_tone_amplitude_db_re_normalized_deviation": -51.49173884342236,
+  "left_minus_right_db": 49.19854058972068
+}
