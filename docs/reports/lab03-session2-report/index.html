@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="گیرندهٔ WFM مونو و طیف باند پایه، آزمایش سوم جلسهٔ دوم آزمایشگاه SDR" name="description"/><meta content="noindex,nofollow" name="robots"/><meta content="#12273b" name="theme-color"/><title>آزمایش سه جلسه دوم | گزارش آزمایش</title><link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="../lab02-prelab/styles.css" rel="stylesheet"/><link href="../lab03-session1-report/session.css" rel="stylesheet"/><link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script><style>
+#part-1 figure{margin:1.6rem 0}#part-1 figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--hub-line)}
+#part-1 figcaption,#part-1 caption{color:var(--hub-muted);text-align:right;padding:.7rem 0;line-height:2;font-size:.92rem}
+#part-1 .scroll{overflow-x:auto;max-width:100%;margin:1rem 0}
+#part-1 .scroll[dir]{padding:1rem;background:var(--hub-paper);border:1px solid var(--hub-line);border-radius:8px}
+#part-1 math{direction:ltr;unicode-bidi:isolate;font-family:math!important}
+#part-1 math[display=block]{width:max-content;margin:auto;font-size:1.1rem}
+#part-1 table{border-collapse:collapse;width:100%;min-width:615px}
+#part-1 th,#part-1 td{padding:9px 6px;border:1px solid var(--hub-line);text-align:center;font-size:.93rem}
+#part-1 thead th{background:#edf4f6;color:#183852}
+#part-1 tbody th{text-align:right}#part-1 .report-section{scroll-margin-top:100px}
+#part-1 code{overflow-wrap:anywhere;white-space:normal}
+#part-1 .outline{max-height:85vh;overflow:auto}
+#part-1 .report,#part-1 .report-section{min-width:0}
+</style></head><body data-report="lab03-session2-report" id="top"><header class="hub-header" data-hub-shell="">
+<div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
+<nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش آزمایش ۲</a></li><li><a href="../../reports/lab03-part1-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-session1-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-part2-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه دوم</a></li><li><a aria-current="page" href="../../reports/lab03-session2-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab04-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۴</a></li><li><a href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش سه جلسه دوم</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>گزارش آزمایش</span></nav><div class="original-report"><section aria-labelledby="part-heading-1" class="session-part part-1" id="part-1">
+<a class="skip-link" href="#p1-report">رفتن به متن گزارش</a>
+<main class="frame fm">
+<header class="cover">
+<div class="cover-copy">
+<div class="cover-kicker"><span class="kicker-line"></span>گزارش آزمایش ۳، جلسهٔ دوم، بخش ۱</div>
+<h1  id="part-heading-1">گیرندهٔ <bdi dir="ltr">WFM</bdi> مونو و طیف باند پایه</h1>
+<p class="experiment-title">دانشکدهٔ مهندسی برق، دانشگاه صنعتی شریف</p>
+<p class="byline">تدوین گزارش <strong>رومینا بابائی</strong></p>
+<div class="actions"><a class="primary-button" href="part1.pdf" rel="noopener" target="_blank">مشاهدهٔ PDF</a><a class="pdf-link" download="" href="part1.pdf">دانلود PDF</a><a class="text-link" href="#p1-files">داده‌ها و کد تحلیل</a></div>
+</div>
+<dl class="stats"><div><dt>ایستگاه‌ها</dt><dd dir="ltr">90, 102 <small>MHz</small></dd></div><div><dt>بهرهٔ گیرنده</dt><dd dir="ltr">45 <small>dB</small></dd></div><div><dt>پایلوت استریو</dt><dd dir="ltr">19 <small>kHz</small></dd></div><div><dt>مدت تحلیل</dt><dd dir="ltr">10 <small>s</small></dd></div></dl></header><div class="report-layout"><aside class="outline"><nav class="outline-card" aria-label="فهرست گزارش"><h2>فهرست گزارش</h2><ol><li><a href="#p1-1"><span>هدف و نتیجه</span></a></li><li><a href="#p1-2"><span>روش اندازه‌گیری</span></a></li><li><a href="#p1-3"><span>اجزای طیف</span></a></li><li><a href="#p1-4"><span>طیف زنده و جدول ۵</span></a></li><li><a href="#p1-5"><span>بازسازی طیف</span></a></li><li><a href="#p1-6"><span>پرسش ۱، نویز خروجی</span></a></li><li><a href="#p1-7"><span>پرسش ۲، دقت پایلوت</span></a></li><li><a href="#p1-8"><span>پیش‌بینی و اندازه‌گیری</span></a></li><li><a href="#p1-9"><span>انتخاب پایلوت</span></a></li><li><a href="#p1-10"><span>جمع‌بندی</span></a></li><li><a href="#p1-files"><span>داده‌ها و کد</span></a></li></ol></nav></aside><article class="report" id="p1-report"><section class="report-section" id="p1-1"><h2>هدف و نتیجهٔ آزمایش</h2>
+<p>گیرندهٔ <bdi dir="ltr">PlutoSDR</bdi> را در حالت مونو روی ایستگاه‌های <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">90\,\mathrm{MHz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>102</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">102\,\mathrm{MHz}</annotation></semantics></math> تنظیم کردیم و طیف باند پایهٔ دمدوله‌شده یا <bdi dir="ltr">MPX</bdi> را برای هر دو ایستگاه خواندیم. در هر دو طیف، پایلوت استریو نزدیک <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19\,\mathrm{kHz}</annotation></semantics></math> به‌وضوح دیده شد و در مشاهدهٔ زنده مؤلفهٔ <bdi dir="ltr">RDS</bdi> از کف طیف به‌طور مشخص تفکیک نشد. از ایستگاه نخست نمونه‌های خام <bdi dir="ltr">I/Q</bdi> ضبط کردیم و طیف آن را به‌صورت مستقل از روی ضبط بازسازی کردیم. افزایش کف نویز از <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">17\,\mathrm{kHz}</annotation></semantics></math> تا <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">65\,\mathrm{kHz}</annotation></semantics></math> در دو ایستگاه به‌ترتیب <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">6.15\,\mathrm{dB}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.07</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">9.07\,\mathrm{dB}</annotation></semantics></math> بود.</p>
+</section>
+<section class="report-section" id="p1-2"><h2>چیدمان و روش اندازه‌گیری</h2>
+<p>آنتن دریافت را به گیرنده وصل کردیم و فلوگراف <code dir="ltr">lab02_stereo_rds_rx.grc</code> را در <bdi dir="ltr">GNU Radio Companion</bdi> اجرا کردیم. ابتدا فرکانس ایستگاه را روی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">90\,\mathrm{MHz}</annotation></semantics></math>، بهرهٔ <bdi dir="ltr">RF</bdi> را روی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">45\,\mathrm{dB}</annotation></semantics></math> و تنظیم ریز <bdi dir="ltr">Fine Tuning</bdi> را روی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">0\,\mathrm{Hz}</annotation></semantics></math> گذاشتیم. مقادیر فرکانس و سطح را از نمایشگر <bdi dir="ltr">Demodulated baseband (MPX)</bdi> خواندیم. اندازه‌گیری را برای ایستگاه <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>102</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">102\,\mathrm{MHz}</annotation></semantics></math> با همان بهره و حالت مونو تکرار کردیم. هر دو اسکرین‌شات اندازهٔ <bdi dir="ltr">FFT</bdi> برابر ۴۰۹۶ و پنجرهٔ <bdi dir="ltr">Blackman–Harris</bdi> را نشان می‌دهند.</p>
+<p>فلوگراف، نمونه‌های مختلط را با نرخ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">2.4\,\mathrm{MS/s}</annotation></semantics></math> دریافت می‌کند. نوسان‌ساز محلی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">250\,\mathrm{kHz}</annotation></semantics></math> پایین‌تر از مرکز کانال تنظیم می‌شود تا قلهٔ <bdi dir="ltr">DC</bdi> از کانال مطلوب فاصله بگیرد. بلوک <bdi dir="ltr">Frequency Xlating FIR Filter</bdi> کانال را به باند پایه می‌آورد و با کاهش نرخ ده‌برابری آن را به <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>240</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">240\,\mathrm{kS/s}</annotation></semantics></math> می‌رساند. خروجی <bdi dir="ltr">Quadrature Demod</bdi>، سیگنال <bdi dir="ltr">MPX</bdi> قابل اندازه‌گیری است. در حالت <bdi dir="ltr">Mono</bdi> سهم شاخهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math> در خروجی صوت صفر می‌شود و صوتِ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L+R</annotation></semantics></math> پس از پایین‌گذر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">15\,\mathrm{kHz}</annotation></semantics></math> و کاهش نرخ به <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">48\,\mathrm{kS/s}</annotation></semantics></math> پخش می‌شود. نمایشگر طیف پیش از این فیلتر صوتی قرار دارد و پایلوت و مؤلفه‌های بالاتر را هم نشان می‌دهد.</p>
+</section>
+<section class="report-section" id="p1-3"><h2>اجزای مورد انتظار طیف</h2>
+<p>در <bdi dir="ltr">MPX</bdi>، باند صوتی مجموع <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L+R</annotation></semantics></math> تا حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">15\,\mathrm{kHz}</annotation></semantics></math> ادامه دارد. پایلوت باریک در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19\,\mathrm{kHz}</annotation></semantics></math> قرار می‌گیرد. حاصل مدولاسیون <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math> با روش <bdi dir="ltr">DSB-SC</bdi> دو نوار جانبی حول <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>38</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">38\,\mathrm{kHz}</annotation></semantics></math> است. با پهنای صوتی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">15\,\mathrm{kHz}</annotation></semantics></math>، حدود این ناحیه <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">23\,\mathrm{kHz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>53</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">53\,\mathrm{kHz}</annotation></semantics></math> است و در مرکز آن خط حامل مستقلی انتظار نمی‌رود. در صورت حضور <bdi dir="ltr">RDS</bdi>، طیف آن حوالی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>57</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">57\,\mathrm{kHz}</annotation></semantics></math> و با پهنای مرجع حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">4.8\,\mathrm{kHz}</annotation></semantics></math> بررسی می‌شود. چون <bdi dir="ltr">MPX</bdi> سیگنالی حقیقی است، تصویر طیف در نیم‌محور فرکانس منفی نیز دیده می‌شود.</p>
+</section>
+<section class="report-section" id="p1-4"><h2>طیف زنده و داده‌های جدول ۵ دستورکار</h2>
+<figure>
+<a href="figures/mpx_gnuradio_90MHz.png" target="_blank" rel="noopener"><img src="figures/mpx_gnuradio_90MHz.png" alt="طیف MPX ایستگاه ۹۰ مگاهرتز، نمایش زنده"></a>
+<figcaption>
+شکل ۱. ایستگاه <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">90\,\mathrm{MHz}</annotation></semantics></math> با بهرهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">45\,\mathrm{dB}</annotation></semantics></math>. دو خط باریک در حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">\pm19\,\mathrm{kHz}</annotation></semantics></math> تصویر دوسویهٔ پایلوت‌اند.
+</figcaption>
+</figure>
+<figure>
+<a href="figures/mpx_gnuradio_102MHz.png" target="_blank" rel="noopener"><img src="figures/mpx_gnuradio_102MHz.png" alt="طیف MPX ایستگاه ۱۰۲ مگاهرتز، نمایش زنده"></a>
+<figcaption>
+شکل ۲. ایستگاه <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>102</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">102\,\mathrm{MHz}</annotation></semantics></math> با بهرهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">45\,\mathrm{dB}</annotation></semantics></math>. پایلوت در همان فرکانس و با سطح بالاتر در نمایشگر ثبت شد.
+</figcaption>
+</figure>
+<div class="scroll" tabindex="0">
+<table>
+<caption>
+<strong>جدول ۱.</strong> فرکانس‌ها بر حسب کیلوهرتز و سطح‌ها بر حسب دسی‌بل نسبیِ نمایشگر نوشته شده‌اند.
+</caption>
+<thead>
+<tr>
+<th rowspan="2">
+کمیت
+</th>
+<th rowspan="2">
+مرجع
+</th>
+<th colspan="2">
+ایستگاه ۹۰ مگاهرتز
+</th>
+<th colspan="2">
+ایستگاه ۱۰۲ مگاهرتز
+</th>
+</tr>
+<tr>
+<th>
+فرکانس
+</th>
+<th>
+سطح
+</th>
+<th>
+فرکانس
+</th>
+<th>
+سطح
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+لبهٔ بالایی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L+R</annotation></semantics></math>
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.02</mn><annotation encoding="application/x-tex">15.02</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>65.39</mn></mrow><annotation encoding="application/x-tex">-65.39</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.00</mn><annotation encoding="application/x-tex">15.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>70.2</mn></mrow><annotation encoding="application/x-tex">-70.2</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+پایلوت استریو
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.000</mn><annotation encoding="application/x-tex">19.000</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.00</mn><annotation encoding="application/x-tex">19.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>38.20</mn></mrow><annotation encoding="application/x-tex">-38.20</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.00</mn><annotation encoding="application/x-tex">19.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>34.21</mn></mrow><annotation encoding="application/x-tex">-34.21</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+لبهٔ پایینی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math>
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23</mn><annotation encoding="application/x-tex">23</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23.00</mn><annotation encoding="application/x-tex">23.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>65.69</mn></mrow><annotation encoding="application/x-tex">-65.69</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23.00</mn><annotation encoding="application/x-tex">23.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>66.48</mn></mrow><annotation encoding="application/x-tex">-66.48</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+لبهٔ بالایی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math>
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53</mn><annotation encoding="application/x-tex">53</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53.02</mn><annotation encoding="application/x-tex">53.02</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>60.06</mn></mrow><annotation encoding="application/x-tex">-60.06</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53.00</mn><annotation encoding="application/x-tex">53.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>57.32</mn></mrow><annotation encoding="application/x-tex">-57.32</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+سطح در مرکز اسمی <bdi dir="ltr">RDS</bdi>
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>57</mn><annotation encoding="application/x-tex">57</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>57.00</mn><annotation encoding="application/x-tex">57.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>58.48</mn></mrow><annotation encoding="application/x-tex">-58.48</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>57.00</mn><annotation encoding="application/x-tex">57.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>58.84</mn></mrow><annotation encoding="application/x-tex">-58.84</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+کف نویز حوالی ۱۷
+</th>
+<td dir="ltr">
+—
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17.00</mn><annotation encoding="application/x-tex">17.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>65.15</mn></mrow><annotation encoding="application/x-tex">-65.15</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17.00</mn><annotation encoding="application/x-tex">17.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>67.48</mn></mrow><annotation encoding="application/x-tex">-67.48</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+کف نویز حوالی ۶۵
+</th>
+<td dir="ltr">
+—
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65.00</mn><annotation encoding="application/x-tex">65.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>59.00</mn></mrow><annotation encoding="application/x-tex">-59.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65.00</mn><annotation encoding="application/x-tex">65.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>58.41</mn></mrow><annotation encoding="application/x-tex">-58.41</annotation></semantics></math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>هر دو پایلوت از کف نویز حوالی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">17\,\mathrm{kHz}</annotation></semantics></math> بالاترند. این اختلاف در ایستگاه‌های ۹۰ و ۱۰۲ مگاهرتز به‌ترتیب <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26.95</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">26.95\,\mathrm{dB}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33.27</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">33.27\,\mathrm{dB}</annotation></semantics></math> بود. در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>57</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">57\,\mathrm{kHz}</annotation></semantics></math> سطحِ یک نقطه ثبت شد. تعیین پهنای واقعی <bdi dir="ltr">RDS</bdi> به تشخیص مرزهای برآمدگی آن نیاز دارد. دو خوانش تکمیلیِ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.7</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">4.7\,\mathrm{kHz}</annotation></semantics></math> با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>60.79</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">-60.79\,\mathrm{dB}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">4.8\,\mathrm{kHz}</annotation></semantics></math> با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>77.44</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">-77.44\,\mathrm{dB}</annotation></semantics></math> در داده‌های پیوست حفظ شده‌اند. تعریف این دو خوانش در یادداشت اندازه‌گیری مشخص نیست.</p>
+</section>
+<section class="report-section" id="p1-5"><h2>بازسازی طیف از ضبط ایستگاه ۹۰ مگاهرتز</h2>
+<p>فایل ضبط‌شده شامل ۳٬۳۵۸٬۷۲۰ نمونهٔ مختلط <bdi dir="ltr">I/Q</bdi> از نوع <bdi dir="ltr">complex float32</bdi> با نرخ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>240000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">240000\,\mathrm{S/s}</annotation></semantics></math> بود. مدت ضبط حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13.995</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">13.995\,\mathrm{s}</annotation></semantics></math> است. برای تحلیل، ۲٬۴۰۰٬۰۰۰ نمونهٔ آغاز فایل را انتخاب کردیم که معادل ده ثانیهٔ نخست است. با اختلاف فاز نمونه‌های متوالی، خروجی تمایزگر را برای انحراف مرجع <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>=</mo><mn>75</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta f=75\,\mathrm{kHz}</annotation></semantics></math> محاسبه کردیم:</p>
+<div class="scroll" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><msub><mi>f</mi><mi>s</mi></msub><mrow><mn>2</mn><mi>π</mi><mi>Δ</mi><mi>f</mi></mrow></mfrac><mo>arg</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><msup><mi>x</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>240</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m[n]=\frac{f_s}{2\pi\Delta f}\arg\!\left(x[n]x^{*}[n-1]\right),
+\qquad f_s=240\,\mathrm{kS/s}.
+</annotation></semantics></math></div>
+<p>طیف توان یک‌طرفه را با روش ولچ، پنجرهٔ <bdi dir="ltr">Blackman–Harris</bdi>، طول قطعهٔ ۴۰۹۶، هم‌پوشانی ۵۰ درصد و حذف میانگین هر قطعه برآورد کردیم. محور عمودی بر حسب دسی‌بل نسبت به مربع انحراف نرمال‌شده بر هرتز است. سطح‌های مطلق این نمودار به‌سبب مقیاس متفاوت، با مقادیر نمایشگر زنده مستقیماً مقایسه نمی‌شوند.</p>
+<figure>
+<a href="figures/mpx_spectrum_90MHz.pdf" target="_blank" rel="noopener"><img src="figures/mpx_spectrum_90MHz.png" alt="طیف MPX ایستگاه ۹۰ مگاهرتز، بازسازی آفلاین"></a>
+<figcaption>
+شکل ۳. طیف <bdi dir="ltr">MPX</bdi> بازسازی‌شده با کد از ده ثانیهٔ نخست ضبط. خطوط نقطه‌چین، لبه‌های خوانده‌شده در جدول ۱ را نشان می‌دهند. پنل پایین ناحیهٔ اطراف فرکانس اسمی <bdi dir="ltr">RDS</bdi> را بزرگ می‌کند.
+</figcaption>
+</figure>
+<p>در ناحیهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>54.6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">54.6\,\mathrm{kHz}</annotation></semantics></math> تا <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">59.4\,\mathrm{kHz}</annotation></semantics></math>، میانهٔ توان طیفی تنها <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.70</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">0.70\,\mathrm{dB}</annotation></semantics></math> بالاتر از میانگین میانهٔ دو بازهٔ مجاور، یعنی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>53.0</mn><mtext mathvariant="normal">–</mtext><mn>54.5</mn></mrow><annotation encoding="application/x-tex">53.0\text{–}54.5</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59.5</mn><mtext mathvariant="normal">–</mtext><mn>61.0</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">59.5\text{–}61.0\,\mathrm{kHz}</annotation></semantics></math>، بود. دو برآمدگی کوچک نزدیک <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>55.8</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">55.8\,\mathrm{kHz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58.2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">58.2\,\mathrm{kHz}</annotation></semantics></math> دیده می‌شوند. شواهد طیفی برای شناسایی قطعی <bdi dir="ltr">RDS</bdi> و تعیین پهنای آن کافی نبود.</p>
+<p>با موافقت دستیار آموزشی طبق هماهنگی گروه، فایل خامِ حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26.9</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">26.9\,\mathrm{MB}</annotation></semantics></math> در بستهٔ تحویل قرار نگرفت. نمودار، دادهٔ عددی طیف، مشخصات ضبط و کد بازتولید تحلیل در بسته آمده‌اند.</p>
+</section>
+<section class="report-section" id="p1-6"><h2>پاسخ پرسش ۱ ــ شکل طیف نویز خروجی</h2>
+<p>در دریافت <bdi dir="ltr">FM</bdi> بالاتر از آستانه، مؤلفهٔ عمود بر بردار سیگنال عمدتاً به خطای کوچک فاز <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>ϕ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta_\phi(t)</annotation></semantics></math> تبدیل می‌شود. تمایزگر در خروجی مشتق فاز را برمی‌گرداند. از آنجا که مشتق در حوزهٔ فرکانس متناظر با ضرب در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">j2\pi f</annotation></semantics></math> است، چگالی طیفی توان نویز خروجی برای نویز فاز تقریباً تخت متناسب با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mn>2</mn></msup><annotation encoding="application/x-tex">f^2</annotation></semantics></math> خواهد بود:</p>
+<div class="scroll" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><msub><mi>η</mi><mi>m</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>f</mi><mn>2</mn></msup><mrow><mi>Δ</mi><msup><mi>f</mi><mn>2</mn></msup></mrow></mfrac><msub><mi>S</mi><msub><mi>η</mi><mi>ϕ</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><msub><mi>N</mi><msup><mi>f</mi><mn>2</mn></msup></msub><mo>=</mo><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>65</mn><mn>17</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>11.65</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_{\eta_m}(f)=\frac{f^2}{\Delta f^2}S_{\eta_\phi}(f),\qquad
+\Delta N_{f^2}=20\log_{10}\!\left(\frac{65}{17}\right)=11.65\,\mathrm{dB}.
+</annotation></semantics></math></div>
+<p>اختلاف کف نویز دو ایستگاه را از خوانش‌های زنده به دست آوردیم:</p>
+<div class="scroll" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>N</mi><mn>90</mn></msub><mo>=</mo><mi>−</mi><mn>59.00</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>65.15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6.15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><msub><mi>N</mi><mn>102</mn></msub><mo>=</mo><mi>−</mi><mn>58.41</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>67.48</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9.07</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta N_{90}=-59.00-(-65.15)=6.15\,\mathrm{dB},\qquad
+\Delta N_{102}=-58.41-(-67.48)=9.07\,\mathrm{dB}.
+</annotation></semantics></math></div>
+<p>هر دو اختلاف مثبت‌اند و به‌ترتیب <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">5.50\,\mathrm{dB}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.58</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">2.58\,\mathrm{dB}</annotation></semantics></math> از پیش‌بینی پیوسته کوچک‌ترند. تحلیل آفلاین ایستگاه اول با میانهٔ توان در پنجره‌های <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>±</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">17\pm0.5</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mo>±</mo><mn>0.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">65\pm0.5\,\mathrm{kHz}</annotation></semantics></math>، اختلاف <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.49</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">8.49\,\mathrm{dB}</annotation></semantics></math> را نشان داد. میانه‌ها به‌ترتیب <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>74.46</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">-74.46\,\mathrm{dB/Hz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>65.97</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">-65.97\,\mathrm{dB/Hz}</annotation></semantics></math> بودند. اختلاف آفلاین حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.34</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">2.34\,\mathrm{dB}</annotation></semantics></math> بیشتر از اختلاف دو خوانش نقطه‌ای زنده بود.</p>
+<p>تمایزگر دیجیتال با تفاضل یک‌نمونه‌ای کار می‌کند. برای نویز فاز تخت، دامنهٔ پاسخ تفاضل متناسب با <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><mi>/</mi><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\left|\sin(\pi f/f_s)\right|</annotation></semantics></math> است و در نرخ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>240</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">240\,\mathrm{kS/s}</annotation></semantics></math> پیش‌بینی دقیق‌ترِ اختلاف دو محدوده چنین می‌شود:</p>
+<div class="scroll" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>N</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>20</mn><msub><mo>log</mo><mn>10</mn></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mspace width="0.167em"></mspace><mn>65</mn><mi>/</mi><mn>240</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mspace width="0.167em"></mspace><mn>17</mn><mi>/</mi><mn>240</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10.65</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta N_{\mathrm{digital}}
+=20\log_{10}\!\left(\frac{\sin(\pi\,65/240)}{\sin(\pi\,17/240)}\right)
+=10.65\,\mathrm{dB}.
+</annotation></semantics></math></div>
+<p>اثر گسسته‌بودن تمایزگر حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.00</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">1.00\,\mathrm{dB}</annotation></semantics></math> از اختلاف با مدل پیوسته را توضیح می‌دهد. فیلتر انتخاب کانال، تخت‌نبودن نویز فاز و نوسان خوانش یک خانهٔ طیف می‌توانند در اختلاف باقیمانده سهم داشته باشند. تفکیک سهم آن عوامل به اندازه‌گیری کالیبرهٔ نویز و تکرار خوانش نیاز دارد.</p>
+</section>
+<section class="report-section" id="p1-7"><h2>پاسخ پرسش ۲ ــ دقت خواندن فرکانس پایلوت</h2>
+<p>فرکانس پایلوت در هر دو نمایشگر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19.00</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19.00\,\mathrm{kHz}</annotation></semantics></math> خوانده شد. فاصلهٔ فرکانسی خانه‌ها از نرخ نمونه‌برداری و اندازهٔ <bdi dir="ltr">FFT</bdi> به دست می‌آید:</p>
+<div class="scroll" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>f</mi><mo>=</mo><mfrac><msub><mi>f</mi><mi>s</mi></msub><mi>N</mi></mfrac><mo>=</mo><mfrac><mn>240000</mn><mn>4096</mn></mfrac><mo>=</mo><mn>58.59375</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta f=\frac{f_s}{N}=\frac{240000}{4096}=58.59375\,\mathrm{Hz}.
+</annotation></semantics></math></div>
+<p>اگر قله تنها با انتخاب نزدیک‌ترین خانه تعیین شود، نیم‌فاصلهٔ خانه‌ها یعنی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>29.30</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">29.30\,\mathrm{Hz}</annotation></semantics></math> حد خطای گردکردن در حالت ایده‌آل است. پهن‌شدن قله به‌علت پنجره، نسبت سیگنال به نویز و شیوهٔ خواندن نشانگر نیز روی دقت اثر می‌گذارند. دو رقم اعشار در نمایش کیلوهرتز به‌تنهایی دقت <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">10\,\mathrm{Hz}</annotation></semantics></math> را ثابت نمی‌کند.</p>
+<p>سهم خطای ساعت نمونه‌برداری بر محور فرکانس، به تقریب اول با فرکانس پایلوت متناسب است. برای خطای فرضی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math> تا <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">50\,\mathrm{ppm}</annotation></semantics></math>، سهم آن در قرائت <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19\,\mathrm{kHz}</annotation></semantics></math> حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.38</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">0.38\,\mathrm{Hz}</annotation></semantics></math> تا <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.95</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">0.95\,\mathrm{Hz}</annotation></semantics></math> است. خطای تنظیم نوسان‌ساز محلی <bdi dir="ltr">RF</bdi> عمدتاً به شکل یک مؤلفهٔ ثابت در خروجی تمایزگر ظاهر می‌شود. صفر بودن تنظیم ریز به معنای کالیبره‌شدن ساعت نمونه‌برداری نیست.</p>
+<p>برای ضبط اول، تحلیل دوباره با قطعه‌های یک‌ثانیه‌ای، فاصلهٔ خانهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">1\,\mathrm{Hz}</annotation></semantics></math> و درون‌یابی سهمی سه خانهٔ اطراف قله، تخمین <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19000.66</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19000.66\,\mathrm{Hz}</annotation></semantics></math> را داد. اختلاف با مقدار اسمی حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.66</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">0.66\,\mathrm{Hz}</annotation></semantics></math> یا <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>35</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">35\,\mathrm{ppm}</annotation></semantics></math> است. این اختلاف می‌تواند ترکیبی از خطای ساعت گیرنده، اختلاف فرکانس واقعی پایلوت با مقدار اسمی و خطای برآورد باشد.</p>
+</section>
+<section class="report-section" id="p1-8"><h2>پیش‌بینی در برابر اندازه‌گیری</h2>
+<p>برای مقایسهٔ فرکانس‌ها، قدر مطلق اختلاف با مرجع را بر فرکانس مرجع تقسیم کردیم. در خوانش لبه‌های باند، مرزها با نشانگر طیف خوانده شده‌اند و پهنای واقعی توانِ اشغال‌شده به محتوای لحظه‌ای برنامه وابسته است. خطای نسبی کف نویز از نسبت خطی توان‌های <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">65\,\mathrm{kHz}</annotation></semantics></math> و <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">17\,\mathrm{kHz}</annotation></semantics></math> محاسبه شده است. مقدار نظری این نسبت در مدل پیوسته <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>65</mn><mi>/</mi><mn>17</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>14.62</mn></mrow><annotation encoding="application/x-tex">(65/17)^2=14.62</annotation></semantics></math> است.</p>
+<div class="scroll" tabindex="0">
+<table>
+<caption>
+<strong>جدول ۲.</strong> مقایسهٔ مقادیر مرجع با خوانش دو ایستگاه.
+</caption>
+<thead>
+<tr>
+<th rowspan="2">
+کمیت
+</th>
+<th rowspan="2">
+مرجع
+</th>
+<th colspan="2">
+ایستگاه ۹۰ مگاهرتز
+</th>
+<th colspan="2">
+ایستگاه ۱۰۲ مگاهرتز
+</th>
+</tr>
+<tr>
+<th>
+اندازه‌گیری
+</th>
+<th>
+خطا (٪)
+</th>
+<th>
+اندازه‌گیری
+</th>
+<th>
+خطا (٪)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+لبهٔ بالایی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L+R</annotation></semantics></math> (کیلوهرتز)
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.02</mn><annotation encoding="application/x-tex">15.02</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.133</mn><annotation encoding="application/x-tex">0.133</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.00</mn><annotation encoding="application/x-tex">15.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+پایلوت از نمایشگر (کیلوهرتز)
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.000</mn><annotation encoding="application/x-tex">19.000</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.00</mn><annotation encoding="application/x-tex">19.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.00</mn><annotation encoding="application/x-tex">19.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+لبهٔ پایینی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math> (کیلوهرتز)
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23</mn><annotation encoding="application/x-tex">23</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23.00</mn><annotation encoding="application/x-tex">23.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23.00</mn><annotation encoding="application/x-tex">23.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+لبهٔ بالایی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math> (کیلوهرتز)
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53</mn><annotation encoding="application/x-tex">53</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53.02</mn><annotation encoding="application/x-tex">53.02</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.038</mn><annotation encoding="application/x-tex">0.038</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>53.00</mn><annotation encoding="application/x-tex">53.00</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>*</mo></msup><annotation encoding="application/x-tex">0^{*}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<th scope="row">
+نسبت خطی توان کف نویز
+</th>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14.62</mn><annotation encoding="application/x-tex">14.62</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.12</mn><annotation encoding="application/x-tex">4.12</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>71.81</mn><annotation encoding="application/x-tex">71.81</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.07</mn><annotation encoding="application/x-tex">8.07</annotation></semantics></math>
+</td>
+<td dir="ltr">
+<math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>44.78</mn><annotation encoding="application/x-tex">44.78</annotation></semantics></math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>*</strong> اختلاف در ارقام ثبت‌شده صفر است. دو اختلافِ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">20\,\mathrm{Hz}</annotation></semantics></math> برای لبه‌های ۱۵ و ۵۳ کیلوهرتز ایستگاه اول نیز از نیم‌فاصلهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>29.30</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">29.30\,\mathrm{Hz}</annotation></semantics></math> خانه‌های طیف کوچک‌ترند. در تحلیل آفلاین، اختلاف نسبی فرکانس پایلوت با مقدار اسمی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0035</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.0035\%</annotation></semantics></math> به دست آمد. پهنای ناحیهٔ <bdi dir="ltr">RDS</bdi> در جدول خطا وارد نشده چون مرز متمایزی برای اندازه‌گیری دیده نشد.</p>
+</section>
+<section class="report-section" id="p1-9"><h2>پرسش گسترشی ــ انتخاب پایلوت ۱۹ کیلوهرتز</h2>
+<p>بازهٔ بین انتهای باند مونو در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">15\,\mathrm{kHz}</annotation></semantics></math> و آغاز باند تفاضل در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">23\,\mathrm{kHz}</annotation></semantics></math> برای پایلوت <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19\,\mathrm{kHz}</annotation></semantics></math> جا دارد. گیرنده می‌تواند پایلوت را با میان‌گذر باریک جدا کند و با دوبرابرکردن فرکانس آن مرجع <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>38</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">38\,\mathrm{kHz}</annotation></semantics></math> هم‌فاز را بسازد. با سرکوب حاملِ شاخهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">L-R</annotation></semantics></math>، سهم توان و انحراف آن شاخه به نوارهای جانبیِ حامل اطلاعات اختصاص می‌یابد. فرستادن خط مرجع در خودِ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>38</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">38\,\mathrm{kHz}</annotation></semantics></math> بخشی از توان را صرف حامل می‌کند و پس از ضرب همدوس، یک مؤلفهٔ ثابت در مسیر تفاضل تولید می‌کند. پایلوتِ کم‌دامنه هم مرجع فاز را فراهم می‌کند و هم دریافت مونو را با همان پایین‌گذر صوتی ممکن نگه می‌دارد.</p>
+</section>
+<section class="report-section" id="p1-10"><h2>جمع‌بندی</h2>
+<p>هر چهار گام بخش اول انجام شد. گیرنده در حالت مونو راه افتاد، طیف <bdi dir="ltr">MPX</bdi> ایستگاه نخست اندازه‌گیری شد، همین بررسی برای ایستگاه دوم تکرار شد و <bdi dir="ltr">I/Q</bdi> ایستگاه اول برای تحلیل آفلاین ضبط شد. پایلوت هر دو ایستگاه با فرکانس اسمی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">19\,\mathrm{kHz}</annotation></semantics></math> سازگار بود و کف نویز در هر دو طیف با فرکانس افزایش یافت. بازسازی مستقل از فایل خام، پایلوت ایستگاه اول و روند افزایش نویز آن را تأیید کرد.</p>
+<p><strong>مبنای گزارش.</strong> دستورکار «رادیو <bdi dir="ltr">FM</bdi>، استریو و <bdi dir="ltr">RDS</bdi>»، آزمایش ۳ آزمایشگاه رادیو نرم‌افزار، صفحات ۶ و ۷ (بخش اول و جدول ۵) و صفحهٔ ۱۱ (تحلیل‌های جلسهٔ دوم). تنظیمات زنجیره از فلوگراف گیرندهٔ ارائه‌شده استخراج شد.</p>
+</section>
+<section class="report-section" id="p1-files"><h2>داده‌ها و کد تحلیل</h2><ul><li><a download href="data/gnuradio_readings.csv">خوانش‌های دو ایستگاه (CSV)</a></li><li><a download href="data/offline_psd_90MHz.csv">طیف توان ایستگاه ۹۰ مگاهرتز (CSV)</a></li><li><a download href="data/offline_summary_90MHz.json">مشخصات ضبط و نتایج تحلیل (JSON)</a></li><li><a download href="analysis/rebuild_spectrum.py">کد پایتون بازسازی طیف</a></li><li><a download href="analysis/lab02_stereo_rds_rx.grc">فلوگراف گیرنده (GRC)</a></li><li><a download href="figures/mpx_spectrum_90MHz.pdf">نمودار بازسازی‌شده (PDF)</a></li></ul><a href="#top">بازگشت به بالای صفحه</a></section>
+</article></div></main></section></div></body></html>

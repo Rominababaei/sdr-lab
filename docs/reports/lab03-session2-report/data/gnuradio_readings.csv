@@ -1,0 +1,17 @@
+station_mhz,rf_gain_db,fine_tuning_hz,component,reading_khz,relative_level_db,reading_status
+90,45,0,sum_audio_upper_edge,15.02,-65.39,reported edge
+90,45,0,stereo_pilot,19.00,-38.20,observed pilot
+90,45,0,difference_audio_lower_edge,23.00,-65.69,reported edge
+90,45,0,difference_audio_upper_edge,53.02,-60.06,reported edge
+90,45,0,RDS_reference,57.00,-58.48,level at nominal center; RDS not resolved in live display
+90,45,0,additional_reading,4.7,-60.79,meaning of the reported coordinate unspecified
+90,45,0,noise_floor,17.00,-65.15,reported nearby noise floor
+90,45,0,noise_floor,65.00,-59.00,reported nearby noise floor
+102,45,,sum_audio_upper_edge,15.00,-70.2,reported edge
+102,45,,stereo_pilot,19.00,-34.21,observed pilot
+102,45,,difference_audio_lower_edge,23.00,-66.48,reported edge
+102,45,,difference_audio_upper_edge,53.00,-57.32,reported edge
+102,45,,RDS_reference,57.00,-58.84,level at nominal center; RDS not resolved in live display
+102,45,,additional_reading,4.8,-77.44,meaning of the reported coordinate unspecified
+102,45,,noise_floor,17.00,-67.48,reported nearby noise floor
+102,45,,noise_floor,65.00,-58.41,reported nearby noise floor
