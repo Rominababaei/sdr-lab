@@ -23,6 +23,7 @@
 .fm .question {padding:.75em 1em;background:var(--hub-paper);border-radius:6px}
 @media(max-width:600px){.fm .report .table-scroll th,.fm .report .table-scroll td {padding:8px 6px}.fm .report table {min-width:100%}.fm .report td {white-space:nowrap}.fm .outline-card ol {grid-template-columns:1fr 1fr}.fm .report .table-scroll th {min-width:4em}}
 .fm .report td {white-space:normal}.fm .report bdi{overflow-wrap:anywhere}.fm .report .equation{font-size:clamp(.8rem,2.5vw,1rem);white-space:normal;overflow-wrap:anywhere}.fm .report-section figure img{max-width:100%}.fm .report-section figure a{width:fit-content;margin:auto}.fm .report-section .table-scroll td{white-space:normal}.fm [id]{scroll-margin-top:1.2rem}
+#part-2 table{width:100%;table-layout:fixed}#part-2 table bdi{white-space:nowrap}#part-2 table th{white-space:normal;min-width:0}#part-2 table a{display:inline-block;min-width:2em;font-weight:700;color:var(--report-accent-ink);text-underline-offset:3px}.fm figure[id^="p2-"]:target{outline:3px solid var(--hub-soft);outline-offset:5px} @media(max-width:600px){#part-2 table :is(th,td){padding:7px 2px;line-height:1.6}}
 </style></head><body data-report="lab05-report" id="top"><header class="hub-header" data-hub-shell="">
 <div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
 <nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش ۲</a></li><li><a href="../../reports/lab03-part1-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-session1-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-part2-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab03-session2-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab04-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۴</a></li><li><a href="../../reports/lab04-report/index.html?theme=49241e428514">گزارش آزمایش ۴</a></li><li><a href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li><li><a aria-current="page" href="../../reports/lab05-report/index.html?theme=49241e428514">گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش ۵</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>گزارش آزمایش</span></nav><div class="original-report">
@@ -43,7 +44,7 @@
 <li><a href="#results">جدول تنظیم گیرنده</a></li>
 <li><a href="#recording">تحلیل ضبط دوثانیه‌ای</a></li>
 <li><a href="#q1">پرسش ۱، پایداری تنظیمات</a></li><li><a href="#q2">پرسش ۲، دقت زمان‌بندی</a></li>
-</ol></nav></aside><article class="report">
+</ol></nav><nav class="outline-card" aria-label="بخش دوم"><h2>بخش دوم</h2><ol><li><a href="#part-2">ابهام فاز و کدگذاری تفاضلی</a></li><li><a href="#p2-table">جدول خطای فاز</a></li><li><a href="#p2-off">تفاضلی خاموش</a></li><li><a href="#p2-on">تفاضلی روشن</a></li><li><a href="#q3">پرسش ۳، مرز ۹۰ درجه</a></li><li><a href="#q4">پرسش ۴، حاشیهٔ نویز</a></li></ol></nav></aside><article class="report">
 <section class="report-section" id="part-1"><h2>بخش اول ـ تنظیم دستی گیرندهٔ <bdi dir="ltr">BPSK</bdi></h2>
 <p class="note">از بین ده زمان نمونه‌برداری، در <bdi dir="ltr">τ = 0</bdi> دو خوشه از همه جمع‌تر و در <bdi dir="ltr">τ = 5</bdi> از همه پخش‌تر بودند. با تنظیم فاز روی <bdi dir="ltr">+80°</bdi> عدد آزمونگر صفر شد. در <bdi dir="ltr">−100°</bdi> هم دو نقطه در همان جای قبلی دیده می‌شدند، ولی این بار عدد آزمونگر یک بود.</p>
 <h3>اندازه‌گیری سطح سیگنال دریافتی</h3>
@@ -88,6 +89,61 @@
 <p class="question">دقت تنظیم لحظهٔ نمونه‌برداری با <bdi dir="ltr">tau</bdi> چند درصد دورهٔ نماد است؟ برای دقت بهتر چه راه‌هایی هست؟</p>
 <p>با <bdi dir="ltr">sps = 10</bdi> فاصلهٔ دو نمونهٔ متوالی یک میکروثانیه و دورهٔ هر نماد ده میکروثانیه است. پس هر یک واحد تغییر <bdi dir="ltr">τ</bdi>، زمان نمونه‌برداری را به اندازهٔ <strong>۱۰ درصد دورهٔ نماد</strong> جابه‌جا می‌کند. اگر نزدیک‌ترین نمونه به زمان مطلوب را انتخاب کنیم، حداکثر خطای ناشی از گام تنظیم، نصف این مقدار یعنی ۵ درصد دورهٔ نماد است.</p>
 <p>برای تنظیم دقیق‌تر می‌توانیم با ثابت نگه داشتن نرخ نماد، نرخ نمونه‌برداری را بیشتر کنیم. مثلاً با ۲۰ نمونه در هر نماد، گام تنظیم به ۵ درصد می‌رسد. راه دیگر استفاده از فیلتر تأخیر کسری است تا مقدار سیگنال را بین دو نمونه درون‌یابی کنیم. اگر زمان مناسب در طول دریافت تغییر کند، حلقهٔ بازیابی زمان‌بندی مثل <bdi dir="ltr">Symbol Sync</bdi> می‌تواند آن را دنبال کند.</p>
-</section></article></div>
+</section><section class="report-section" id="part-2">
+<h2>بخش دوم ـ ابهام فاز و کدگذاری تفاضلی در <bdi dir="ltr">BPSK</bdi></h2>
+<p class="note">در خطای فاز ۹۵ درجه، با روشن کردن کدگذاری تفاضلی عدد آزمونگر از یک به صفر رسید، در حالی که دو خوشه همچنان نزدیک محور موهومی بودند. برای دیدن این تفاوت می‌توان <a href="#p2-off-095">شکل ۹</a> و <a href="#p2-on-095">شکل ۱۱</a> را با هم مقایسه کرد.</p>
+<h3>تنظیم فاز نسبت به نقطهٔ مرجع</h3>
+<p>مثل بخش قبل، مقدار <bdi dir="ltr">Measured RX level without noise</bdi> را روی <bdi dir="ltr">−6.052 dBFS</bdi> و زمان نمونه‌برداری را روی <bdi dir="ltr">τ = 0</bdi> نگه داشتیم. تزریق نویز خاموش بود. از فاز <bdi dir="ltr">+80°</bdi> شروع کردیم که در <a href="#phase">بخش اول</a> عدد آزمونگر را صفر می‌کرد. پس خطای فاز صفر در این آزمایش یعنی کنترل فاز روی <bdi dir="ltr">+80°</bdi> باشد.</p>
+<p>برای هر اندازه‌گیری، خطای فاز مورد نظر را به ۸۰ درجه اضافه کردیم. چون کنترل فاز از <bdi dir="ltr">−180°</bdi> تا <bdi dir="ltr">+180°</bdi> تنظیم می‌شود، برای دو مقدار آخر یک دور کامل کم کردیم. به این ترتیب برای خطای ۱۲۰ درجه، <bdi dir="ltr">+200°</bdi> به <bdi dir="ltr">−160°</bdi> و برای خطای ۱۸۰ درجه، <bdi dir="ltr">+260°</bdi> به <bdi dir="ltr">−100°</bdi> تبدیل شد.</p>
+<h3 id="p2-table">جدول عدد آزمونگر بر حسب خطای فاز</h3>
+<p>ابتدا هر هفت حالت را بدون کدگذاری تفاضلی بررسی کردیم. بعد کدگذار فرستنده و کدگشای گیرنده را فعال کردیم و سه حالت خواسته‌شده را دوباره خواندیم. دو ستون آخر، عدد <bdi dir="ltr">BER reading</bdi> بعد از <bdi dir="ltr">Descrambler</bdi> را نشان می‌دهند.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="p2-table">
+<table aria-labelledby="p2-table"><thead><tr><th scope="col">خطای فاز</th><th scope="col">کنترل فاز</th><th scope="col">تفاضلی خاموش</th><th scope="col">تفاضلی روشن</th></tr></thead>
+<tbody>
+<tr><th scope="row"><bdi dir="ltr">0°</bdi></th><td><bdi dir="ltr">+80°</bdi></td><td>0</td><td><a href="#p2-on-000" aria-label="عدد 0، تصویر خطای 0 درجه با کدگذاری روشن">0</a></td></tr>
+<tr><th scope="row"><bdi dir="ltr">30°</bdi></th><td><bdi dir="ltr">+110°</bdi></td><td>0</td><td>—</td></tr>
+<tr><th scope="row"><bdi dir="ltr">60°</bdi></th><td><bdi dir="ltr">+140°</bdi></td><td>0</td><td>—</td></tr>
+<tr><th scope="row"><bdi dir="ltr">85°</bdi></th><td><bdi dir="ltr">+165°</bdi></td><td><a href="#p2-off-085" aria-label="عدد 0، تصویر خطای 85 درجه با کدگذاری خاموش">0</a></td><td>—</td></tr>
+<tr><th scope="row"><bdi dir="ltr">95°</bdi></th><td><bdi dir="ltr">+175°</bdi></td><td><a href="#p2-off-095" aria-label="عدد 1، تصویر خطای 95 درجه با کدگذاری خاموش">1</a></td><td><a href="#p2-on-095" aria-label="عدد 0، تصویر خطای 95 درجه با کدگذاری روشن">0</a></td></tr>
+<tr><th scope="row"><bdi dir="ltr">120°</bdi></th><td><bdi dir="ltr">−160°</bdi></td><td>1</td><td>—</td></tr>
+<tr><th scope="row"><bdi dir="ltr">180°</bdi></th><td><bdi dir="ltr">−100°</bdi></td><td>1</td><td><a href="#p2-on-180" aria-label="عدد 0، تصویر خطای 180 درجه با کدگذاری روشن">0</a></td></tr>
+
+</tbody></table></div>
+<p>خط تیره یعنی در آن حالت طبق دستورکار اندازه‌گیری انجام ندادیم. با انتخاب عددهای زیرخط‌دار می‌توان تصویر همان اندازه‌گیری را دید.</p>
+</section>
+<section class="report-section" id="p2-off">
+<h2>دو سوی مرز ۹۰ درجه با کدگذاری تفاضلی خاموش</h2>
+<p>وقتی فاز گیرنده را بیشتر می‌کنیم، هر دو نقطهٔ صورت‌فلکی در جهت ساعت‌گرد می‌چرخند. در خطای ۳۰ و ۶۰ درجه، فاصلهٔ نظری هر نقطه از محور موهومی به‌ترتیب حدود ۰٫۸۶۶ و ۰٫۵ برابر مقدار اولیه است. در ۱۲۰ درجه فاصله دوباره نصف می‌شود، ولی هر نماد این بار در نیم‌صفحهٔ مقابل قرار دارد. در ۱۸۰ درجه دو نقطه روی محور حقیقی جای هم را می‌گیرند.</p>
+<figure id="p2-off-085"><a href="part2/off-085.webp" target="_blank" rel="noopener"><img alt="خطای ۸۵ درجه با کدگذاری تفاضلی خاموش" width="1280" height="505" src="part2/off-085.webp"></a><figcaption><strong>شکل ۸ ـ </strong>خطای <bdi dir="ltr">85°</bdi> و کنترل <bdi dir="ltr">+165°</bdi>. دو قلهٔ هیستوگرام خیلی به صفر نزدیک شده‌اند، اما علامت قسمت حقیقی هر نماد هنوز درست است. عدد آزمونگر <bdi dir="ltr">0.000000</bdi> است.</figcaption></figure>
+<figure id="p2-off-095"><a href="part2/off-095.webp" target="_blank" rel="noopener"><img alt="خطای ۹۵ درجه با کدگذاری تفاضلی خاموش" width="1280" height="545" src="part2/off-095.webp"></a><figcaption><strong>شکل ۹ ـ </strong>خطای <bdi dir="ltr">95°</bdi> و کنترل <bdi dir="ltr">+175°</bdi>. نقطهٔ بالایی از سمت چپ محور موهومی به سمت راست رفته و نقطهٔ پایینی برعکس جابه‌جا شده است. عدد آزمونگر <bdi dir="ltr">1.000000</bdi> است.</figcaption></figure>
+</section>
+<section class="report-section" id="p2-on">
+<h2>تکرار آزمایش با کدگذاری تفاضلی روشن</h2>
+<figure id="p2-on-000"><a href="part2/on-000.webp" target="_blank" rel="noopener"><img alt="خطای صفر درجه با کدگذاری تفاضلی روشن" width="1280" height="557" src="part2/on-000.webp"></a><figcaption><strong>شکل ۱۰ ـ </strong>در فاز مرجع <bdi dir="ltr">+80°</bdi>، خطای فاز صفر است. دو نقطه نزدیک <bdi dir="ltr">±1</bdi> روی محور حقیقی‌اند و آزمونگر <bdi dir="ltr">0.000000</bdi> را نشان می‌دهد.</figcaption></figure>
+<figure id="p2-on-095"><a href="part2/on-095.webp" target="_blank" rel="noopener"><img alt="خطای ۹۵ درجه با کدگذاری تفاضلی روشن" width="1280" height="571" src="part2/on-095.webp"></a><figcaption><strong>شکل ۱۱ ـ </strong>در خطای <bdi dir="ltr">95°</bdi> و کنترل <bdi dir="ltr">+175°</bdi>، قله‌ها مانند شکل ۹ نزدیک صفرند. با وجود وارونگی تصمیم‌های اولیه، خروجی آزمونگر <bdi dir="ltr">0.000000</bdi> است.</figcaption></figure>
+<figure id="p2-on-180"><a href="part2/on-180.webp" target="_blank" rel="noopener"><img alt="خطای ۱۸۰ درجه با کدگذاری تفاضلی روشن" width="1280" height="584" src="part2/on-180.webp"></a><figcaption><strong>شکل ۱۲ ـ </strong>در خطای <bdi dir="ltr">180°</bdi> و کنترل <bdi dir="ltr">−100°</bdi>، دو نقطه روی محور حقیقی جابه‌جا شده‌اند. بدون کدگذاری تفاضلی عدد آزمونگر یک بود و حالا <bdi dir="ltr">0.000000</bdi> است.</figcaption></figure>
+</section>
+<section class="report-section" id="q3">
+<h2>پرسش ۳ ـ علت جهش عدد آزمونگر</h2>
+<p class="question">چرا عدد آزمونگر میان صفر و یک می‌پرد و مقدار میانی نمی‌گیرد؟ نزدیک ۹۰ درجه چه چیزی رخ می‌دهد؟</p>
+<p>گیرنده با توجه به علامت قسمت حقیقی نمونه تصمیم می‌گیرد. اگر نماد ارسالی <bdi dir="ltr">aₖ = ±1</bdi>، دامنهٔ دریافتی <bdi dir="ltr">A</bdi> و خطای فاز <bdi dir="ltr">Δφ</bdi> باشد، در حالت بدون نویز متغیر تصمیم برابر است با</p>
+<p class="equation" dir="ltr">Iₖ = A aₖ cos(Δφ)</p>
+<p>خطای فاز برای همهٔ نمادها یکسان است. تا قبل از ۹۰ درجه، ضریب کسینوس مثبت است و علامت همهٔ نمادها حفظ می‌شود. از ۹۰ تا ۱۸۰ درجه این ضریب منفی است و همهٔ تصمیم‌ها برعکس می‌شوند. در این فلوگراف، ورودی <bdi dir="ltr">Scrambler</bdi> دنباله‌ای از صفرهاست. وقتی تمام بیت‌های ورودی <bdi dir="ltr">Descrambler</bdi> وارونه شوند، هر سه بیتِ شرکت‌کننده در عمل <bdi dir="ltr">XOR</bdi> هم وارونه می‌شوند. در نتیجه بعد از گذرای اولیه به‌جای صفرهای متوالی، یک‌های متوالی می‌گیریم. به همین دلیل عدد آزمونگر در جدول مستقیماً از صفر به یک رسیده است.</p>
+<p>در ۸۵ و ۹۵ درجه، ضریب کسینوس به‌ترتیب <bdi dir="ltr">+0.0872</bdi> و <bdi dir="ltr">−0.0872</bdi> است. به همین دلیل در هر دو تصویر فاصلهٔ قله‌های هیستوگرام از صفر تقریباً یکسان است، اما هر قله به نماد دیگری تعلق دارد. دقیقاً در ۹۰ درجه، مؤلفهٔ حقیقی ایده‌آل هر دو نماد صفر می‌شود و دیگر نمی‌توان آن‌ها را با این آستانه از هم تشخیص داد. در حضور نویز متقارن و مستقل، احتمال خطای تصمیم در این نقطه به ۵۰ درصد می‌رسد. این حالت مرزی را در جدول اندازه نگرفتیم.</p>
+</section>
+<section class="report-section" id="q4">
+<h2>پرسش ۴ ـ اثر و هزینهٔ کدگذاری تفاضلی</h2>
+<p class="question">کدگذاری تفاضلی دقیقاً کدام مشکل را حل کرد و کدام را حل نکرد؟ در خطای فاز ۶۰ درجه، آیا حاشیهٔ نویز همان است؟</p>
+<p>در مسیر تفاضلی، گیرنده بیت را از تغییر بین دو نماد پیاپی به دست می‌آورد. اگر دو تصمیم متوالی <bdi dir="ltr">cₖ</bdi> و <bdi dir="ltr">cₖ₋₁</bdi> باشند، وارونه کردن هم‌زمان آن‌ها نتیجهٔ <bdi dir="ltr">XOR</bdi> را تغییر نمی‌دهد.</p>
+<p class="equation" dir="ltr">(cₖ ⊕ 1) ⊕ (cₖ₋₁ ⊕ 1) = cₖ ⊕ cₖ₋₁</p>
+<p>پس ابهام ۱۸۰ درجه‌ای رفع می‌شود. همین استدلال برای خطای ثابت ۹۵ درجه هم برقرار است، چون در این آزمایش همهٔ تصمیم‌های اولیه با هم وارونه شدند. با این حال، کدگشایی بعد از تصمیم‌گیری انجام می‌شود و نمی‌تواند فاصلهٔ نقاط از مرز تصمیم را بیشتر کند.</p>
+<h3>حاشیهٔ نویز در خطای ۶۰ درجه</h3>
+<p>فاصلهٔ هر نقطه از آستانه برابر <bdi dir="ltr">A |cos(Δφ)|</bdi> است. در ۶۰ درجه این فاصله از <bdi dir="ltr">A</bdi> به <bdi dir="ltr">A/2</bdi> می‌رسد. با ثابت بودن توان نویز، توان مؤلفهٔ مفید روی محور تصمیم یک‌چهارم می‌شود و افت نسبت سیگنال به نویز مؤثر برابر <bdi dir="ltr">10 log₁₀(4) ≈ 6.02 dB</bdi> است. پس با اینکه در حالت بدون نویز عدد صفر را خواندیم، حاشیهٔ نویز نصف شده است. این افت از خطای فاز می‌آید.</p>
+<h3>انتشار خطا در کدگشای تفاضلی</h3>
+<p>هر تصمیم در مقایسه با نماد قبلی و بعدی به کار می‌رود. بنابراین یک تصمیم اشتباهِ منفرد می‌تواند دو بیت پیاپی را در خروجی کدگشای تفاضلی خراب کند. اگر خطاهای تصمیم مستقل و احتمال هرکدام <bdi dir="ltr">p</bdi> باشد، خروجی وقتی اشتباه است که دقیقاً یکی از دو تصمیم خطا باشد.</p>
+<p class="equation" dir="ltr">Pₑ = p(1 − p) + (1 − p)p = 2p(1 − p)</p>
+<p>برای <bdi dir="ltr">p</bdi> کوچک، احتمال خطا تقریباً دو برابر می‌شود. این رابطه مربوط به خروجی کدگشای تفاضلی، قبل از <bdi dir="ltr">Descrambler</bdi> است. در سه اندازه‌گیری با کدگذاری روشن و نویز خاموش، هر سه بار عدد صفر را دیدیم. بنابراین از این جدول می‌توان رفع وارونگی را دید، ولی برای اندازه‌گیری هزینهٔ انتشار خطا باید دو حالت را در حضور نویز مقایسه کنیم.</p>
+</section>
+</article></div>
 <footer class="site-footer"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="#top">بازگشت به بالا ↑</a></footer>
 </div></main></div></body></html>
