@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="گزارش آزمایش پنجم، ارسال و دریافت ASK، BPSK و QPSK در GNU Radio" name="description"/><meta content="noindex,nofollow" name="robots"/><meta content="#12273b" name="theme-color"/><title>گزارش آزمایش پنجم | ارسال و دریافت ASK، BPSK و QPSK</title><link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="../lab02-prelab/styles.css" rel="stylesheet"/><link href="../lab03-session1-report/session.css" rel="stylesheet"/><link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script><style>
+.fm figure {margin:1.5rem auto; break-inside:avoid}
+.fm figure img {display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--hub-line);border-radius:8px}
+.fm figure a {display:block;cursor:zoom-in}
+.fm figcaption {color:var(--hub-muted);margin-top:.65rem;line-height:1.95}
+.fm figcaption strong,.fm .question strong {color:var(--report-accent-ink)}
+.fm .report-section .equation {padding:.9em .55em;border-radius:7px;line-height:1.8}
+.fm .equation math {min-width:max-content}
+.fm .note {background:var(--hub-soft);border-color:var(--hub-teal);border-radius:6px}
+.fm .outline-card+.outline-card {margin-top:12px}
+.fm .report-section {scroll-margin-top:22px}
+.fm .report .table-scroll {margin:1rem 0}
+.fm .report .table-scroll th,.fm .report .table-scroll td {text-align:center;vertical-align:middle}
+.fm .report-section .compact {max-width:490px}
+.fm .report-section a:not(.primary-button) {text-decoration:underline}
+.fm .report-section a:has(img){text-decoration:none}
+.fm .report-section h3 {margin-top:1.45em}
+.fm .report-section h2 + p {margin-top:0}
+.fm .files {padding-inline-start:1.2em}
+.fm .files li {padding-block:4px}
+.fm .cover .byline strong {margin-inline-start:0}
+.fm .question {padding:.75em 1em;background:var(--hub-paper);border-radius:6px}
+@media(max-width:600px){.fm .report .table-scroll th,.fm .report .table-scroll td {padding:8px 6px}.fm .report table {min-width:100%}.fm .report td {white-space:nowrap}.fm .outline-card ol {grid-template-columns:1fr 1fr}.fm .report .table-scroll th {min-width:4em}}
+.fm .report td {white-space:normal}.fm .report bdi{overflow-wrap:anywhere}.fm .report .equation{font-size:clamp(.8rem,2.5vw,1rem);white-space:normal;overflow-wrap:anywhere}.fm .report-section figure img{max-width:100%}.fm .report-section figure a{width:fit-content;margin:auto}.fm .report-section .table-scroll td{white-space:normal}.fm [id]{scroll-margin-top:1.2rem}
+</style></head><body data-report="lab05-report" id="top"><header class="hub-header" data-hub-shell="">
+<div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
+<nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش ۲</a></li><li><a href="../../reports/lab03-part1-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-session1-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-part2-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab03-session2-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab04-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۴</a></li><li><a href="../../reports/lab04-report/index.html?theme=49241e428514">گزارش آزمایش ۴</a></li><li><a href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li><li><a aria-current="page" href="../../reports/lab05-report/index.html?theme=49241e428514">گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش ۵</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>گزارش آزمایش</span></nav><div class="original-report">
+<a class="skip-link" href="#part-1">رفتن به متن گزارش</a>
+<main class="session-part part-1"><div class="frame fm">
+<header class="cover">
+<div class="cover-copy">
+<div class="cover-kicker"><span class="kicker-line"></span>گزارش آزمایش پنجم</div>
+<h1>ارسال و دریافت <bdi dir="ltr">ASK</bdi>، <bdi dir="ltr">BPSK</bdi> و <bdi dir="ltr">QPSK</bdi></h1>
+<p class="experiment-title">آزمایشگاه رادیوی نرم‌افزار، دانشگاه صنعتی شریف</p>
+<p class="byline"><strong>رومینا بابائی و سیدمحمدمهدی موسوی</strong></p>
+<div class="actions"><a class="primary-button" href="lab05_bpsk_ask_sim.grc" download>دانلود فلوگراف پایه</a><a class="pdf-link" href="part1/analyze_bpsk.py" download>کد تحلیل ضبط</a></div></div>
+<dl class="stats"><div><dt>نرخ نمونه‌برداری</dt><dd dir="ltr">1 <small>MHz</small></dd></div><div><dt>نرخ نماد</dt><dd dir="ltr">100 <small>kBd</small></dd></div><div><dt>نمونه در هر نماد</dt><dd dir="ltr">10</dd></div><div><dt>ضریب رول‌آف</dt><dd dir="ltr">0.35</dd></div></dl></header>
+<div class="report-layout"><aside class="outline" aria-label="فهرست گزارش"><nav class="outline-card" aria-label="بخش اول"><h2>بخش اول</h2><ol>
+<li><a href="#part-1">پیوند BPSK و سطح گیرنده</a></li>
+<li><a href="#sampling">لحظهٔ نمونه‌برداری</a></li>
+<li><a href="#phase">فاز و عدد آزمونگر</a></li>
+<li><a href="#results">جدول تنظیم گیرنده</a></li>
+<li><a href="#recording">تحلیل ضبط دوثانیه‌ای</a></li>
+<li><a href="#q1">پرسش ۱، پایداری تنظیمات</a></li><li><a href="#q2">پرسش ۲، دقت زمان‌بندی</a></li>
+</ol></nav></aside><article class="report">
+<section class="report-section" id="part-1"><h2>بخش اول ـ تنظیم دستی گیرندهٔ <bdi dir="ltr">BPSK</bdi></h2>
+<p class="note">از بین ده زمان نمونه‌برداری، در <bdi dir="ltr">τ = 0</bdi> دو خوشه از همه جمع‌تر و در <bdi dir="ltr">τ = 5</bdi> از همه پخش‌تر بودند. با تنظیم فاز روی <bdi dir="ltr">+80°</bdi> عدد آزمونگر صفر شد. در <bdi dir="ltr">−100°</bdi> هم دو نقطه در همان جای قبلی دیده می‌شدند، ولی این بار عدد آزمونگر یک بود.</p>
+<h3>اندازه‌گیری سطح سیگنال دریافتی</h3>
+<p>فلوگراف <bdi dir="ltr">lab05_bpsk_ask_sim.grc</bdi> را با مدولاسیون <bdi dir="ltr">BPSK</bdi> اجرا کردیم و کدگذاری تفاضلی و تزریق نویز را خاموش کردیم. سطح گیرنده روی نمایشگر <bdi dir="ltr">−6.052765 dBFS</bdi> بود. برای <bdi dir="ltr">sig_db</bdi> مقدار <bdi dir="ltr">−6.052</bdi> را مطابق تصویر وارد کردیم. این مقدار مبنای تنظیم توان نویز در مراحل بعدی است. برای تکرار این بخش با فایل پایه، ابتدا گزینهٔ <bdi dir="ltr">Injected noise</bdi> را روی <bdi dir="ltr">Off</bdi> و فاز گیرنده را روی صفر بگذارید.</p>
+<figure><a href="part1/image(20261222-153457).webp" target="_blank" rel="noopener"><img alt="سطح گیرنده و مقدار واردشده در فلوگراف" width="548" height="134" src="part1/image(20261222-153457).webp"></a><figcaption><strong>شکل ۱ ـ </strong>مقدار بالای تصویر ورودی دستی است و عدد پایین را نمایشگر توان گیرنده نشان می‌دهد.</figcaption></figure>
+</section>
+<section class="report-section" id="sampling"><h2>انتخاب لحظهٔ نمونه‌برداری</h2>
+<p>در هر دورهٔ نماد ۱۰ نمونه داشتیم. فاز را ثابت نگه داشتیم و با تغییر <bdi dir="ltr">τ</bdi> از ۰ تا ۹، هر بار یکی از این ده نمونه را در خروجی فیلتر منطبق انتخاب کردیم. برای مقایسه به پراکندگی داخل هر خوشه و فاصلهٔ نمونه‌ها از مبدأ نگاه کردیم.</p>
+<figure><a href="part1/image(20261222-153532).webp" target="_blank" rel="noopener"><img alt="صورت‌فلکی BPSK در شاخص ۹" width="1280" height="249" src="part1/image(20261222-153532).webp"></a><figcaption><strong>شکل ۲ ـ </strong>در <bdi dir="ltr">τ = 9</bdi> دو خوشه هنوز از هم جدا هستند، اما هر کدام به شکل یک پاره‌خط کوتاه دیده می‌شوند.</figcaption></figure>
+<figure><a href="part1/image(20261222-153540).webp" target="_blank" rel="noopener"><img alt="دو خوشهٔ فشرده در شاخص صفر" width="1280" height="229" src="part1/image(20261222-153540).webp"></a><figcaption><strong>شکل ۳ ـ </strong>در <bdi dir="ltr">τ = 0</bdi> نمونه‌ها تقریباً روی دو نقطه قرار گرفتند. شیب خط واصل دو نقطه به فاز کانال مربوط است و در مرحلهٔ بعد آن را جبران کردیم.</figcaption></figure>
+<figure><a href="part1/image(20261222-153707).webp" target="_blank" rel="noopener"><img alt="بیشترین پراکندگی نمونه‌ها در شاخص ۵" width="1280" height="237" src="part1/image(20261222-153707).webp"></a><figcaption><strong>شکل ۴ ـ </strong>در <bdi dir="ltr">τ = 5</bdi> سه ناحیه روی یک خط دیده می‌شود. بخشی از نمونه‌ها به مبدأ نزدیک شده‌اند و حاشیهٔ تصمیم کمتر شده است.</figcaption></figure>
+<p>در زمان مناسب، سهم پالس‌های مجاور در خروجی فیلتر منطبق تقریباً صفر است. با پنج نمونه جابه‌جایی، درست به اندازهٔ نصف دورهٔ نماد از آن زمان دور می‌شویم. اگر دو نماد مجاور هم‌علامت باشند، سهمشان جمع می‌شود و اگر مخالف باشند، تا حد زیادی همدیگر را خنثی می‌کنند. همین حالت دوم ناحیهٔ نزدیک مبدأ را در شکل ۴ به وجود می‌آورد. شاخص ۹ هم فقط یک نمونه با شاخص صفرِ دورهٔ بعد فاصله دارد و به همین دلیل از شاخص ۵ بهتر است.</p></section>
+<section class="report-section" id="phase"><h2>تنظیم فاز و بررسی هیستوگرام متغیر تصمیم</h2>
+<p>زمان نمونه‌برداری را روی <bdi dir="ltr">τ = 0</bdi> گذاشتیم و فاز گیرنده را تغییر دادیم تا دو نقطه روی محور حقیقی قرار بگیرند. در هر دو تنظیم، هیستوگرام قسمت حقیقی نمونه‌ها دو قله نزدیک <bdi dir="ltr">−1</bdi> و <bdi dir="ltr">+1</bdi> داشت و آستانهٔ تصمیم صفر بود.</p>
+<figure><a href="part1/image(20261222-153718).webp" target="_blank" rel="noopener"><img alt="هیستوگرام، صورت‌فلکی و عدد صفر آزمونگر در فاز مثبت ۸۰ درجه" width="1280" height="511" src="part1/image(20261222-153718).webp"></a><figcaption><strong>شکل ۵ ـ </strong>با <bdi dir="ltr">phase = +80°</bdi> مؤلفهٔ موهومی تقریباً صفر شد و آزمونگر <bdi dir="ltr">0.000000</bdi> را نشان داد.</figcaption></figure>
+<figure><a href="part1/image(20261222-153818).webp" target="_blank" rel="noopener"><img alt="هیستوگرام، صورت‌فلکی و عدد یک آزمونگر در فاز منفی ۱۰۰ درجه" width="1280" height="510" src="part1/image(20261222-153818).webp"></a><figcaption><strong>شکل ۶ ـ </strong>با <bdi dir="ltr">phase = −100°</bdi> محل قله‌ها عوض نشد، ولی عدد آزمونگر به <bdi dir="ltr">1.000000</bdi> رسید.</figcaption></figure>
+<p>گیرنده نمونه را به اندازهٔ فاز تنظیم‌شده در جهت عکس می‌چرخاند. در حالت اول فاز باقی‌مانده صفر و در حالت دوم <bdi dir="ltr">80° − (−100°) = 180°</bdi> است. چرخش ۱۸۰ درجه‌ای هر نمونه را در <bdi dir="ltr">−1</bdi> ضرب می‌کند. بنابراین دو نقطه جایشان را با هم عوض می‌کنند و با کدگذاری تفاضلی خاموش، تصمیم هر بیت وارونه می‌شود. در هیستوگرام معلوم نیست هر قله متعلق به کدام بیت ارسالی بوده است. برای تشخیص فاز درست از عدد آزمونگر بعد از <bdi dir="ltr">Descrambler</bdi> استفاده کردیم.</p>
+</section>
+<section class="report-section" id="results"><h2>جدول تنظیم دستی گیرندهٔ <bdi dir="ltr">BPSK</bdi></h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">کمیت</th><th scope="col">نتیجه</th></tr></thead><tbody>
+<tr><th scope="row">سطح گیرنده بدون نویز</th><td><bdi dir="ltr">−6.052765 dBFS</bdi></td></tr>
+<tr><th scope="row">بهرهٔ گیرنده <bdi dir="ltr">rx_gain</bdi></th><td>در فلوگراف شبیه‌سازی، بلوک گیرندهٔ سخت‌افزاری و تنظیم <bdi dir="ltr">rx_gain</bdi> نداریم.</td></tr>
+<tr><th scope="row">بهترین زمان نمونه‌برداری</th><td><bdi dir="ltr">τ = 0</bdi>، دو خوشهٔ فشرده</td></tr>
+<tr><th scope="row">بدترین زمان نمونه‌برداری</th><td><bdi dir="ltr">τ = 5</bdi>، سه ناحیهٔ کشیده با نمونه‌هایی نزدیک مبدأ</td></tr>
+<tr><th scope="row">فاز هم‌تراز اول و عدد آزمونگر</th><td><bdi dir="ltr">+80° → 0.000000</bdi></td></tr>
+<tr><th scope="row">فاز هم‌تراز دوم و عدد آزمونگر</th><td><bdi dir="ltr">−100° → 1.000000</bdi></td></tr>
+<tr><th scope="row">نام و مدت ضبط</th><td><bdi dir="ltr">bakh1.cf32</bdi>، دو ثانیه</td></tr>
+</tbody></table></div></section>
+<section class="report-section" id="recording"><h2>بررسی زمان نمونه‌برداری با دادهٔ ضبط‌شده</h2>
+<p>فایل <bdi dir="ltr">bakh1.cf32</bdi> شامل ۲٬۰۰۰٬۰۰۰ نمونهٔ مختلط با قالب <bdi dir="ltr">complex64</bdi> است. با نرخ یک میلیون نمونه در ثانیه، مدت ضبط دقیقاً دو ثانیه می‌شود. از میانگین مجذور اندازهٔ نمونه‌ها، سطح سیگنال را به دست آوردیم.</p>
+<p dir="ltr" class="equation">10 log₁₀(mean(|x|²)) = −6.05224 dBFS</p>
+<p>این مقدار با عدد نمایشگر حدود <bdi dir="ltr">0.00052 dB</bdi> اختلاف دارد. در فایل، میانگین کل دو ثانیه را حساب کردیم، در حالی که نمایشگر مقدار هموارشدهٔ سطح سیگنال را در لحظهٔ ثبت تصویر نشان می‌دهد.</p>
+<p>برای بررسی عددی شکل‌ها، زاویهٔ محور دو خوشه را از نصف فاز میانگین <bdi dir="ltr">x²</bdi> به دست آوردیم. با مجذور گرفتن، علامت نمادهای <bdi dir="ltr">BPSK</bdi> حذف می‌شود. زاویهٔ به‌دست‌آمده ۸۰ درجه بود که تا مضرب‌های ۱۸۰ درجه مشخص است. پس از جبران فاز، فیلتر منطبق <bdi dir="ltr">RRC</bdi> را با <bdi dir="ltr">α = 0.35</bdi> و ۱۱۱ ضریب اعمال کردیم و خروجی را به ده دسته بر اساس زمان نمونه‌برداری تقسیم کردیم.</p>
+<p>برای همهٔ دسته‌ها یک مقیاس مشترک به کار بردیم تا میانگین قدرمطلق نمونه‌ها در بهترین زمان برابر یک شود. اگر <bdi dir="ltr">z</bdi> قسمت حقیقی نمونهٔ نرمال‌شده باشد، فاصله‌اش از نزدیک‌ترین نقطهٔ ایده‌آل برابر <bdi dir="ltr">||z| − 1|</bdi> است. برای هر دسته ریشهٔ میانگین مربعات این فاصله را به درصد حساب کردیم.</p>
+<figure><a href="part1/timing.png" target="_blank" rel="noopener"><img alt="فاصلهٔ RMS نمونه‌ها از نزدیک‌ترین نماد ایده‌آل در هر ده زمان نمونه‌برداری" width="1280" height="496" src="part1/timing.png"></a><figcaption><strong>شکل ۷ ـ </strong>نتیجهٔ تحلیل ضبط برای <bdi dir="ltr">τ = 0</bdi> برابر ۰٫۴۹٪، برای <bdi dir="ltr">τ = 9</bdi> برابر ۱۳٫۵۴٪ و برای <bdi dir="ltr">τ = 5</bdi> برابر ۶۲٫۶۳٪ شد. این درصد میزان پراکندگی حول دو نقطه را نشان می‌دهد و با نرخ خطای بیت تفاوت دارد.</figcaption></figure>
+<p><a download href="part1/analyze_bpsk.py">دانلود کد پایتون محاسبهٔ توان و رسم نمودار</a></p></section>
+<section class="report-section" id="q1"><h2>پرسش ۱ ـ پایداری زمان و فاز</h2>
+<p class="question">چرا در این چیدمان مقدارهای <bdi dir="ltr">tau</bdi> و <bdi dir="ltr">phase</bdi> پس از یک بار تنظیم ثابت می‌مانند؟ با دو دستگاه جدا هر یک از این دو چگونه تغییر می‌کرد؟</p>
+<p>در فلوگراف ما تأخیر کانال ۲۰ نمونه و فاز آن ۸۰ درجه است. هر دو ثابت‌اند و فرستنده و گیرنده نرخ نمونه‌برداری یکسانی دارند. در پیوند کابلی با یک دستگاه هم مرجع ساعت مشترک است و در یک اجرای پیوسته، اختلاف فرکانس و لغزش زمانی قابل توجهی نداریم.</p>
+<p>با دو دستگاه مستقل، اختلاف فرکانس حامل‌ها باعث می‌شود فاز نسبی با زمان تغییر کند و صورت‌فلکی بچرخد. برای اختلاف فرکانس ثابت <bdi dir="ltr">Δf</bdi> فاز نسبی بر حسب رادیان برابر <bdi dir="ltr">φ(t) = φ₀ + 2πΔf t</bdi> است. اختلاف ساعت نمونه‌برداری هم به‌تدریج محل نمونه را در دورهٔ نماد جابه‌جا می‌کند. در نتیجه باید فاز حامل و زمان‌بندی نماد را در طول دریافت دنبال کنیم.</p></section>
+<section class="report-section" id="q2"><h2>پرسش ۲ ـ دقت تنظیم لحظهٔ نمونه‌برداری</h2>
+<p class="question">دقت تنظیم لحظهٔ نمونه‌برداری با <bdi dir="ltr">tau</bdi> چند درصد دورهٔ نماد است؟ برای دقت بهتر چه راه‌هایی هست؟</p>
+<p>با <bdi dir="ltr">sps = 10</bdi> فاصلهٔ دو نمونهٔ متوالی یک میکروثانیه و دورهٔ هر نماد ده میکروثانیه است. پس هر یک واحد تغییر <bdi dir="ltr">τ</bdi>، زمان نمونه‌برداری را به اندازهٔ <strong>۱۰ درصد دورهٔ نماد</strong> جابه‌جا می‌کند. اگر نزدیک‌ترین نمونه به زمان مطلوب را انتخاب کنیم، حداکثر خطای ناشی از گام تنظیم، نصف این مقدار یعنی ۵ درصد دورهٔ نماد است.</p>
+<p>برای تنظیم دقیق‌تر می‌توانیم با ثابت نگه داشتن نرخ نماد، نرخ نمونه‌برداری را بیشتر کنیم. مثلاً با ۲۰ نمونه در هر نماد، گام تنظیم به ۵ درصد می‌رسد. راه دیگر استفاده از فیلتر تأخیر کسری است تا مقدار سیگنال را بین دو نمونه درون‌یابی کنیم. اگر زمان مناسب در طول دریافت تغییر کند، حلقهٔ بازیابی زمان‌بندی مثل <bdi dir="ltr">Symbol Sync</bdi> می‌تواند آن را دنبال کند.</p>
+</section></article></div>
+<footer class="site-footer"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="#top">بازگشت به بالا ↑</a></footer>
+</div></main></div></body></html>
