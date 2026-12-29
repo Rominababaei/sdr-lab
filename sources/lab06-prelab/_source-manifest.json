@@ -1,0 +1,30 @@
+{
+  "id": "lab06-prelab",
+  "origin": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/",
+  "files": [
+    {
+      "path": "index.html",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/index.html",
+      "bytes": 135746,
+      "sha256": "3eca15ffa0b8f37bb556eadefc6645c1b233badff8eea08e0b1016d73f86f25d"
+    },
+    {
+      "path": "pwm.svg",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/pwm.svg",
+      "bytes": 5644,
+      "sha256": "e058453d1b8a341bb1840566d9c34a2d28dcc6c352bfb4d650ceb8a671022eb9"
+    },
+    {
+      "path": "sqnr.svg",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/sqnr.svg",
+      "bytes": 3028,
+      "sha256": "3d26fc771b5c4423e2edbb841b567259c0a8558b6a0917a73d81cff215786d1d"
+    },
+    {
+      "path": "styles.css",
+      "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/styles.css",
+      "bytes": 2881,
+      "sha256": "d38ff507323cc5dee3c6ed9102b5266c9bb7b45f2f445f0a643e7b92b92131ea"
+    }
+  ]
+}

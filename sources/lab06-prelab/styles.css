@@ -1,0 +1,54 @@
+/* Keep the pre-lab layout, palette and typography. Only the numeric tables
+   and the printed derivations need lab-specific sizing. */
+#task-1 h2 { margin-bottom: 0; }
+#task-2 .table-scroll { margin: 1em auto 1.35em; }
+#task-2 table { table-layout: auto; }
+#task-2 tr > :first-child { width: auto; text-align: center; }
+#task-2 table th { text-wrap: balance; }
+#task-2 td, #task-2 tbody th { white-space: nowrap; }
+#task-2 .labels tbody th { text-align: start; white-space: normal; }
+#task-2 .table-scroll:focus-visible { outline-offset: 2px; }
+#task-2 .equation math { margin-inline: auto; }
+#task-2 .steps math + math { margin-block-start: .7em; }
+#task-2 .report-closing p { margin: 0; }
+#task-2 figure { max-width: 754px; margin-inline: auto; }
+#task-2 .figure-media img { height: auto; }
+#task-2 .figure-media { display: block; }
+#task-2 .result { font-weight: 500; }
+@media screen and (max-width: 680px) {
+  #task-2 td, #task-2 th { padding: .5em .4em; font-size: .86rem!important; }
+  #task-2 .equation { font-size: 1rem; }
+  #task-2 .equation.long { font-size: clamp(.8rem,3.8vw,1rem); }
+  #task-2 .question-text { text-align: start; }
+}
+@media screen and (max-width: 430px) {
+  #task-2 table :is(th,td) { padding-inline: .19em; }
+  #task-2 .table-scroll thead th { font-size: .79rem!important; }
+}
+@media screen and (max-width: 355px) {
+  #task-2 .equation:not(.long) { font-size: .9rem; }
+  #task-2 table :is(th,td) { font-size: .77rem!important; padding-inline: .13em; }
+  #task-2 .table-scroll thead th { font-size: .74rem!important; }
+}
+@media print {
+  #task-2 > section + section { break-before: auto; margin-block-start: 5mm; }
+  #task-2 p:has(+ .table-scroll), #task-2 h3 { break-after: avoid; }
+  #task-2 .equation, #task-2 figure, #task-2 .question-text { break-inside: avoid; }
+  html:root { font-size: 10pt; }
+  body[data-report] .original-report #task-2 :is(p,th,td) { font-size: 10pt!important; line-height: 1.55!important; }
+  body[data-report] .original-report #task-2 :is(h2,h3) { display: block; }
+  body[data-report] .original-report #task-2 h3 { font-size: 13pt!important; margin: 1mm 0; }
+  #task-2 .equation { font-size: 11pt; }
+  #task-2 .steps math + math { margin-top: .3em; }
+  #task-2 .report-closing { border-inline-start: 2pt solid var(--hub-teal); }
+  #task-2 .table-scroll { margin: 1.5mm auto; }
+  #task-2 .figure-media img { max-height: 63mm; object-fit: contain; }
+  #task-2 .figure-open { display: none; }
+  .report-sheets > [data-task="1"]:has(#task-1 > h2:only-child) { display: none; }
+  .report-sheets > [data-task="2"] { break-before: auto!important; }
+  #task-2-q2 .equation.steps { display: block; }
+  #task-2-q2 .equation.steps math { margin-inline: auto; }
+  #task-2-q2 .equation.steps::after { content: none; }
+  #task-2-q2 .equation.steps math + math { margin-top: .35em; }
+  #task-2 h4, #task-2 h5 { break-after: avoid; }
+}

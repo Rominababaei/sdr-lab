@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="754" height="378" viewBox="0 0 754 378" role="img" aria-labelledby="title">
+<title id="title">SQNR for a full-scale sinusoid at 4, 6, 8 and 12 bits</title>
+<style>text{font-family:Arial,sans-serif;font-size:19px;fill:#53697b;font-variant-numeric:tabular-nums}.axis{font-weight:bold;fill:#172f45}.value{font-size:20px;fill:#05696d;font-weight:bold}.grid{stroke:#dce5eb;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="axis" x="90" y="29">SQNR (dB)</text>
+<text class="axis" x="399.0" y="362" text-anchor="middle">Bits per sample (n)</text>
+<path class="grid" d="M80 302.00H718"/>
+<text x="67" y="308.00" text-anchor="end">0</text>
+<path class="grid" d="M80 240.25H718"/>
+<text x="67" y="246.25" text-anchor="end">20</text>
+<path class="grid" d="M80 178.50H718"/>
+<text x="67" y="184.50" text-anchor="end">40</text>
+<path class="grid" d="M80 116.75H718"/>
+<text x="67" y="122.75" text-anchor="end">60</text>
+<path class="grid" d="M80 55.00H718"/>
+<text x="67" y="61.00" text-anchor="end">80</text>
+<path class="grid" d="M90.00 55V302"/>
+<text x="90.00" y="328" text-anchor="middle">4</text>
+<path class="grid" d="M167.25 55V302"/>
+<text x="167.25" y="328" text-anchor="middle">5</text>
+<path class="grid" d="M244.50 55V302"/>
+<text x="244.50" y="328" text-anchor="middle">6</text>
+<path class="grid" d="M321.75 55V302"/>
+<text x="321.75" y="328" text-anchor="middle">7</text>
+<path class="grid" d="M399.00 55V302"/>
+<text x="399.00" y="328" text-anchor="middle">8</text>
+<path class="grid" d="M476.25 55V302"/>
+<text x="476.25" y="328" text-anchor="middle">9</text>
+<path class="grid" d="M553.50 55V302"/>
+<text x="553.50" y="328" text-anchor="middle">10</text>
+<path class="grid" d="M630.75 55V302"/>
+<text x="630.75" y="328" text-anchor="middle">11</text>
+<path class="grid" d="M708.00 55V302"/>
+<text x="708.00" y="328" text-anchor="middle">12</text>
+<path d="M80 55V302H718" fill="none" stroke="#7993a6" stroke-width="1.5"/>
+<polyline points="90.00,222.22 244.50,185.05 399.00,147.87 708.00,73.52" fill="none" stroke="#087e83" stroke-width="4"/>
+<circle cx="90.0" cy="222.219" r="6" stroke="white" stroke-width="1.5" fill="#087e83"><title>4 — 25.840000</title></circle>
+<text x="104.0" y="206.22" class="value" style="fill:#087e83" text-anchor="middle">25.84</text>
+<circle cx="244.5" cy="185.046" r="6" stroke="white" stroke-width="1.5" fill="#087e83"><title>6 — 37.880000</title></circle>
+<text x="244.5" y="169.05" class="value" style="fill:#087e83" text-anchor="middle">37.88</text>
+<circle cx="399.0" cy="147.872" r="6" stroke="white" stroke-width="1.5" fill="#087e83"><title>8 — 49.920000</title></circle>
+<text x="399.0" y="131.87" class="value" style="fill:#087e83" text-anchor="middle">49.92</text>
+<circle cx="708.0" cy="73.525" r="6" stroke="white" stroke-width="1.5" fill="#087e83"><title>12 — 74.000000</title></circle>
+<text x="696.0" y="57.53" class="value" style="fill:#087e83" text-anchor="middle">74.00</text>
+</svg>

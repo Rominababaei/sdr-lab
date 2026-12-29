@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="754" height="378" viewBox="0 0 754 378" role="img" aria-labelledby="title">
+<title id="title">PWM, M = 0.5, message 1 kHz, carrier 10 kHz</title>
+<style>text{font-family:Arial,sans-serif;font-size:19px;fill:#53697b;font-variant-numeric:tabular-nums}.axis{font-weight:bold;fill:#172f45}.value{font-size:20px;fill:#05696d;font-weight:bold}.grid{stroke:#dce5eb;stroke-width:1}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="axis" x="151" y="29">Amplitude</text>
+<text class="axis" x="399.0" y="362" text-anchor="middle">Frequency (kHz)</text>
+<path class="grid" d="M80 302.00H718"/>
+<text x="67" y="308.00" text-anchor="end">0</text>
+<path class="grid" d="M80 252.60H718"/>
+<text x="67" y="258.60" text-anchor="end">0.1</text>
+<path class="grid" d="M80 203.20H718"/>
+<text x="67" y="209.20" text-anchor="end">0.2</text>
+<path class="grid" d="M80 153.80H718"/>
+<text x="67" y="159.80" text-anchor="end">0.3</text>
+<path class="grid" d="M80 104.40H718"/>
+<text x="67" y="110.40" text-anchor="end">0.4</text>
+<path class="grid" d="M80 55.00H718"/>
+<text x="67" y="61.00" text-anchor="end">0.5</text>
+<path class="grid" d="M90.00 55V302"/>
+<text x="90.00" y="328" text-anchor="middle">0</text>
+<path class="grid" d="M141.50 55V302"/>
+<text x="141.50" y="328" text-anchor="middle">1</text>
+<path class="grid" d="M193.00 55V302"/>
+<text x="193.00" y="328" text-anchor="middle">2</text>
+<path class="grid" d="M244.50 55V302"/>
+<text x="244.50" y="328" text-anchor="middle">3</text>
+<path class="grid" d="M296.00 55V302"/>
+<text x="296.00" y="328" text-anchor="middle">4</text>
+<path class="grid" d="M347.50 55V302"/>
+<text x="347.50" y="328" text-anchor="middle">5</text>
+<path class="grid" d="M399.00 55V302"/>
+<text x="399.00" y="328" text-anchor="middle">6</text>
+<path class="grid" d="M450.50 55V302"/>
+<text x="450.50" y="328" text-anchor="middle">7</text>
+<path class="grid" d="M502.00 55V302"/>
+<text x="502.00" y="328" text-anchor="middle">8</text>
+<path class="grid" d="M553.50 55V302"/>
+<text x="553.50" y="328" text-anchor="middle">9</text>
+<path class="grid" d="M605.00 55V302"/>
+<text x="605.00" y="328" text-anchor="middle">10</text>
+<path class="grid" d="M656.50 55V302"/>
+<text x="656.50" y="328" text-anchor="middle">11</text>
+<path class="grid" d="M708.00 55V302"/>
+<text x="708.00" y="328" text-anchor="middle">12</text>
+<path d="M80 55V302H718" fill="none" stroke="#7993a6" stroke-width="1.5"/>
+<path d="M90.0 302V55.0" stroke="#7793a9" stroke-width="4"/>
+<circle cx="90.0" cy="55.0" r="4.5" stroke="white" stroke-width="1.5" fill="#7793a9"><title>0 — 0.500000</title></circle>
+<text x="90.0" y="39.00" class="value" style="fill:#7793a9" text-anchor="middle">0.500</text>
+<path d="M141.5 302V178.5" stroke="#087e83" stroke-width="4"/>
+<circle cx="141.5" cy="178.5" r="4.5" stroke="white" stroke-width="1.5" fill="#087e83"><title>1 — 0.250000</title></circle>
+<text x="141.5" y="162.50" class="value" style="fill:#087e83" text-anchor="middle">0.250</text>
+<path d="M193.0 302V301.999" stroke="#213e59" stroke-width="4"/>
+<circle cx="193.0" cy="301.999" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>2 — 0.000001</title></circle>
+<path d="M244.5 302V301.995" stroke="#213e59" stroke-width="4"/>
+<circle cx="244.5" cy="301.995" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>3 — 0.000011</title></circle>
+<path d="M296.0 302V301.953" stroke="#213e59" stroke-width="4"/>
+<circle cx="296.0" cy="301.953" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>4 — 0.000095</title></circle>
+<path d="M347.5 302V301.647" stroke="#213e59" stroke-width="4"/>
+<circle cx="347.5" cy="301.647" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>5 — 0.000715</title></circle>
+<path d="M399.0 302V299.799" stroke="#213e59" stroke-width="4"/>
+<circle cx="399.0" cy="299.799" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>6 — 0.004455</title></circle>
+<path d="M450.5 302V291.144" stroke="#213e59" stroke-width="4"/>
+<circle cx="450.5" cy="291.144" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>7 — 0.021975</title></circle>
+<path d="M502.0 302V262.736" stroke="#213e59" stroke-width="4"/>
+<circle cx="502.0" cy="262.736" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>8 — 0.079482</title></circle>
+<text x="495.0" y="247.74" class="value" style="fill:#213e59" text-anchor="middle">0.079</text>
+<path d="M553.5 302V212.87" stroke="#213e59" stroke-width="4"/>
+<circle cx="553.5" cy="212.87" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>9 — 0.180426</title></circle>
+<text x="546.5" y="195.87" class="value" style="fill:#213e59" text-anchor="middle">0.180</text>
+<path d="M605.0 302V70.535" stroke="#213e59" stroke-width="4"/>
+<circle cx="605.0" cy="70.535" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>10 — 0.468553</title></circle>
+<text x="605.0" y="54.53" class="value" style="fill:#213e59" text-anchor="middle">0.469</text>
+<path d="M656.5 302V212.87" stroke="#213e59" stroke-width="4"/>
+<circle cx="656.5" cy="212.87" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>11 — 0.180426</title></circle>
+<text x="663.5" y="195.87" class="value" style="fill:#213e59" text-anchor="middle">0.180</text>
+<path d="M708.0 302V262.736" stroke="#213e59" stroke-width="4"/>
+<circle cx="708.0" cy="262.736" r="4.5" stroke="white" stroke-width="1.5" fill="#213e59"><title>12 — 0.079482</title></circle>
+<text x="715.0" y="247.74" class="value" style="fill:#213e59" text-anchor="middle">0.079</text>
+</svg>
