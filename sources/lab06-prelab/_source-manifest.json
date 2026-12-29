@@ -5,8 +5,8 @@
     {
       "path": "index.html",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/index.html",
-      "bytes": 226998,
-      "sha256": "fc115836385da0f9869574acee31f9a37f22ee69de4b3a2ec1435a454074117e"
+      "bytes": 326626,
+      "sha256": "fd7343e437de8c6eb488247ce972043d962ddcfcd6b23be2df5f73ed8aee2065"
     },
     {
       "path": "pwm.svg",
@@ -23,8 +23,8 @@
     {
       "path": "styles.css",
       "url": "https://rominababaei.github.io/sdr-lab/reports/lab06-prelab/styles.css",
-      "bytes": 6238,
-      "sha256": "5ac6f8482f551f25c5da1bcf81ab2f7996011ef886e4a64625e2fd9e7ab6908d"
+      "bytes": 11659,
+      "sha256": "1276de045464db49ba43e31cbb66fec5a77d086bcc7d6fd11f83c5eb549c5de9"
     }
   ]
 }
