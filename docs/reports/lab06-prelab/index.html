@@ -11,7 +11,7 @@
 <link href="../../assets/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../lab02-prelab/styles.css" rel="stylesheet"/>
 <link href="../lab05-prelab/styles.css?v=a78c5de30936" rel="stylesheet"/>
-<link href="./styles.css?v=1276de045464" rel="stylesheet"/>
+<link href="./styles.css?v=7a4bd5574e29" rel="stylesheet"/>
 <script defer="" src="../lab05-prelab/report.js?v=51d2c50aaa9d"></script>
 <link href="../../assets/hub.css?v=59f1b6f947e7" rel="stylesheet"/><link href="../../assets/report-theme.css?v=49241e428514" rel="stylesheet"/><script defer="" src="../../assets/hub.js?v=12a6a1bb6f2c"></script></head>
 <body data-report="lab06-prelab" id="top"><header class="hub-header" data-hub-shell="">
@@ -67,6 +67,14 @@
 <h2><a href="#task-4">تکلیف ۴</a></h2>
 <a class="question-link" href="#prediction-caption">جدول پیش‌بینی</a>
 <a class="question-link" href="#prediction-details">توضیحات و محاسبات</a>
+</nav>
+<nav class="outline-card outline-card--pcm" aria-label="فهرست تکلیف ۵">
+<h2><a href="#task-5">تکلیف ۵</a></h2>
+<a class="question-link" href="#pcm5-2">کدگذاری و دیکدکردن</a>
+<a class="question-link" href="#pcm5-3">نمودار و SQNR</a>
+<a class="question-link" href="#pcm5-4">مقایسهٔ صوتی</a>
+<a class="question-link" href="#pcm5-5">خطای بیت</a>
+<a class="question-link" href="#pcm5-6">کد کامل</a>
 </nav>
 </aside>
 <article aria-label="متن پیش‌گزارش آزمایش ششم" class="report-sheets" id="report">
@@ -1056,7 +1064,500 @@
 </details>
 </section>
 </div>
-</article>
+<div class="report" data-task="5">
+<section aria-labelledby="heading-5" class="report-section" id="task-5">
+<header class="task-heading">
+<h2 id="heading-5">تکلیف ۵ ـ شبیه‌سازی آفلاین PCM (اختیاری)</h2>
+<button class="pdf-link" data-print-task="5" type="button">چاپ تکلیف ۵</button>
+</header>
+<section aria-labelledby="pcm5-title-1" class="task5-part" id="pcm5-1"><h3 class="task-title" id="pcm5-title-1">روش اجرا و مشخصات صدای ورودی</h3>
+<p>در این بخش، کوانتیزاساز یکنواخت و کدکننده و دیکدکنندهٔ <bdi dir="ltr">PCM</bdi> با پایتون (<bdi dir="ltr">NumPy</bdi> و <bdi dir="ltr">SciPy</bdi>) در <bdi dir="ltr">Jupyter Notebook</bdi> پیاده‌سازی شدند. ورودی، صدای گفتار ضبط‌شدهٔ خودمان است. فایل ضبط‌شده از <bdi dir="ltr">M4A</bdi> به <bdi dir="ltr">WAV</bdi> تک‌کاناله با نرخ نمونه‌برداری ثابت ۴۸ کیلوهرتز تبدیل شد؛ سپس نمونه‌ها بر بیشینهٔ قدرمطلقشان تقسیم شدند تا دامنهٔ قلهٔ سیگنال به یک برسد.</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">w</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow></mrow><mrow><munder><mo>max</mo><mi>j</mi></munder><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">w</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">[</mo><mi>j</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">|</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">x[i]=\frac{x_{\mathrm{raw}}[i]}{\max_j|x_{\mathrm{raw}}[j]|}</annotation></semantics></math></div>
+<div aria-label="مشخصات صدای ورودی" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="مشخصات صدای ورودی" class="values task5-table task5-input-table" dir="rtl"><thead><tr>
+<th scope="col">پارامتر</th>
+<th scope="col">مقدار</th>
+</tr></thead><tbody>
+<tr><th scope="row">نرخ نمونه‌برداری</th><td><bdi dir="ltr">48000 Hz</bdi></td></tr>
+<tr><th scope="row">تعداد نمونه‌های گفتار</th><td><bdi dir="ltr">533504</bdi></td></tr>
+<tr><th scope="row">مدت زمان</th><td><bdi dir="ltr">11.11467 s</bdi></td></tr>
+<tr><th scope="row">تعداد کانال</th><td>۱ (مونو)</td></tr>
+<tr><th scope="row">فرمت فایل ورودی</th><td><bdi dir="ltr">WAV, PCM 16-bit</bdi></td></tr>
+<tr><th scope="row">دامنهٔ قلهٔ نرمال‌شده</th><td><bdi dir="ltr">1</bdi></td></tr>
+<tr><th scope="row">دامنهٔ مؤثر (RMS)</th><td><bdi dir="ltr">0.09367991737</bdi></td></tr>
+<tr><th scope="row">توان متوسط سیگنال</th><td><bdi dir="ltr">0.008775926919</bdi></td></tr>
+</tbody></table></div>
+<p>مدت آزمایش از تعداد نمونه‌ها به دست می‌آید:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><msub><mi>f</mi><mi>s</mi></msub></mfrac><mo>=</mo><mfrac><mn>533504</mn><mn>48000</mn></mfrac><mo>≈</mo><mn>11.11467</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">T=\frac{N}{f_s}=\frac{533504}{48000}\approx11.11467\,\mathrm{s}</annotation></semantics></math></div>
+<p>جریان پردازش شامل نرمال‌سازی دامنه، کوانتیزاسیون، کدگذاری <bdi dir="ltr">Offset Binary</bdi>، (در بخش خطای بیت) تغییر بیت‌ها در کانال، دیکدکردن، بازسازی و محاسبهٔ خطا نسبت به سیگنال نرمال‌شدهٔ اولیه است. نرخ نمونه‌برداری در تمام مراحل ثابت است تا فقط اثر تعداد بیت و خطای کانال بررسی شود.</p>
+<p>فایل‌های قابل پخش با نرخ ۴۸ کیلوهرتز، قالب <bdi dir="ltr">WAV</bdi> شانزده‌بیتی و ضریب پخش مشترک ۰٫۸ ذخیره شده‌اند؛ هیچ نمونه‌ای جداگانه بلندتر یا نرمال نشده است. تعداد بیت مورد بررسی به تعداد سطوح سیگنال بازسازی‌شده اشاره دارد، نه قالب شانزده‌بیتی فایل خروجی. مقادیر <bdi dir="ltr">SQNR</bdi> و <bdi dir="ltr">SNR</bdi> قبل از این تبدیل نهایی و اعمال ضریب پخش، بر روی آرایه‌های اعشاری محاسبه شده‌اند.</p>
+<div class="task5-downloads"><a class="pdf-link task5-download" download="" href="pcm-task5/pcm_task5.py">دریافت کد کامل پایتون</a><a class="pdf-link task5-download" download="" href="pcm-task5/voice.wav">دریافت ورودی WAV برای بازتولید</a></div>
+</section>
+<section aria-labelledby="pcm5-title-2" class="task5-part" id="pcm5-2"><h3 class="task-title" id="pcm5-title-2">الف ـ پیاده‌سازی کوانتیزاساز، کدکننده و دیکدکننده</h3>
+<h4>کوانتیزاسیون یکنواخت</h4>
+<p>برای <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> بیت، تعداد سطوح قابل نمایش و گام کوانتیزاسیون در بازهٔ نرمال‌شدهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="true">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="true">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math> عبارت‌اند از:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mo>=</mo><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">L=2^n,\qquad \Delta=\frac{2}{L}=2^{1-n}</annotation></semantics></math></div>
+<p>با تعریف <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">s=2^{n-1}</annotation></semantics></math>، ابتدا حاصل ضرب هر نمونه در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> گرد می‌شود و کد حاصل در محدودهٔ صحیح مجاز محدود می‌گردد:</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mo>clip</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>round</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mi>x</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mi>−</mi><mi>s</mi><mo>,</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">q[i]=\operatorname{clip}(\operatorname{round}(sx[i]),-s,s-1)</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>q</mi></msub><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mfrac><mrow><mi>q</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow></mrow><mi>s</mi></mfrac></mrow><annotation encoding="application/x-tex">x_q[i]=\frac{q[i]}{s}</annotation></semantics></math></div>
+<p>بنابراین کلمهٔ عددی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> مقدار صحیح در بازهٔ <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="true">[</mo><mi>−</mi><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">]</mo></mrow><annotation encoding="application/x-tex">[-2^{n-1},2^{n-1}-1]</annotation></semantics></math> دارد. برای مثال، در ۸ بیت کدهای صحیح از −۱۲۸ تا ۱۲۷ و گام کوانتیزاسیون <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">1/128</annotation></semantics></math> است.</p>
+<h4>کدگذاری دودویی با افست و دیکدکردن</h4>
+<p>در <bdi dir="ltr">Encoder</bdi> با افزودن افست <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{n-1}</annotation></semantics></math>، کد علامت‌دار به عدد صحیح بدون علامت تبدیل می‌شود:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>q</mi><mo>+</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u=q+2^{n-1},\qquad 0\le u\le2^n-1</annotation></semantics></math></div>
+<p>سپس <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> در قالب <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> بیت، از پرارزش‌ترین بیت (<bdi dir="ltr">MSB</bdi>) به کم‌ارزش‌ترین بیت (<bdi dir="ltr">LSB</bdi>) نوشته می‌شود. در <bdi dir="ltr">Decoder</bdi> جریان بیت به کلمات <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> بیتی تقسیم می‌شود و مجموع وزن‌های دودویی، دوباره <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> را تولید می‌کند:</p>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>b</mi><mi>k</mi></msub><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">u=\sum_{k=0}^{n-1}b_k2^{n-1-k}</annotation></semantics></math></div>
+<div class="equation result" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>u</mi><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\hat q=u-2^{n-1}</annotation></semantics></math></div>
+<div class="equation" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>q</mi></msub><mo>=</mo><mfrac><mover><mi>q</mi><mo accent="true">̂</mo></mover><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">\hat x_q=\frac{\hat q}{2^{n-1}}</annotation></semantics></math></div>
+<p>توابع زیر بخش اصلی پیاده‌سازی در پایتون هستند:</p>
+<pre class="task5-codeblock" dir="ltr" tabindex="0"><code>def quantize(x, n):
+    scale = 2 ** (n - 1)
+    codes = np.clip(np.round(x * scale), -scale,
+                    scale - 1).astype(np.int64)
+    return codes, codes / scale
+
+
+def encode(codes, n):
+    u = codes + 2 ** (n - 1)
+    bits = ((u[:, None] &gt;&gt; np.arange(n - 1, -1, -1))
+            &amp; 1).astype(np.uint8)
+    return bits.ravel()
+
+
+# TODO 1: the inverse decoder.
+def decode(bits, n):
+    words = bits.reshape(-1, n)
+    weights = 2 ** np.arange(n - 1, -1, -1, dtype=np.int64)
+    u = words.astype(np.int64) @ weights
+    return u - 2 ** (n - 1)</code></pre>
+<h4>اثبات عددی وارون بودن <bdi dir="ltr">Encoder</bdi> و <bdi dir="ltr">Decoder</bdi></h4>
+<p>برای نمونه، در کوانتیزاسیون چهار بیتی، افست برابر ۸ و گسترهٔ کدهای صحیح از −۸ تا ۷ است. در جدول زیر، نمونه‌ای از کدگذاری و دیکدکردن نشان داده شده است.</p>
+<div aria-label="مثال عددی وارون بودن کدگذار و دیکدکننده" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="مثال عددی وارون بودن کدگذار و دیکدکننده" class="values task5-table task5-numeric" dir="rtl"><thead><tr>
+<th scope="col">کد ورودی</th>
+<th scope="col">افست‌دار</th>
+<th scope="col">کلمهٔ چهار‌بیتی</th>
+<th scope="col">کد دیکدشده</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">−8</bdi></th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0000</bdi></td><td><bdi dir="ltr">−8</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">−3</bdi></th><td><bdi dir="ltr">5</bdi></td><td><bdi dir="ltr">0101</bdi></td><td><bdi dir="ltr">−3</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">0</bdi></th><td><bdi dir="ltr">8</bdi></td><td><bdi dir="ltr">1000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">11</bdi></td><td><bdi dir="ltr">1011</bdi></td><td><bdi dir="ltr">3</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">7</bdi></th><td><bdi dir="ltr">15</bdi></td><td><bdi dir="ltr">1111</bdi></td><td><bdi dir="ltr">7</bdi></td></tr>
+</tbody></table></div>
+<p>اگر هیچ بیت اشتباهی در کانال وارد نشود، جمع وزن‌های دودویی در دیکدکننده عیناً عدد بدون علامت اولیه را بازمی‌گرداند؛ پس با کم کردن همان افست، کد اولیه به دست می‌آید:</p>
+<div class="equation result long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>decode</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>encode</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>q</mi><mo>,</mo><mi>n</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mi>n</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\operatorname{decode}(\operatorname{encode}(q,n),n)=q</annotation></semantics></math></div>
+<p>برای بررسی عددی این رابطه، به ازای هر تعداد بیت از ۲ تا ۱۶، همهٔ کدهای صحیح ممکن تولید، کدگذاری و سپس دیکد شدند. تعداد اختلاف‌ها با <bdi dir="ltr">count_nonzero</bdi> و برابری دقیق آرایه‌ها با <bdi dir="ltr">array_equal</bdi> بررسی شد.</p>
+<pre class="task5-codeblock" dir="ltr" tabindex="0"><code>for n in range(2, 17):
+    all_codes = np.arange(-2 ** (n - 1), 2 ** (n - 1),
+                          dtype=np.int64)
+    test_codes = decode(encode(all_codes, n), n)
+    errors = np.count_nonzero(all_codes != test_codes)
+    print(f"n = {n:2d}, Test codes = {len(all_codes):5d}, Errors = {errors}")
+    assert np.array_equal(all_codes, test_codes)</code></pre>
+<div aria-label="نتیجهٔ آزمون عددی برای تمام تعداد بیت‌ها" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="نتیجهٔ آزمون عددی برای تمام تعداد بیت‌ها" class="values task5-table task5-numeric" dir="rtl"><thead><tr>
+<th scope="col">تعداد بیت</th>
+<th scope="col">تمام کدهای ممکن</th>
+<th scope="col">خطاهای آزمون کدها</th>
+<th scope="col">خطای دیکد نمونه‌های صدا</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">2</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">8</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">16</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">5</bdi></th><td><bdi dir="ltr">32</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">6</bdi></th><td><bdi dir="ltr">64</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">7</bdi></th><td><bdi dir="ltr">128</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">8</bdi></th><td><bdi dir="ltr">256</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">9</bdi></th><td><bdi dir="ltr">512</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10</bdi></th><td><bdi dir="ltr">1024</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">11</bdi></th><td><bdi dir="ltr">2048</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">12</bdi></th><td><bdi dir="ltr">4096</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">13</bdi></th><td><bdi dir="ltr">8192</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">14</bdi></th><td><bdi dir="ltr">16384</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">15</bdi></th><td><bdi dir="ltr">32768</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">16</bdi></th><td><bdi dir="ltr">65536</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td></tr>
+</tbody></table></div>
+<p>تعداد کل کدهای صحیح متمایز در آزمون‌های فوق و تعداد کدهای نمونهٔ صدای بررسی‌شده در مرحلهٔ محاسبهٔ <bdi dir="ltr">SQNR</bdi>:</p>
+<div class="equation steps" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><mn>16</mn></munderover><msup><mn>2</mn><mi>n</mi></msup><mo>=</mo><mn>131068</mn></mrow><annotation encoding="application/x-tex">\sum_{n=2}^{16}2^n=131068</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><mn>533504</mn><mo>=</mo><mn>8002560</mn></mrow><annotation encoding="application/x-tex">15\times533504=8002560</annotation></semantics></math></div>
+<p>در هر دو آزمون، تعداد اختلاف کدها صفر بود. بنابراین توابع کدگذار و دیکدکننده بدون خطای کانال دقیقاً وارون یکدیگر هستند. این نتیجه به معنای حذف نویز کوانتیزاسیون نیست؛ زیرا سیگنال بازسازی‌شده برابر کد کوانتیزه‌شده است و نه لزوماً ورودی پیوستهٔ اولیه.</p>
+</section>
+<section aria-labelledby="pcm5-title-3" class="task5-part" id="pcm5-3"><h3 class="task-title" id="pcm5-title-3">ب ـ نمودار <bdi dir="ltr">SQNR</bdi> واقعی صدا و مقایسه با رابطهٔ نظری</h3>
+<h4>روش محاسبه</h4>
+<p>پس از کوانتیزاسیون و بازسازی بدون خطای بیت، توان سیگنال ورودی و میانگین مربع خطای کوانتیزاسیون از روی تمام نمونه‌های صدای ضبط‌شده محاسبه می‌شوند:</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>x</mi><msup><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_x=\frac{1}{N}\sum_{i=0}^{N-1}x[i]^2</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>q</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>x</mi><mi>q</mi></msub><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_q=\frac{1}{N}\sum_{i=0}^{N-1}(x_q[i]-x[i])^2</annotation></semantics></math></div>
+<div class="equation result long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">[</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mspace width="-0.167em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><msub><mi>P</mi><mi>x</mi></msub><msub><mi>P</mi><mi>q</mi></msub></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}_{\mathrm{meas}}[\mathrm{dB}]=10\log_{10}\!\left(\frac{P_x}{P_q}\right)</annotation></semantics></math></div>
+<p>این محاسبه برای تمام تعداد بیت‌های ۲ تا ۱۶ انجام شده است. خط مرجع مطابق دستور کار برای یک تن سینوسی با دامنهٔ کامل چنین است:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">[</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mn>6.02</mn><mi>n</mi><mo>+</mo><mn>1.76</mn></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}_{\mathrm{sine}}[\mathrm{dB}]=6.02n+1.76</annotation></semantics></math></div>
+<figure class="task5-figure">
+<a class="figure-media" href="pcm-task5/sqnr_vs_bits.webp" rel="noopener" target="_blank"><img alt="نمودار واقعی SQNR گفتار از ۲ تا ۱۶ بیت؛ آبی مقادیر اندازه‌گیری‌شده، نارنجی خط نظری سینوسی و سبز تقریب اصلاح‌شده با توان گفتار." height="1228" loading="lazy" src="pcm-task5/sqnr_vs_bits.webp" width="2048"/></a>
+<figcaption><strong>نمودار SQNR بر حسب تعداد بیت.</strong> خروجی واقعی Jupyter Notebook: منحنی آبی دادهٔ اندازه‌گیری‌شدهٔ گفتار، خط نارنجی رابطهٔ نظری سینوسی دامنهٔ کامل و خط سبز تقریب اصلاح‌شده براساس توان گفتار است.</figcaption>
+</figure>
+<h4>جدول عددی نتایج واقعی</h4>
+<p>جدول زیر از فایل خروجی <bdi dir="ltr">sqnr_results.csv</bdi> در اجرای <bdi dir="ltr">Jupyter Notebook</bdi> استخراج شده است. اختلاف برابر مقدار اندازه‌گیری‌شده منهای مقدار نظری سینوسی است. مقادیر دسی‌بل تا سه رقم اعشار گرد شده‌اند؛ داده‌های دقیق در فایل <bdi dir="ltr">CSV</bdi> قابل دریافت هستند.</p>
+<p class="task5-scroll-note">برای دیدن همهٔ ستون‌ها در نمایشگر کوچک، جدول را به‌صورت افقی پیمایش کنید.</p>
+<div aria-label="جدول کامل نسبت سیگنال به نویز کوانتیزاسیون" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="جدول کامل نسبت سیگنال به نویز کوانتیزاسیون" class="values task5-table task5-numeric task5-sqnr-table" dir="rtl"><thead><tr>
+<th scope="col">بیت</th>
+<th scope="col">سطوح</th>
+<th scope="col">واقعی (dB)</th>
+<th scope="col">سینوسی (dB)</th>
+<th scope="col">گفتار (dB)</th>
+<th scope="col">اختلاف (dB)</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">2</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">1.388</bdi></td><td><bdi dir="ltr">13.800</bdi></td><td><bdi dir="ltr">−3.757</bdi></td><td><bdi dir="ltr">−12.412</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">8</bdi></td><td><bdi dir="ltr">4.891</bdi></td><td><bdi dir="ltr">19.820</bdi></td><td><bdi dir="ltr">2.263</bdi></td><td><bdi dir="ltr">−14.929</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">16</bdi></td><td><bdi dir="ltr">9.938</bdi></td><td><bdi dir="ltr">25.840</bdi></td><td><bdi dir="ltr">8.283</bdi></td><td><bdi dir="ltr">−15.902</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">5</bdi></th><td><bdi dir="ltr">32</bdi></td><td><bdi dir="ltr">15.355</bdi></td><td><bdi dir="ltr">31.860</bdi></td><td><bdi dir="ltr">14.303</bdi></td><td><bdi dir="ltr">−16.505</bdi></td></tr>
+<tr class="selected-row"><th scope="row"><bdi dir="ltr">6</bdi></th><td><bdi dir="ltr">64</bdi></td><td><bdi dir="ltr">20.944</bdi></td><td><bdi dir="ltr">37.880</bdi></td><td><bdi dir="ltr">20.323</bdi></td><td><bdi dir="ltr">−16.936</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">7</bdi></th><td><bdi dir="ltr">128</bdi></td><td><bdi dir="ltr">26.749</bdi></td><td><bdi dir="ltr">43.900</bdi></td><td><bdi dir="ltr">26.343</bdi></td><td><bdi dir="ltr">−17.151</bdi></td></tr>
+<tr class="selected-row"><th scope="row"><bdi dir="ltr">8</bdi></th><td><bdi dir="ltr">256</bdi></td><td><bdi dir="ltr">32.610</bdi></td><td><bdi dir="ltr">49.920</bdi></td><td><bdi dir="ltr">32.363</bdi></td><td><bdi dir="ltr">−17.310</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">9</bdi></th><td><bdi dir="ltr">512</bdi></td><td><bdi dir="ltr">38.513</bdi></td><td><bdi dir="ltr">55.940</bdi></td><td><bdi dir="ltr">38.383</bdi></td><td><bdi dir="ltr">−17.427</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10</bdi></th><td><bdi dir="ltr">1024</bdi></td><td><bdi dir="ltr">44.455</bdi></td><td><bdi dir="ltr">61.960</bdi></td><td><bdi dir="ltr">44.403</bdi></td><td><bdi dir="ltr">−17.505</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">11</bdi></th><td><bdi dir="ltr">2048</bdi></td><td><bdi dir="ltr">50.461</bdi></td><td><bdi dir="ltr">67.980</bdi></td><td><bdi dir="ltr">50.423</bdi></td><td><bdi dir="ltr">−17.519</bdi></td></tr>
+<tr class="selected-row"><th scope="row"><bdi dir="ltr">12</bdi></th><td><bdi dir="ltr">4096</bdi></td><td><bdi dir="ltr">56.467</bdi></td><td><bdi dir="ltr">74.000</bdi></td><td><bdi dir="ltr">56.443</bdi></td><td><bdi dir="ltr">−17.533</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">13</bdi></th><td><bdi dir="ltr">8192</bdi></td><td><bdi dir="ltr">62.498</bdi></td><td><bdi dir="ltr">80.020</bdi></td><td><bdi dir="ltr">62.463</bdi></td><td><bdi dir="ltr">−17.522</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">14</bdi></th><td><bdi dir="ltr">16384</bdi></td><td><bdi dir="ltr">68.504</bdi></td><td><bdi dir="ltr">86.040</bdi></td><td><bdi dir="ltr">68.483</bdi></td><td><bdi dir="ltr">−17.536</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">15</bdi></th><td><bdi dir="ltr">32768</bdi></td><td><bdi dir="ltr">74.565</bdi></td><td><bdi dir="ltr">92.060</bdi></td><td><bdi dir="ltr">74.503</bdi></td><td><bdi dir="ltr">−17.495</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">16</bdi></th><td><bdi dir="ltr">65536</bdi></td><td><bdi dir="ltr">80.566</bdi></td><td><bdi dir="ltr">98.080</bdi></td><td><bdi dir="ltr">80.523</bdi></td><td><bdi dir="ltr">−17.514</bdi></td></tr>
+</tbody></table></div><div class="task5-downloads"><a class="pdf-link task5-download" download="" href="pcm-task5/sqnr_results.csv"><bdi dir="ltr">sqnr_results.csv</bdi></a></div>
+<h4>دلیل فاصلهٔ نمودار واقعی از نمودار نظری</h4>
+<p>در نمودار، <bdi dir="ltr">SQNR</bdi> واقعی گفتار برای تمام تعداد بیت‌ها کمتر از مرجع سینوسی است. دلیل اصلی آن تفاوت توان متوسط گفتار با توان یک سینوسی دامنهٔ کامل پس از نرمال‌سازی قله است. برای تن سینوسی دامنهٔ واحد، توان متوسط برابر <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> است؛ اما گفتار دارای مکث، بخش‌های کم‌دامنه و قله‌های نسبتاً کوتاه است.</p>
+<p>از خروجی اجرای برنامه، دامنهٔ مؤثر صدای نرمال‌شده و توان آن به دست آمده‌اند:</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow></msub><mo>=</mo><mn>0.09367991737</mn></mrow><annotation encoding="application/x-tex">x_{\mathrm{RMS}}=0.09367991737</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><mo>=</mo><msubsup><mi>x</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow><mn>2</mn></msubsup><mo>≈</mo><mn>0.008775926919</mn></mrow><annotation encoding="application/x-tex">P_x=x_{\mathrm{RMS}}^2\approx0.008775926919</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">P_{\mathrm{sine}}=0.5</annotation></semantics></math></div>
+<p>کاهش سطح توان گفتار نسبت به تن سینوسی دامنهٔ کامل:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mspace width="-0.167em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><msub><mi>P</mi><mi>x</mi></msub><mn>0.5</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">10\log_{10}\!\left(\frac{P_x}{0.5}\right)</annotation></semantics></math></div>
+<div class="equation result" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>−</mi><mn>17.55677</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\approx-17.55677\,\mathrm{dB}</annotation></semantics></math></div>
+<p>در مدل کوانتیزاسیون یکنواخت، اگر خطا از سیگنال مستقل و تقریباً یکنواخت باشد:</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>q</mi></msub><mo>≈</mo><mfrac><msup><mi>Δ</mi><mn>2</mn></msup><mn>12</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>Δ</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P_q\approx\frac{\Delta^2}{12},\quad\Delta=2^{1-n}</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>≈</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mspace width="-0.167em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><msub><mi>P</mi><mi>x</mi></msub><mrow><msup><mi>Δ</mi><mn>2</mn></msup><mi>/</mi><mn>12</mn></mrow></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}_{\mathrm{speech}}\approx10\log_{10}\!\left(\frac{P_x}{\Delta^2/12}\right)</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>≈</mo><mn>6.02</mn><mi>n</mi><mo>+</mo><mn>1.76</mn><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}_{\mathrm{speech}}\approx6.02n+1.76+C</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>P</mi><mi>x</mi></msub><mi>/</mi><mn>0.5</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=10\log_{10}(P_x/0.5)</annotation></semantics></math></div>
+<div class="equation result long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>≈</mo><mn>6.02</mn><mi>n</mi><mo>−</mo><mn>15.79677</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}_{\mathrm{speech}}\approx6.02n-15.79677\,\mathrm{dB}</annotation></semantics></math></div>
+<p>این رابطه همان خط سبز نقطه‌چین نمودار است. برای مثال در ۸ بیت، مدل اصلاح‌شده ۳۲٫۳۶۳ دسی‌بل و اندازه‌گیری ۳۲٫۶۱۰ دسی‌بل است (اختلاف حدود ۰٫۲۴۷ دسی‌بل). در ۱۶ بیت اندازه‌گیری ۸۰٫۵۶۶ و تقریب اصلاح‌شده ۸۰٫۵۲۳ دسی‌بل است (اختلاف حدود ۰٫۰۴۳ دسی‌بل).</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>80.56579</mn><mo>−</mo><mn>32.61015</mn></mrow><mrow><mn>16</mn><mo>−</mo><mn>8</mn></mrow></mfrac><mo>≈</mo><mn>5.99446</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow><annotation encoding="application/x-tex">\frac{80.56579-32.61015}{16-8}\approx5.99446\,\mathrm{dB/bit}</annotation></semantics></math></div>
+<p>پس در بازهٔ ۸ تا ۱۶ بیت، شیب تجربی تقریباً ۶ دسی‌بل به ازای هر بیت است و با پیش‌بینی نظری سازگاری دارد. در ۲ بیت مقدار اندازه‌گیری‌شده ۱٫۳۸۸ دسی‌بل است، در حالی که مدل اصلاح‌شده −۳٫۷۵۷ دسی‌بل پیش‌بینی می‌کند. در تعداد بیت‌های کم، گام بزرگ کوانتیزاسیون، تمرکز نمونه‌های گفتار نزدیک صفر و همبستگی خطا با سیگنال موجب نقض فرض نویز یکنواخت می‌شوند؛ به همین دلیل نمی‌توان اختلاف ثابت را برای تمام تعداد بیت‌ها تضمین کرد.</p>
+</section>
+<section aria-labelledby="pcm5-title-4" class="task5-part" id="pcm5-4"><h3 class="task-title" id="pcm5-title-4">ج ـ مقایسهٔ شنیداری تعداد بیت‌های مختلف</h3>
+<p>در این مرحله فایل‌های صوتی واقعی خروجی برنامه با تعداد بیت‌های ۱۲، ۸، ۶، ۴ و ۲ در کنار نمونهٔ مرجع قرار داده شده‌اند. ابتدا صدای مرجع را با حجم پخش کم گوش کنید؛ سپس با همان تنظیم حجم صدا، نمونه‌ها را مقایسه کنید.</p>
+<div class="task5-audio-grid"><div class="task5-audio-card">
+<h4>صدای مرجع</h4>
+<p>نسخهٔ نرمال‌شدهٔ ورودی پیش از کوانتیزاسیون آزمایشی.</p>
+<audio aria-label="صدای مرجع" controls="" preload="metadata" src="pcm-task5/voice_original.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_original.wav">دریافت <bdi dir="ltr">voice_original.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>کوانتیزاسیون ۱۲ بیتی</h4>
+<p><bdi dir="ltr">SQNR = 56.467 dB</bdi>؛ بازسازی عددی بسیار نزدیک به مرجع.</p>
+<audio aria-label="کوانتیزاسیون ۱۲ بیتی" controls="" preload="metadata" src="pcm-task5/voice_12.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_12.wav">دریافت <bdi dir="ltr">voice_12.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>کوانتیزاسیون ۸ بیتی</h4>
+<p><bdi dir="ltr">SQNR = 32.610 dB</bdi>؛ تفکیک بهتر سطوح نسبت به ۶ بیت.</p>
+<audio aria-label="کوانتیزاسیون ۸ بیتی" controls="" preload="metadata" src="pcm-task5/voice_8.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_8.wav">دریافت <bdi dir="ltr">voice_8.wav</bdi></a>
+</div><div class="task5-audio-card task5-audio-choice">
+<h4>کوانتیزاسیون ۶ بیتی</h4>
+<p><bdi dir="ltr">SQNR = 20.944 dB</bdi>؛ کیفیت شنیداری خوب و قابل قبول، کمترین مقدار انتخابی.</p>
+<audio aria-label="کوانتیزاسیون ۶ بیتی" controls="" preload="metadata" src="pcm-task5/voice_6.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_6.wav">دریافت <bdi dir="ltr">voice_6.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>کوانتیزاسیون ۴ بیتی</h4>
+<p><bdi dir="ltr">SQNR = 9.938 dB</bdi>؛ گفتار قابل فهم، اما کیفیت پایین.</p>
+<audio aria-label="کوانتیزاسیون ۴ بیتی" controls="" preload="metadata" src="pcm-task5/voice_4.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_4.wav">دریافت <bdi dir="ltr">voice_4.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>کوانتیزاسیون ۲ بیتی</h4>
+<p><bdi dir="ltr">SQNR = 1.388 dB</bdi>؛ گفتار در شنیدن قابل تشخیص نیست؛ اکثر نمونه‌ها صفرند.</p>
+<audio aria-label="کوانتیزاسیون ۲ بیتی" controls="" preload="metadata" src="pcm-task5/voice_2.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_2.wav">دریافت <bdi dir="ltr">voice_2.wav</bdi></a>
+</div></div>
+<h4>تحلیل شنیداری و کمی</h4>
+<p class="task5-scroll-note">برای دیدن همهٔ ستون‌ها در نمایشگر کوچک، جدول را به‌صورت افقی پیمایش کنید.</p>
+<div aria-label="مقایسهٔ کمی و شنیداری نمونه‌های صوتی" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="مقایسهٔ کمی و شنیداری نمونه‌های صوتی" class="values task5-table task5-quant-table" dir="rtl"><thead><tr>
+<th scope="col">بیت</th>
+<th scope="col">گام</th>
+<th scope="col">SQNR (dB)</th>
+<th scope="col">نمونه‌های صفر (%)</th>
+<th scope="col">ارزیابی</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">12</bdi></th><td><bdi dir="ltr">0.00048828125</bdi></td><td><bdi dir="ltr">56.467</bdi></td><td><bdi dir="ltr">2.52</bdi></td><td>نزدیک‌ترین به مرجع از نظر خطا</td></tr>
+<tr><th scope="row"><bdi dir="ltr">8</bdi></th><td><bdi dir="ltr">0.0078125</bdi></td><td><bdi dir="ltr">32.610</bdi></td><td><bdi dir="ltr">18.49</bdi></td><td>بازسازی دقیق‌تر از ۶ بیت</td></tr>
+<tr class="selected-row"><th scope="row"><bdi dir="ltr">6</bdi></th><td><bdi dir="ltr">0.03125</bdi></td><td><bdi dir="ltr">20.944</bdi></td><td><bdi dir="ltr">38.12</bdi></td><td>کیفیت خوب؛ قابل قبول</td></tr>
+<tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">0.125</bdi></td><td><bdi dir="ltr">9.938</bdi></td><td><bdi dir="ltr">68.52</bdi></td><td>قابل فهم؛ کیفیت بد</td></tr>
+<tr><th scope="row"><bdi dir="ltr">2</bdi></th><td><bdi dir="ltr">0.5</bdi></td><td><bdi dir="ltr">1.388</bdi></td><td><bdi dir="ltr">97.26</bdi></td><td>گفتار غیرقابل تشخیص</td></tr>
+</tbody></table></div>
+<p>گزارش شنیداری ما این است که در حالت ۲ بیت گفتار قابل شنیدن و تشخیص نیست؛ در ۴ بیت کلمات قابل فهم‌اند اما کیفیت بد است؛ از ۶ بیت به بعد کیفیت به‌صورت محسوسی بهتر و قابل قبول می‌شود. فایل دو‌بیتی لزوماً کاملاً ساکت نیست: بررسی خود نمونه‌های بازسازی‌شده نشان می‌دهد ۹۷٫۲۶ درصد نمونه‌ها دقیقاً صفر شده‌اند و تنها قله‌ها و ضربه‌های پراکنده باقی می‌مانند. علت آن است که در ۲ بیت، گام <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\Delta=0.5</annotation></semantics></math> و آستانهٔ گرد کردن به صفر حدود <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math> است، در حالی که دامنهٔ مؤثر گفتار فقط ۰٫۰۹۳۶۸ است.</p>
+<p>در ۴ بیت گام به ۰٫۱۲۵ کاهش می‌یابد، اما ۶۸٫۵۲ درصد نمونه‌ها هنوز صفرند؛ به همین دلیل با وجود قابل فهم شدن کلمات، کیفیت پایین می‌ماند. در ۶ بیت گام به ۰٫۰۳۱۲۵ می‌رسد و <bdi dir="ltr">SQNR</bdi> واقعی به ۲۰٫۹۴۴ دسی‌بل افزایش می‌یابد. در ۸ و ۱۲ بیت مقادیر <bdi dir="ltr">SQNR</bdi> به ترتیب ۳۲٫۶۱۰ و ۵۶٫۴۶۷ دسی‌بل است؛ بنابراین از نظر خطای عددی، بازسازی به مرجع بسیار نزدیک‌تر از حالت ۶ بیت است. تفاوت شنیداری ۸ و ۱۲ بیت در این ضبط می‌تواند نسبت به تغییرات شدید ۲ تا ۶ بیت بسیار کمتر باشد.</p>
+<h4>کمترین تعداد بیت قابل قبول</h4>
+<div class="equation result" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mo>min</mo></msub><mo>=</mo><mn>6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow><annotation encoding="application/x-tex">n_{\min}=6\,\mathrm{bit}</annotation></semantics></math></div>
+<p>این انتخاب براساس آزمون شنیداری همین ضبط، در میان تعداد بیت‌های ۲، ۴، ۶، ۸ و ۱۲ انجام شده است؛ معیار کیفیت قابل قبول در اینجا فهم گفتار با کیفیت مناسب است، نه رسیدن به <bdi dir="ltr">SQNR</bdi> طراحی ۴۰ دسی‌بل. اگر شرط عددی <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>≥</mo><mn>40</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SQNR}\ge40\,\mathrm{dB}</annotation></semantics></math> نیز اعمال شود، برای همین صدای ضبط‌شده طبق جدول، ۹ بیت (۳۸٫۵۱۳ دسی‌بل) کافی نیست و حداقل ۱۰ بیت (۴۴٫۴۵۵ دسی‌بل) لازم است.</p>
+</section>
+<section aria-labelledby="pcm5-title-5" class="task5-part" id="pcm5-5"><h3 class="task-title" id="pcm5-title-5">د ـ بررسی اثر خطای بیت بر صدای بازسازی‌شده</h3>
+<h4>روش ایجاد خطا</h4>
+<p>برای آن‌که اثر کانال مستقل از تغییر تعداد بیت بررسی شود، کوانتیزاسیون روی ۸ بیت و نرخ نمونه‌برداری روی ۴۸ کیلوهرتز ثابت مانده است. کلمه‌های دودویی پس از کدگذاری به جریان بیت تخت تبدیل می‌شوند. در هر آزمایش به تعداد <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> موقعیت متمایز به‌صورت تصادفی (بدون جایگذاری و با <bdi dir="ltr">seed</bdi> ثابت ۴۲) انتخاب می‌شود و بیت‌های آن موقعیت‌ها با <bdi dir="ltr">XOR</bdi> و مقدار ۱ معکوس می‌شوند. سپس دیکدکننده بدون تصحیح خطا روی جریان خراب‌شده اعمال می‌شود.</p>
+<div class="equation steps" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>b</mi></msub><mo>=</mo><mi>N</mi><mi>n</mi><mo>=</mo><mn>533504</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>4268032</mn></mrow><annotation encoding="application/x-tex">N_b=Nn=533504\times8=4268032</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mi>n</mi><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>8</mn><mo>×</mo><mn>48000</mn></mrow><annotation encoding="application/x-tex">R_b=nf_s=8\times48000</annotation></semantics></math></div>
+<div class="equation result" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mn>384000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">R_b=384000\,\mathrm{bit/s}</annotation></semantics></math></div>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo>round</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>p</mi><msub><mi>N</mi><mi>b</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">K=\operatorname{round}(pN_b)</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><mi>K</mi><msub><mi>N</mi><mi>b</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{BER}_{\mathrm{actual}}=\frac{K}{N_b}</annotation></semantics></math></div>
+<p>این مدل، به‌جای پرتاب مستقل سکه برای هر بیت، تعداد معینی از بیت‌ها را تصادفی خراب می‌کند؛ بنابراین نرخ خطای تحقق‌یافته پس از گرد کردن تقریباً همان احتمال هدف است.</p>
+<pre class="task5-codeblock" dir="ltr" tabindex="0"><code># TODO 4: flip a fixed fraction of distinct bits.
+n = 8
+codes, xq = quantize(x, n)
+bits = encode(codes, n)
+rng = np.random.default_rng(42)
+ber_rows = []
+print("\nBit error simulation")
+for p in [1e-4, 1e-3, 1e-2]:
+    corrupted_bits = bits.copy()
+    num_flips = int(round(p * bits.size))
+    error_positions = rng.choice(bits.size, size=num_flips, replace=False)
+    corrupted_bits[error_positions] ^= 1
+    actual_errors = np.count_nonzero(corrupted_bits != bits)
+    actual_ber = actual_errors / bits.size
+    recovered_codes = decode(corrupted_bits, n)
+    recovered_signal = recovered_codes / 2 ** (n - 1)
+    snr = calculate_sqnr(x, recovered_signal)  # quantization + channel
+    filename = f"voice_ber_{p:.0e}.wav"
+    save_audio(filename, recovered_signal)
+    ber_rows.append([p, bits.size, actual_errors, actual_ber, snr, filename])
+    print(f"p = {p:.4g}; {actual_errors} / {bits.size}; "
+          f"BER = {actual_ber:.10g}; SNR = {snr:.3f} dB")</code></pre>
+<h4>نتایج عددی</h4>
+<p>در این قسمت نسبت سیگنال به مجموع خطای خروجی (<bdi dir="ltr">SNR</bdi>) از مقایسهٔ صدای بازسازی‌شده با صدای نرمال‌شدهٔ اولیه به دست آمده است. بنابراین شامل هر دو سهم خطای کوانتیزاسیون و خطای بیت است و <bdi dir="ltr">SQNR</bdi> خالص نیست. توان خطا و تعداد خطاهای <bdi dir="ltr">MSB</bdi> از بازاجرای همان روش روی فایل ورودی و تطبیق دقیق نمونه‌های خروجی با فایل‌های تحویلی به دست آمده‌اند.</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>i</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_e=\frac{1}{N}\sum_{i=0}^{N-1}(\hat x[i]-x[i])^2</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>P</mi><mi>x</mi></msub><mi>/</mi><msub><mi>P</mi><mi>e</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SNR}_{\mathrm{out}}=10\log_{10}(P_x/P_e)</annotation></semantics></math></div>
+<div aria-label="نتایج عددی خطای بیت در PCM هشت‌بیتی" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="نتایج عددی خطای بیت در PCM هشت‌بیتی" class="values task5-table task5-numeric task5-ber-table" dir="rtl"><thead><tr>
+<th scope="col">هدف p</th>
+<th scope="col">تعداد بیت‌های خطادار</th>
+<th scope="col">BER واقعی</th>
+<th scope="col">SNR خروجی (dB)</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">0</bdi></th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">32.610</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻⁴</bdi></th><td><bdi dir="ltr">427</bdi></td><td><bdi dir="ltr">0.0001000461</bdi></td><td><bdi dir="ltr">17.611</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻³</bdi></th><td><bdi dir="ltr">4268</bdi></td><td><bdi dir="ltr">0.0009999925</bdi></td><td><bdi dir="ltr">8.081</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻²</bdi></th><td><bdi dir="ltr">42680</bdi></td><td><bdi dir="ltr">0.0099999250</bdi></td><td><bdi dir="ltr">−1.815</bdi></td></tr>
+</tbody></table></div><div class="task5-downloads"><a class="pdf-link task5-download" download="" href="pcm-task5/ber_results.csv"><bdi dir="ltr">ber_results.csv</bdi></a></div>
+<p class="task5-scroll-note">برای دیدن همهٔ ستون‌ها در نمایشگر کوچک، جدول را به‌صورت افقی پیمایش کنید.</p>
+<div aria-label="تحلیل تکمیلی بیت‌های خطادار و توان خطای کل" class="table-scroll task5-table-wrap" role="region" tabindex="0"><table aria-label="تحلیل تکمیلی بیت‌های خطادار و توان خطای کل" class="values task5-table task5-numeric task5-extra-table" dir="rtl"><thead><tr>
+<th scope="col">هدف p</th>
+<th scope="col">خطاهای MSB</th>
+<th scope="col">نمونه‌های تغییرکرده</th>
+<th scope="col">توان خطای کل</th>
+</tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">0</bdi></th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">4.81148 × 10⁻⁶</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻⁴</bdi></th><td><bdi dir="ltr">60</bdi></td><td><bdi dir="ltr">427</bdi></td><td><bdi dir="ltr">1.52108 × 10⁻⁴</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻³</bdi></th><td><bdi dir="ltr">548</bdi></td><td><bdi dir="ltr">4251</bdi></td><td><bdi dir="ltr">1.36523 × 10⁻³</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10⁻²</bdi></th><td><bdi dir="ltr">5436</bdi></td><td><bdi dir="ltr">41238</bdi></td><td><bdi dir="ltr">1.33302 × 10⁻²</bdi></td></tr>
+</tbody></table></div>
+<h4>فایل‌های صوتی واقعی و اثر شنیداری</h4>
+<p>در این مقایسه فایل هشت‌بیتی بدون خطای کانال مرجع است. با توجه به امکان ایجاد ضربه‌های ناگهانی، شدت پخش را ابتدا کم نگه دارید.</p>
+<div class="task5-audio-grid"><div class="task5-audio-card">
+<h4>مرجع ۸ بیتی بدون خطای کانال</h4>
+<p><bdi dir="ltr">SNR = 32.610 dB</bdi>؛ تنها خطای کوانتیزاسیون.</p>
+<audio aria-label="مرجع ۸ بیتی بدون خطای کانال" controls="" preload="metadata" src="pcm-task5/voice_8.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_8.wav">دریافت <bdi dir="ltr">voice_8.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>خطای بیت <bdi dir="ltr">p = 10⁻⁴</bdi></h4>
+<p><bdi dir="ltr">SNR = 17.611 dB</bdi>؛ <bdi dir="ltr">427</bdi> بیت تغییر کرده؛ خطاهای پراکنده، ضربه‌های نسبتاً کم.</p>
+<audio aria-label="خطای بیت p = 10⁻⁴" controls="" preload="metadata" src="pcm-task5/voice_ber_1e-04.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_ber_1e-04.wav">دریافت <bdi dir="ltr">voice_ber_1e-04.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>خطای بیت <bdi dir="ltr">p = 10⁻³</bdi></h4>
+<p><bdi dir="ltr">SNR = 8.081 dB</bdi>؛ <bdi dir="ltr">4268</bdi> بیت تغییر کرده؛ تراکم بیشتر ضربه‌ها و افت کیفیت.</p>
+<audio aria-label="خطای بیت p = 10⁻³" controls="" preload="metadata" src="pcm-task5/voice_ber_1e-03.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_ber_1e-03.wav">دریافت <bdi dir="ltr">voice_ber_1e-03.wav</bdi></a>
+</div><div class="task5-audio-card">
+<h4>خطای بیت <bdi dir="ltr">p = 10⁻²</bdi></h4>
+<p><bdi dir="ltr">SNR = -1.815 dB</bdi>؛ <bdi dir="ltr">42680</bdi> بیت تغییر کرده؛ توان خطا بیشتر از توان گفتار؛ تخریب شدید‌تر.</p>
+<audio aria-label="خطای بیت p = 10⁻²" controls="" preload="metadata" src="pcm-task5/voice_ber_1e-02.wav">پخش مستقیم در این مرورگر پشتیبانی نمی‌شود.</audio>
+<a class="task5-audio-download" download="" href="pcm-task5/voice_ber_1e-02.wav">دریافت <bdi dir="ltr">voice_ber_1e-02.wav</bdi></a>
+</div></div>
+<h4>تحلیل نتایج</h4>
+<p>به دلیل وزن متفاوت بیت‌ها، تغییر هر بیت به یک اندازه روی دامنه اثر ندارد. برای <bdi dir="ltr">PCM</bdi> هشت‌بیتی گام کوانتیزاسیون <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">\Delta=1/128</annotation></semantics></math> است. تغییر منفرد <bdi dir="ltr">LSB</bdi> تنها یک گام و تغییر منفرد <bdi dir="ltr">MSB</bdi> به اندازهٔ ۱۲۸ گام خروجی را جابه‌جا می‌کند:</p>
+<div class="equation steps long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>=</mo><mi>Δ</mi><mo>=</mo><mn>0.0078125</mn></mrow><annotation encoding="application/x-tex">|e_{\mathrm{LSB}}|=\Delta=0.0078125</annotation></semantics></math><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>=</mo><msup><mn>2</mn><mn>7</mn></msup><mi>Δ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|e_{\mathrm{MSB}}|=2^7\Delta=1</annotation></semantics></math></div>
+<p>در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p=10^{-4}</annotation></semantics></math>، ۴۲۷ بیت (از جمله ۶۰ بیت <bdi dir="ltr">MSB</bdi>) خراب شده‌اند. <bdi dir="ltr">SNR</bdi> خروجی به ۱۷٫۶۱۱ دسی‌بل کاهش یافته است؛ خطاها نسبتاً پراکنده‌اند و انتظار می‌رود به شکل صدای تق‌تق و نویز ضربه‌ای روی گفتار ظاهر شوند.</p>
+<p>در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p=10^{-3}</annotation></semantics></math>، ۴۲۶۸ بیت (۵۴۸ بیت <bdi dir="ltr">MSB</bdi>) تغییر کرده‌اند؛ در نتیجه تراکم ضربه‌ها بسیار بیشتر شده و <bdi dir="ltr">SNR</bdi> به ۸٫۰۸۱ دسی‌بل رسیده است. این افزایش خطا باعث افت محسوس کیفیت بازسازی می‌شود.</p>
+<p>در <math dir="ltr" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p=10^{-2}</annotation></semantics></math>، ۴۲۶۸۰ بیت (۵۴۳۶ بیت <bdi dir="ltr">MSB</bdi>) خراب شده‌اند و <bdi dir="ltr">SNR</bdi> خروجی برابر −۱٫۸۱۵ دسی‌بل است:</p>
+<div class="equation long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>P</mi><mi>e</mi></msub><msub><mi>P</mi><mi>x</mi></msub></mfrac><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>/</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{P_e}{P_x}=10^{-\mathrm{SNR}_{\mathrm{out}}/10}</annotation></semantics></math></div>
+<div class="equation result long" dir="ltr"><math dir="ltr" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mfrac><msub><mi>P</mi><mi>e</mi></msub><msub><mi>P</mi><mi>x</mi></msub></mfrac><mo form="postfix" stretchy="true">|</mo></mrow><mrow><mi>p</mi><mo>=</mo><mn>0.01</mn></mrow></msub><mo>≈</mo><mn>1.519</mn></mrow><annotation encoding="application/x-tex">\left.\frac{P_e}{P_x}\right|_{p=0.01}\approx1.519</annotation></semantics></math></div>
+<p>یعنی توان خطای کل حدود ۱٫۵۲ برابر توان صدای اصلی است. این حالت بیشترین اختلال را دارد و انتظار می‌رود نویز و ضربه‌های فراوان، وضوح گفتار را به‌طور قابل توجهی کاهش دهند. چنین توصیف‌هایی ناشی از تحلیل کمی فایل‌های واقعی و ساختار خطا هستند؛ برای ارزیابی شنیداری مستقیم می‌توان هر سه فایل بالا را پخش و با مرجع مقایسه کرد.</p>
+<p>با افزایش ده‌برابری احتمال خطا، در ناحیه‌ای که خطای بیت غالب است، انتظار افت تقریباً ۱۰ دسی‌بل در نسبت سیگنال به نویز داریم. در این اجرا کاهش از ۱۷٫۶۱۱ به ۸٫۰۸۱ دسی‌بل حدود ۹٫۵۳۰ دسی‌بل و کاهش از ۸٫۰۸۱ به −۱٫۸۱۵ دسی‌بل حدود ۹٫۸۹۶ دسی‌بل بود؛ این روند با مدل نظری خطای بیت در تکلیف ۲ سازگاری دارد. کوچک بودن درصد خطا به‌تنهایی تضمین‌کنندهٔ کیفیت نیست؛ زیرا حتی یک <bdi dir="ltr">MSB</bdi> خراب می‌تواند دامنهٔ یک نمونه را در مقیاس نرمال‌شده تقریباً یک واحد جابه‌جا کند.</p>
+</section>
+<section aria-labelledby="pcm5-title-6" class="task5-part" id="pcm5-6"><h3 class="task-title" id="pcm5-title-6">کد کامل و نتیجه‌گیری</h3>
+<p>نسخهٔ قابل بازتولید کد پایتون (همان الگوریتم اجراشده در نوت‌بوک، با قالب‌بندی فشرده‌تر) به همراه ورودی اصلی در دسترس است. بازاجرای آن روی فایل ورودی، مقادیر هر دو CSV و تمام نمونه‌های WAV ارسالی را تأیید کرد.</p><div class="task5-downloads"><a class="pdf-link task5-download" download="" href="pcm-task5/pcm_task5.py">دریافت کد کامل پایتون</a><a class="pdf-link task5-download" download="" href="pcm-task5/voice.wav">دریافت ورودی WAV برای بازتولید</a></div><details class="task5-full-code"><summary>مشاهدهٔ کد کامل پایتون</summary><pre class="task5-codeblock" dir="ltr" tabindex="0"><code>"""SDR Lab 06 - Offline PCM simulation (Task 5).
+Run beside voice.wav:
+    python -m pip install numpy scipy matplotlib
+    python pcm_task5.py
+Reproduces the notebook's numerical method, audio files and plot.
+"""
+import csv
+from math import gcd
+from pathlib import Path
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.io import wavfile
+from scipy.signal import resample_poly
+
+# 1. Prepare the recording, as in the original notebook.
+fs, x = wavfile.read("voice.wav")
+if np.issubdtype(x.dtype, np.unsignedinteger):
+    midpoint = 2 ** (np.iinfo(x.dtype).bits - 1)
+    x = x.astype(np.float64) - midpoint
+else:
+    x = x.astype(np.float64)
+if x.ndim == 2:
+    x = np.mean(x, axis=1)
+target_fs = 48000
+if fs != target_fs:
+    g = gcd(target_fs, fs)
+    x = resample_poly(x, target_fs // g, fs // g)
+    fs = target_fs
+if x.size == 0 or not np.all(np.isfinite(x)):
+    raise ValueError("Invalid audio file.")
+peak = np.max(np.abs(x))
+if peak == 0:
+    raise ValueError("The audio file is silent.")
+x = x / peak
+
+print("Sampling rate:", fs, "Hz")
+print("Number of samples:", len(x))
+print("Duration:", len(x) / fs, "seconds")
+print("RMS amplitude:", np.sqrt(np.mean(x ** 2)))
+out = Path("results")
+out.mkdir(exist_ok=True)
+
+
+# 2. Uniform PCM quantization and offset-binary coding.
+def quantize(x, n):
+    scale = 2 ** (n - 1)
+    codes = np.clip(np.round(x * scale), -scale,
+                    scale - 1).astype(np.int64)
+    return codes, codes / scale
+
+
+def encode(codes, n):
+    u = codes + 2 ** (n - 1)
+    bits = ((u[:, None] &gt;&gt; np.arange(n - 1, -1, -1))
+            &amp; 1).astype(np.uint8)
+    return bits.ravel()
+
+
+# TODO 1: the inverse decoder.
+def decode(bits, n):
+    words = bits.reshape(-1, n)
+    weights = 2 ** np.arange(n - 1, -1, -1, dtype=np.int64)
+    u = words.astype(np.int64) @ weights
+    return u - 2 ** (n - 1)
+
+
+def calculate_sqnr(original, reconstructed):
+    signal_power = np.mean(original ** 2)
+    noise_power = np.mean((original - reconstructed) ** 2)
+    if noise_power == 0:
+        return np.inf
+    return 10 * np.log10(signal_power / noise_power)
+
+
+def save_audio(filename, signal):
+    # Equal playback gain; no separate peak normalization.
+    signal = np.clip(signal, -1, 1)
+    audio = np.round(0.8 * signal * 32767).astype(np.int16)
+    wavfile.write(str(out / filename), fs, audio)
+
+
+save_audio("voice_original.wav", x)
+
+# Exhaustive test of every valid integer code for each bit depth.
+print("\nEncoder/Decoder verification")
+for n in range(2, 17):
+    all_codes = np.arange(-2 ** (n - 1), 2 ** (n - 1),
+                          dtype=np.int64)
+    test_codes = decode(encode(all_codes, n), n)
+    errors = np.count_nonzero(all_codes != test_codes)
+    print(f"n = {n:2d}, Test codes = {len(all_codes):5d}, Errors = {errors}")
+    assert np.array_equal(all_codes, test_codes)
+
+# TODO 2 and 3: SQNR for all n, and required audio samples.
+bit_depths = np.arange(2, 17)
+sqnr_measured, sqnr_theoretical, sqnr_speech = [], [], []
+sqnr_rows = []
+signal_power = np.mean(x ** 2)
+speech_offset = 10 * np.log10(signal_power / 0.5)
+print("\nSQNR results")
+for n in bit_depths:
+    n = int(n)
+    codes, xq = quantize(x, n)
+    decoded_codes = decode(encode(codes, n), n)
+    decoding_errors = np.count_nonzero(codes != decoded_codes)
+    assert decoding_errors == 0
+    reconstructed = decoded_codes / 2 ** (n - 1)
+    measured = calculate_sqnr(x, reconstructed)
+    theory = 6.02 * n + 1.76
+    speech_theory = theory + speech_offset
+    difference = measured - theory
+    sqnr_measured.append(measured)
+    sqnr_theoretical.append(theory)
+    sqnr_speech.append(speech_theory)
+    sqnr_rows.append([n, 2 ** n, measured, theory, speech_theory,
+                      difference, decoding_errors])
+    print(f"{n:2d}: {measured:8.3f} dB; theory {theory:6.2f} dB; "
+          f"decode errors = {decoding_errors}")
+    if n in [12, 8, 6, 4, 2]:
+        save_audio(f"voice_{n}.wav", reconstructed)
+
+with open(out / "sqnr_results.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Bits", "Quantization levels", "Measured SQNR (dB)",
+                     "Theoretical SQNR (dB)", "Speech approximation (dB)",
+                     "Difference (dB)", "Decoding errors"])
+    writer.writerows(sqnr_rows)
+
+plt.figure(figsize=(10, 6))
+plt.plot(bit_depths, sqnr_measured, "o-", linewidth=2,
+         label="Measured SQNR (speech)")
+plt.plot(bit_depths, sqnr_theoretical, "--", linewidth=2,
+         label="Theory: 6.02n + 1.76")
+plt.plot(bit_depths, sqnr_speech, ":", linewidth=2,
+         label="Speech-power approximation")
+plt.xlabel("Number of bits (n)")
+plt.ylabel("SQNR (dB)")
+plt.title("PCM Quantization: SQNR vs. Bit Depth")
+plt.xticks(bit_depths)
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.savefig(out / "sqnr_vs_bits.png", dpi=300)
+
+# TODO 4: flip a fixed fraction of distinct bits.
+n = 8
+codes, xq = quantize(x, n)
+bits = encode(codes, n)
+rng = np.random.default_rng(42)
+ber_rows = []
+print("\nBit error simulation")
+for p in [1e-4, 1e-3, 1e-2]:
+    corrupted_bits = bits.copy()
+    num_flips = int(round(p * bits.size))
+    error_positions = rng.choice(bits.size, size=num_flips, replace=False)
+    corrupted_bits[error_positions] ^= 1
+    actual_errors = np.count_nonzero(corrupted_bits != bits)
+    actual_ber = actual_errors / bits.size
+    recovered_codes = decode(corrupted_bits, n)
+    recovered_signal = recovered_codes / 2 ** (n - 1)
+    snr = calculate_sqnr(x, recovered_signal)  # quantization + channel
+    filename = f"voice_ber_{p:.0e}.wav"
+    save_audio(filename, recovered_signal)
+    ber_rows.append([p, bits.size, actual_errors, actual_ber, snr, filename])
+    print(f"p = {p:.4g}; {actual_errors} / {bits.size}; "
+          f"BER = {actual_ber:.10g}; SNR = {snr:.3f} dB")
+
+with open(out / "ber_results.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Target BER", "Total bits", "Bit errors",
+                     "Actual BER", "Output SNR (dB)", "Audio file"])
+    writer.writerows(ber_rows)
+
+print("\nAll results saved in:", out.resolve())
+plt.show()</code></pre></details>
+</section>
+<section class="report-closing" id="pcm5-conclusion"><h4>نتیجه‌گیری</h4><p>در این اجرای واقعی، کدگذاری و دیکدکردن برای تمام کدهای ممکن ۲ تا ۱۶ بیت بدون خطا وارون یکدیگر بودند. برای صدای ضبط‌شده، افزایش تعداد بیت در ناحیهٔ ۸ تا ۱۶ تقریباً ۶ دسی‌بل بر بیت <bdi dir="ltr">SQNR</bdi> را بهبود داد؛ اختلاف با خط سینوسی حدود ۱۷٫۵۶ دسی‌بل است که عمدتاً از توان متوسط کمتر گفتار ناشی می‌شود. از میان فایل‌های شنیداری آزمایش، ۶ بیت کمترین تعداد بیت با کیفیت قابل قبول برای این گفتار بود. در آزمون خطای کانال، افزایش <bdi dir="ltr">BER</bdi> از ۰٫۰۱٪ به ۱٪، <bdi dir="ltr">SNR</bdi> خروجی را از ۱۷٫۶۱۱ به −۱٫۸۱۵ دسی‌بل کاهش داد. بنابراین هم تعداد سطوح کوانتیزاسیون و هم حفاظت از بیت‌ها (به‌خصوص <bdi dir="ltr">MSB</bdi>) در کیفیت خروجی <bdi dir="ltr">PCM</bdi> مؤثرند.</p></section>
+<details class="references"><summary>منابع و داده‌های تکلیف ۵</summary><ul>
+<li>دستور کار پیش‌ازجلسهٔ مدولاسیون‌های PCM و PWM، تکلیف ۵ ـ شبیه‌سازی آفلاین.</li>
+<li>جزوهٔ مبانی نظری، روابط SQNR، کوانتیزاسیون و اثر خطای بیت.</li>
+<li>صدای ضبط‌شده، نمودار اصلی و نتایج اجرای Jupyter Notebook گروه؛ فایل‌های CSV و WAV ارسالی بدون تغییر.</li>
+</ul></details>
+</section>
+</div></article>
 </div>
 </main>
 <footer class="frame site-footer">

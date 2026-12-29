@@ -183,3 +183,84 @@
   body[data-report] .original-report #task-4 :is(h2,h3) { display: block; }
   body[data-report] .original-report #task-4 .task-heading h2 { font-size: 13pt!important; }
 }
+
+/* Lab 06 offline PCM experiment: measured tables, original figures and audio. */
+#task-5 .task5-part + .task5-part { margin-top: 2rem; padding-top: 1.4rem; border-top: 2px solid var(--hub-line); }
+#task-5 .task5-part > h4 { color: var(--hub-ink); margin-top: 1.5em; }
+#task-5 .equation math { margin-inline: auto; }
+#task-5 .steps math + math { margin-block-start: .5em; }
+#task-5 .result { background: var(--hub-soft); color: var(--report-accent-ink); }
+#task-5 .task5-table { table-layout: auto; }
+#task-5 .task5-table :is(td,th) { text-align: center; vertical-align: middle; }
+#task-5 .task5-table tr > :first-child { width: auto; }
+#task-5 .task5-table tbody th { font-weight: 500; }
+#task-5 .task5-input-table tr > :first-child { width: 52%; text-align: start; }
+#task-5 .task5-table th { text-wrap: balance; }
+#task-5 .task5-numeric td, #task-5 .task5-quant-table td:not(:last-child) { white-space: nowrap; }
+#task-5 .task5-table .selected-row :is(th,td) { background: var(--hub-soft); color: var(--report-accent-ink); font-weight: 700; }
+#task-5 .task5-downloads { display: flex; flex-wrap: wrap; gap: .6em; margin-block: 1em; }
+#task-5 .task5-download { font-size: .88rem; text-decoration: none; }
+#task-5 .task5-codeblock { direction: ltr; text-align: left; white-space: pre; overflow-x: auto; max-width: 100%; background: var(--hub-paper); border: 1px solid var(--hub-line); border-radius: 7px; color: var(--hub-ink); padding: 1em; line-height: 1.65; font-size: .84em; tab-size: 4; }
+#task-5 .task5-codeblock code { color: inherit; background: none; border: 0; padding: 0; white-space: inherit; font: inherit; }
+#task-5 .task5-figure { margin: 1.35em auto; max-width: 900px; }
+#task-5 .task5-figure .figure-media { display: block; border: 1px solid var(--hub-line); border-radius: 7px; overflow: hidden; }
+#task-5 .task5-figure img { width: 100%; height: auto; display: block; }
+#task-5 .task5-audio-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; margin-block: 1.2em; }
+#task-5 .task5-audio-card { min-width: 0; border: 1px solid var(--hub-line); border-radius: 8px; padding: 1em; background: var(--hub-paper); display: flex; flex-direction: column; }
+#task-5 .task5-audio-card h4 { margin: 0 0 .45em; font-size: 1em; color: var(--report-accent-ink); }
+#task-5 .task5-audio-card p { margin: 0 0 .85em; font-size: .91em; line-height: 1.75; flex: 1; text-align: start; }
+#task-5 .task5-audio-card audio { display: block; width: 100%; max-width: 100%; min-width: 0; height: 54px; margin-block: .2em .5em; }
+#task-5 .task5-audio-download { display: block; font-size: .79em; color: var(--report-accent-ink); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .15em; }
+#task-5 .task5-audio-choice { border-color: var(--hub-teal); background: var(--hub-soft); }
+#task-5 .task5-full-code { border: 1px solid var(--hub-line); border-radius: 7px; padding: .8em 1em; }
+#task-5 .task5-full-code summary { color: var(--report-accent-ink); font-weight: 700; cursor: pointer; }
+#task-5 .task5-table-wrap:focus-visible, #task-5 .task5-codeblock:focus-visible { outline-offset: 2px; }
+@media screen and (min-width: 761px) and (max-width: 900px) { .outline-card--pcm { grid-column: 1/-1; } }
+@media screen and (max-width: 760px), screen and (min-width: 901px) and (max-width: 1050px) {
+  #task-5 .task5-audio-grid { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 680px) {
+  #task-5 .task5-table :is(th,td) { padding: .5em .35em; font-size: .86rem!important; }
+  #task-5 .equation { font-size: 1rem; }
+  #task-5 .equation.long { font-size: clamp(.8rem,3.8vw,1rem); }
+  #task-5 .task5-codeblock { font-size: .77rem; }
+}
+@media screen and (max-width: 430px) {
+  #task-5 .task5-table :is(th,td) { padding-inline: .19em; }
+  #task-5 .task5-table thead th { font-size: .78rem!important; }
+  #task-5 .task5-sqnr-table { min-width: 355px; }
+  #task-5 .task5-quant-table { min-width: 390px; }
+  #task-5 .task5-extra-table { min-width: 295px; }
+}
+@media screen and (max-width: 355px) {
+  #task-5 .task5-table :is(th,td) { padding-inline: .13em; font-size: .74rem!important; }
+  #task-5 .task5-table thead th { font-size: .7rem!important; }
+  #task-5 .equation:not(.long) { font-size: .9rem; }
+}
+@media print {
+  body[data-print-task="5"] .report-sheets > .report:not([data-task="5"]), #task-5 .task-heading .pdf-link { display: none; }
+  body:not([data-print-task]) [data-task="5"] { break-before: page; }
+  #task-5 .task-heading { display: block; margin-block-end: 2mm; }
+  #task-5 .task5-part + .task5-part { margin-block-start: 4mm; padding-block-start: 2mm; border-top: 1px solid var(--hub-line); }
+  #task-5 :is(h3,h4), #task-5 p:has(+ .equation) { break-after: avoid; }
+  #task-5 .equation { break-inside: avoid; margin-block: .6mm; padding: .6mm; font-size: 10pt; }
+  #task-5 .equation.steps math + math { margin-block-start: .25em; }
+  #task-5 .task5-table-wrap { break-inside: auto; overflow: visible; }
+  #task-5 .task5-table tr { break-inside: avoid; }
+  #task-5 .task5-table thead { display: table-header-group; }
+  #task-5 .task5-figure { break-inside: avoid; max-width: 16cm; margin: 2mm auto; }
+  #task-5 .task5-audio-grid { gap: 1.5mm; margin: 2mm 0; }
+  #task-5 .task5-audio-card { padding: 2mm; break-inside: avoid; }
+  #task-5 .task5-audio-card audio, #task-5 .task5-full-code { display: none; }
+  #task-5 .task5-downloads { margin: 1mm 0; gap: 1mm; }
+  #task-5 .task5-download { padding: .5mm 1.2mm; font-size: 8pt; }
+  #task-5 .task5-codeblock { break-inside: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 7.7pt; padding: 1.5mm; line-height: 1.35; }
+  #task-5 .report-closing { break-inside: avoid; }
+  body[data-report] .original-report #task-5 :is(p,th,td) { font-size: 9.3pt!important; line-height: 1.46!important; }
+  body[data-report] .original-report #task-5 :is(h2,h3) { display: block; }
+  body[data-report] .original-report #task-5 .task-heading h2 { font-size: 13pt!important; }
+}
+#task-5 .task5-scroll-note { display: none; }
+@media screen and (max-width: 430px) {
+  #task-5 .task5-scroll-note { display: block; font-size: .79rem; color: var(--hub-muted); margin: .55em 0; }
+}
