@@ -52,3 +52,58 @@
   #task-2-q2 .equation.steps math + math { margin-top: .35em; }
   #task-2 h4, #task-2 h5 { break-after: avoid; }
 }
+
+/* Lab 06 design table and its supporting calculations. */
+#task-3 .design-quantity { width: 30%; }
+#task-3 .design-value { width: 29%; }
+#task-3 .design-reason { width: 41%; }
+#task-3 .session-design { margin: 0; }
+#task-3 .session-design tbody th { color: var(--hub-ink); }
+#task-3 .design-results li + li { margin-block-start: .2em; }
+#task-3 .design-results li { font-weight: 500; color: var(--report-accent-ink); }
+#task-3 .design-results math { max-width: 100%; }
+#task-3 .design-reason-text { line-height: 1.9; }
+#task-3 .design-detail + .design-detail { margin-top: 2rem; padding-top: 1.35rem; border-top: 2px solid var(--hub-line); }
+#task-3 .design-details-title { margin-block: 1.6em 1em; }
+#task-3 .design-detail > h4 { color: var(--hub-ink); margin-top: 1.5em; }
+#task-3 .detail-table { table-layout: auto; }
+#task-3 .detail-table :is(td,th) { text-align: center; vertical-align: middle; }
+#task-3 .detail-table tr > :first-child { width: auto; }
+#task-3 .detail-table tbody th { font-weight: 500; }
+#task-3 .detail-table .selected-row :is(th,td) { background: var(--hub-soft); color: var(--report-accent-ink); font-weight: 700; }
+#task-3 .detail-table th { text-wrap: balance; }
+#task-3 .detail-table td { white-space: nowrap; }
+#task-3 .equation math { margin-inline: auto; }
+#task-3 .steps math + math { margin-block-start: .5em; }
+#task-3 .result { background: var(--hub-soft); color: var(--report-accent-ink); }
+#task-3 .table-scroll:focus-visible { outline-offset: 2px; }
+@media screen and (max-width: 680px) {
+  #task-3 .detail-table :is(th,td) { padding: .5em .35em; font-size: .86rem!important; }
+  #task-3 .equation { font-size: 1rem; }
+  #task-3 .equation.long { font-size: clamp(.8rem,3.8vw,1rem); }
+}
+@media screen and (max-width: 430px) {
+  #task-3 .detail-table :is(th,td) { padding-inline: .19em; }
+  #task-3 .detail-table thead th { font-size: .78rem!important; }
+}
+@media screen and (max-width: 355px) {
+  #task-3 .detail-table :is(th,td) { padding-inline: .13em; font-size: .74rem!important; }
+  #task-3 .detail-table thead th { font-size: .7rem!important; }
+  #task-3 .equation:not(.long) { font-size: .9rem; }
+}
+@media print {
+  #task-3 .design-table-frame { break-inside: auto; }
+  #task-3 .session-design tr, #task-3 .detail-table tr { break-inside: avoid; }
+  #task-3 .session-design thead, #task-3 .detail-table thead { display: table-header-group; }
+  #task-3 .design-detail + .design-detail { margin-block-start: 4mm; padding-block-start: 2mm; border-top: 1px solid var(--hub-line); }
+  #task-3 .design-details-title, #task-3 :is(h3,h4), #task-3 p:has(+ .equation) { break-after: avoid; }
+  #task-3 .design-details-title { display: block; margin-block: 3mm 1mm; }
+  #task-3 .equation { break-inside: avoid; margin-block: .75mm; padding: .8mm; font-size: 10pt; }
+  #task-3 .equation.steps math + math { margin-block-start: .25em; }
+  #task-3 .detail-table { break-inside: auto; }
+  #task-3 .report-closing { break-inside: avoid; }
+  body[data-report] .original-report #task-3 :is(p,th,td) { font-size: 9.3pt!important; line-height: 1.46!important; }
+  body[data-report] .original-report #task-3 .session-design :is(th,td) { padding: 1mm 1.8mm; }
+  body[data-report] .original-report #task-3 :is(h2,h3) { display: block; }
+  body[data-report] .original-report #task-3 .task-heading h2 { font-size: 13pt!important; }
+}
