@@ -1,0 +1,10 @@
+sweep,tau_samples,phase_deg,flowgraph_evm_pct,ber_reading,prediction_method,predicted_evm_pct,measured_minus_predicted_pp,absolute_relative_error_pct
+timing,0,0,0.487487,0.000000,iid_QPSK_RRC_model,0.485719,0.001768,0.364037
+timing,1,0,13.612788,0.000000,iid_QPSK_RRC_model,13.621729,-0.008941,0.065636
+timing,2,0,28.585159,0.000000,iid_QPSK_RRC_model,28.428025,0.157134,0.552742
+timing,3,0,45.438145,0.000000,iid_QPSK_RRC_model,45.477690,-0.039545,0.086956
+phase,0,0,0.487487,0.000000,ideal_rotation,0.000000,0.487487,
+phase,0,10,17.437866,0.000000,ideal_rotation,17.431149,0.006717,0.038537
+phase,0,20,34.732931,0.000000,ideal_rotation,34.729636,0.003295,0.009489
+phase,0,30,51.765936,0.000000,ideal_rotation,51.763809,0.002127,0.004109
+phase,0,40,68.405552,0.000000,ideal_rotation,68.404029,0.001523,0.002227

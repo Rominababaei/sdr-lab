@@ -40,6 +40,29 @@
 .fm .ber4 figure:target{outline:3px solid var(--hub-soft);outline-offset:5px}
 @media(max-width:760px){.fm .ber4 .table-scroll .ber-results{min-width:39rem}.fm .ber4 .table-scroll :is(th,td){padding:7px 5px}.fm .ber4 .table-scroll{overscroll-behavior-inline:contain}}
 @media print{.fm .ber4 .table-scroll table{min-width:0!important}.fm .ber4 .table-scroll :is(td,th,td:last-child){font-size:8pt!important;padding:4px}}
+
+.fm .qpsk5 .table-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.fm .qpsk5 .table-scroll table{min-width:32rem;width:100%}
+.fm .qpsk5 .table-scroll :is(td,th){padding:.45rem .55rem;white-space:normal;line-height:1.75}
+.fm .qpsk5 table bdi,.fm .qpsk5 .p5-output bdi{font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+.fm .qpsk5 .table-scroll a{font-weight:700;display:inline-block;min-width:2em}
+.fm .qpsk5 .p5-hint{color:var(--hub-muted);font-size:.9rem!important}
+.fm .qpsk5 .equation{text-align:center!important}
+.fm .qpsk5 figure:target{outline:3px solid var(--hub-soft);outline-offset:5px}
+.fm .qpsk5 .p5-method{margin:1em 0;padding:.55em 1em;border:1px solid var(--hub-line);border-radius:7px}
+.fm .qpsk5 .p5-method summary{cursor:pointer;color:var(--report-accent-ink);font-weight:700}
+.fm .qpsk5 .p5-files{display:flex;gap:6px 24px;flex-wrap:wrap}
+.fm .p5-rotation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:1rem;padding:1rem 1.25rem;border-radius:8px;border:1px solid var(--hub-line);margin:1.35rem 0}
+.fm .p5-rotation svg{width:100%;max-width:318px;justify-self:center;height:auto}
+.fm .p5-rotation strong,.fm .p5-rotation .p5-angle{color:var(--report-accent-ink);font-weight:700}
+.fm .p5-rotation p{font-size:.92rem!important;line-height:1.85!important;margin:.45em 0 .85em}
+.fm .p5-rotation input{display:block;width:100%;cursor:pointer;margin:.55rem 0 .2rem;accent-color:var(--report-accent-ink)}
+.fm .p5-rotation .p5-ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--hub-muted)}
+.fm .p5-rotation .p5-output{display:flex;justify-content:space-between;gap:.35rem;flex-wrap:wrap;border-top:1px solid var(--hub-line);margin-top:.85rem;padding-top:.7rem;font-size:.88rem}
+.fm .p5-rotation .p5-output bdi{display:block;color:var(--report-accent-ink);font-weight:700}
+@media(max-width:800px){.fm .p5-rotation{grid-template-columns:1fr;gap:.35rem;padding:.8rem}.fm .p5-rotation svg{max-width:240px}.fm .qpsk5 .table-scroll :is(td,th){padding:6px 3px}}
+@media(max-width:540px){.fm .qpsk5 .table-scroll table{min-width:20rem}.fm .qpsk5 .table-scroll :is(td,th){font-size:.79rem!important;min-width:0}.fm .p5-rotation .p5-output{font-size:.81rem}}
+@media print{.fm .qpsk5 .table-scroll table{min-width:0}.fm .p5-rotation{grid-template-columns:1fr 1.6fr;break-inside:avoid}.fm .p5-rotation input,.fm .p5-rotation .p5-ticks{display:none}}
 </style></head><body data-report="lab05-report" id="top"><header class="hub-header" data-hub-shell="">
 <div class="hub-header-inner"><a class="hub-brand" href="../../index.html"><img alt="" height="42" src="../../assets/mark.svg" width="42"/><span>آزمایشگاه رادیوی نرم‌افزار<small dir="ltr" lang="en">SOFTWARE DEFINED RADIO</small></span></a>
 <nav aria-label="پیمایش آزمایشگاه" class="hub-top-nav"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="../../index.html#team">اعضای گروه</a><details class="hub-switch"><summary>گزارش‌ها</summary><ul><li><a href="../../reports/lab00-report/index.html?theme=49241e428514">گزارش آزمایش ۰</a></li><li><a href="../../reports/lab01-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۱</a></li><li><a href="../../reports/lab01-report/index.html?theme=49241e428514">گزارش آزمایش ۱</a></li><li><a href="../../reports/lab02-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۲</a></li><li><a href="../../reports/lab02-report/index.html?theme=49241e428514">گزارش آزمایش ۲</a></li><li><a href="../../reports/lab03-part1-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-session1-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه اول</a></li><li><a href="../../reports/lab03-part2-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab03-session2-report/index.html?theme=49241e428514">گزارش آزمایش سه جلسه دوم</a></li><li><a href="../../reports/lab04-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۴</a></li><li><a href="../../reports/lab04-report/index.html?theme=49241e428514">گزارش آزمایش ۴</a></li><li><a href="../../reports/lab05-prelab/index.html?theme=49241e428514">پیش‌گزارش آزمایش ۵</a></li><li><a aria-current="page" href="../../reports/lab05-report/index.html?theme=49241e428514">گزارش آزمایش ۵</a></li></ul></details></nav></div></header><nav aria-label="مسیر صفحه" class="hub-crumbs" data-hub-shell=""><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><span aria-hidden="true" class="hub-crumb-divider"></span><span>آزمایش ۵</span><span aria-hidden="true" class="hub-crumb-divider"></span><span>گزارش آزمایش</span></nav><div class="original-report">
@@ -60,7 +83,7 @@
 <li><a href="#results">جدول تنظیم گیرنده</a></li>
 <li><a href="#recording">تحلیل ضبط دوثانیه‌ای</a></li>
 <li><a href="#q1">پرسش ۱، پایداری تنظیمات</a></li><li><a href="#q2">پرسش ۲، دقت زمان‌بندی</a></li>
-</ol></nav><nav class="outline-card" aria-label="بخش دوم"><h2>بخش دوم</h2><ol><li><a href="#part-2">ابهام فاز و کدگذاری تفاضلی</a></li><li><a href="#p2-table">جدول خطای فاز</a></li><li><a href="#p2-off">تفاضلی خاموش</a></li><li><a href="#p2-on">تفاضلی روشن</a></li><li><a href="#q3">پرسش ۳، مرز ۹۰ درجه</a></li><li><a href="#q4">پرسش ۴، حاشیهٔ نویز</a></li></ol></nav><nav class="outline-card" aria-label="بخش سوم"><h2>بخش سوم</h2><ol><li><a href="#part-3">تنظیمات ASK و نویز</a></li><li><a href="#p3-threshold">انتخاب آستانه</a></li><li><a href="#p3-results">جدول ۷، خوانش‌های ASK</a></li><li><a href="#p3-compare">مقایسه در ۹۰ درجه</a></li><li><a href="#p3-analysis">تفسیر عدد آزمونگر</a></li><li><a href="#q5">پرسش ۵، حساسیت به نویز</a></li><li><a href="#q6">پرسش ۶، نقش AGC</a></li></ol></nav><nav class="outline-card" aria-label="بخش چهارم"><h2>بخش چهارم</h2><ol><li><a href="#part-4">تزریق نویز و اندازه‌گیری</a></li><li><a href="#p4-table">جدول ۸، نتایج اندازه‌گیری</a></li><li><a href="#p4-raw">خوانش‌های خام BPSK</a></li><li><a href="#p4-images">صورت‌فلکی ۴ و ۸ دسی‌بل</a></li><li><a href="#p4-comparison">نمودار مقایسه و کد</a></li><li><a href="#q7">پرسش ۷، فاصلهٔ پیاده‌سازی</a></li><li><a href="#q8">پرسش ۸، مقایسهٔ آشکارسازها</a></li></ol></nav></aside><article class="report">
+</ol></nav><nav class="outline-card" aria-label="بخش دوم"><h2>بخش دوم</h2><ol><li><a href="#part-2">ابهام فاز و کدگذاری تفاضلی</a></li><li><a href="#p2-table">جدول خطای فاز</a></li><li><a href="#p2-off">تفاضلی خاموش</a></li><li><a href="#p2-on">تفاضلی روشن</a></li><li><a href="#q3">پرسش ۳، مرز ۹۰ درجه</a></li><li><a href="#q4">پرسش ۴، حاشیهٔ نویز</a></li></ol></nav><nav class="outline-card" aria-label="بخش سوم"><h2>بخش سوم</h2><ol><li><a href="#part-3">تنظیمات ASK و نویز</a></li><li><a href="#p3-threshold">انتخاب آستانه</a></li><li><a href="#p3-results">جدول ۷، خوانش‌های ASK</a></li><li><a href="#p3-compare">مقایسه در ۹۰ درجه</a></li><li><a href="#p3-analysis">تفسیر عدد آزمونگر</a></li><li><a href="#q5">پرسش ۵، حساسیت به نویز</a></li><li><a href="#q6">پرسش ۶، نقش AGC</a></li></ol></nav><nav class="outline-card" aria-label="بخش چهارم"><h2>بخش چهارم</h2><ol><li><a href="#part-4">تزریق نویز و اندازه‌گیری</a></li><li><a href="#p4-table">جدول ۸، نتایج اندازه‌گیری</a></li><li><a href="#p4-raw">خوانش‌های خام BPSK</a></li><li><a href="#p4-images">صورت‌فلکی ۴ و ۸ دسی‌بل</a></li><li><a href="#p4-comparison">نمودار مقایسه و کد</a></li><li><a href="#q7">پرسش ۷، فاصلهٔ پیاده‌سازی</a></li><li><a href="#q8">پرسش ۸، مقایسهٔ آشکارسازها</a></li></ol></nav><nav class="outline-card" aria-label="بخش پنجم"><h2>بخش پنجم</h2><ol><li><a href="#part-5">ارسال QPSK و تنظیم گیرنده</a></li><li><a href="#p5-time">جدول ۹ الف، زمان‌بندی</a></li><li><a href="#p5-phase">جدول ۹ ب، فاز</a></li><li><a href="#p5-images">صورت‌فلکی در دو لحظه</a></li><li><a href="#p5-model">محاسبهٔ EVM و کد</a></li><li><a href="#q10">پرسش ۱۰، منشأ خطا</a></li><li><a href="#q11">پرسش ۱۱، حاشیهٔ فاز</a></li></ol></nav></aside><article class="report">
 <section class="report-section" id="part-1"><h2>بخش اول ـ تنظیم دستی گیرندهٔ <bdi dir="ltr">BPSK</bdi></h2>
 <p class="note">از بین ده زمان نمونه‌برداری، در <bdi dir="ltr">τ = 0</bdi> دو خوشه از همه جمع‌تر و در <bdi dir="ltr">τ = 5</bdi> از همه پخش‌تر بودند. با تنظیم فاز روی <bdi dir="ltr">+80°</bdi> عدد آزمونگر صفر شد. در <bdi dir="ltr">−100°</bdi> هم دو نقطه در همان جای قبلی دیده می‌شدند، ولی این بار عدد آزمونگر یک بود.</p>
 <h3>اندازه‌گیری سطح سیگنال دریافتی</h3>
@@ -301,6 +324,118 @@
 <h3>علت جابه‌جایی آستانه</h3>
 <p>در آشکارسازی همدوس با دو نماد هم‌احتمال و نویز گاوسی با واریانس یکسان، آستانهٔ بهینه وسط دو میانگین است. اگر بهره ثابت بماند، زیاد شدن واریانس نویز به‌تنهایی این نقطه را جابه‌جا نمی‌کند. در فلوگراف ما <bdi dir="ltr">AGC</bdi> میانگین اندازهٔ نمونه‌ها را نزدیک یک نگه می‌دارد. نویز روی این میانگین و در نتیجه روی بهره و محل قلهٔ روشن اثر می‌گذارد.</p>
 <p>در آشکارسازی پوش، شکل توزیع اندازهٔ نمونه‌ها هم با شدت نویز عوض می‌شود. برای دو نماد هم‌احتمال، آستانهٔ مناسب در محل تقاطع چگالی‌های دو حالت است. در داده‌های ما آستانهٔ انتخابی همدوس از <bdi dir="ltr">0.80</bdi> به <bdi dir="ltr">0.85</bdi> تغییر کرد و برای پوش در هر سه نقطه <bdi dir="ltr">0.95</bdi> بود. ثابت ماندن مقدار ثبت‌شده با گام <bdi dir="ltr">0.05</bdi> کنترل آستانه سازگار است و لزوماً به معنی ثابت بودن آستانهٔ بهینهٔ دقیق نیست.</p>
+</section>
+<section class="report-section qpsk5" id="part-5">
+<h2>بخش پنجم ـ ارسال <bdi dir="ltr">QPSK</bdi> و اثر خطای زمان‌بندی و فاز</h2>
+<p class="note">در بهترین تنظیم، یعنی <bdi dir="ltr">τ = 0</bdi> و فاز <bdi dir="ltr">0°</bdi>، اندازهٔ بردار خطا <bdi dir="ltr">EVM</bdi> برابر <bdi dir="ltr">0.487487%</bdi> بود. با جابه‌جایی دو نمونه به <bdi dir="ltr">28.585159%</bdi> رسید، در حالی که آزمونگر در هر دو حالت صفر نشان داد. برای فهم این تفاوت باید هم فاصلهٔ هر نمونه از نقطهٔ آرمانی و هم جای آن نسبت به مرز تصمیم را بررسی کنیم.</p>
+<h3>تنظیم گیرنده و روش اندازه‌گیری</h3>
+<p>فلوگراف <bdi dir="ltr">lab05_qpsk_sim.grc</bdi> را با کدگذاری تفاضلی و نویز تزریقی خاموش اجرا کردیم. سطح دریافتی <bdi dir="ltr">−6.052 dBFS</bdi> بود. چون <bdi dir="ltr">Injected noise</bdi> روی <bdi dir="ltr">Off</bdi> قرار داشت، مقدار <bdi dir="ltr">10 dB</bdi> روی کنترل <bdi dir="ltr">E<sub>b</sub>/N<sub>0</sub></bdi> در دو تصویر اثری بر سیگنال نداشت.</p>
+<p>نرخ نمونه‌برداری <bdi dir="ltr">1 MS/s</bdi> و تعداد نمونه در هر نماد ۱۰ بود. در نتیجه هر گام <bdi dir="ltr">τ</bdi> معادل یک میکروثانیه یا یک‌دهم دورهٔ نماد است. ابتدا در فاز صفر، لحظهٔ نمونه‌برداری را تغییر دادیم. سپس <bdi dir="ltr">τ</bdi> را به صفر برگرداندیم و فقط فاز گیرنده را تغییر دادیم. نقطهٔ مرجع در هر دو قسمت جدول یکسان است.</p>
+<h3 id="p5-time">جدول ۹ الف. اثر زمان نمونه‌برداری در فاز صفر</h3>
+<div class="table-scroll" role="region" aria-label="جدول ۹ الف، خطای زمان‌بندی در فاز صفر" tabindex="0"><table id="p5-time-table" aria-label="جدول ۹ الف، خطای زمان‌بندی در فاز صفر"><thead><tr><th scope="col"><bdi dir="ltr">τ</bdi> (نمونه)</th><th scope="col"><bdi dir="ltr">EVM</bdi> فلوگراف (٪)</th><th scope="col"><bdi dir="ltr">BER reading</bdi></th><th scope="col">مدل پایتون (٪)</th><th scope="col">خطای نسبی (٪)</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#p5-qpsk-tau-0"><bdi dir="ltr">0</bdi></a></th><td><bdi dir="ltr">0.487487</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">0.485719</bdi></td><td><bdi dir="ltr">0.3640</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">1</bdi></th><td><bdi dir="ltr">13.612788</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">13.621729</bdi></td><td><bdi dir="ltr">0.0656</bdi></td></tr>
+<tr><th scope="row"><a href="#p5-qpsk-tau-2"><bdi dir="ltr">2</bdi></a></th><td><bdi dir="ltr">28.585159</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">28.428025</bdi></td><td><bdi dir="ltr">0.5527</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">45.438145</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">45.477690</bdi></td><td><bdi dir="ltr">0.0870</bdi></td></tr>
+</tbody></table></div>
+<p>در ستون پیش‌بینی، مدل مستقل پایتون از همان دو فیلتر <bdi dir="ltr">RRC</bdi> استفاده می‌کند. بیشترین اختلاف با فلوگراف در <bdi dir="ltr">τ = 2</bdi> حدود <bdi dir="ltr">0.157</bdi> واحد درصد است. <a href="#p5-model">روش محاسبه و کد</a> در ادامه آمده است.</p>
+<h3 id="p5-phase">جدول ۹ ب. اثر خطای فاز در <bdi dir="ltr">τ = 0</bdi></h3>
+<div class="table-scroll" role="region" aria-label="جدول ۹ ب، خطای فاز در زمان بهینه" tabindex="0"><table id="p5-phase-table" aria-label="جدول ۹ ب، خطای فاز در زمان بهینه"><thead><tr><th scope="col">خطای فاز</th><th scope="col"><bdi dir="ltr">EVM</bdi> فلوگراف (٪)</th><th scope="col"><bdi dir="ltr">BER reading</bdi></th><th scope="col">مدل چرخش (٪)</th><th scope="col">خطای نسبی (٪)</th></tr></thead><tbody>
+<tr><th scope="row"><bdi dir="ltr">0°</bdi></th><td><bdi dir="ltr">0.487487</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">—</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">10°</bdi></th><td><bdi dir="ltr">17.437866</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">17.431149</bdi></td><td><bdi dir="ltr">0.0385</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">20°</bdi></th><td><bdi dir="ltr">34.732931</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">34.729636</bdi></td><td><bdi dir="ltr">0.0095</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">30°</bdi></th><td><bdi dir="ltr">51.765936</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">51.763809</bdi></td><td><bdi dir="ltr">0.0041</bdi></td></tr>
+<tr><th scope="row"><bdi dir="ltr">40°</bdi></th><td><bdi dir="ltr">68.405552</bdi></td><td><bdi dir="ltr">0.000000</bdi></td><td><bdi dir="ltr">68.404029</bdi></td><td><bdi dir="ltr">0.0022</bdi></td></tr>
+</tbody></table></div>
+<p class="p5-hint">خطای نسبی از قدر مطلق اختلاف اندازه‌گیری و پیش‌بینی، تقسیم بر مقدار پیش‌بینی به دست آمده است. در فاز صفر، مدل چرخش آرمانی مقدار صفر می‌دهد و خطای نسبی تعریف نمی‌شود. اثر فیلترها در <a href="#q10">پرسش ۱۰</a> جداگانه محاسبه شده است.</p>
+<p>در هر هشت تنظیم متمایز، خوانش <bdi dir="ltr">BER</bdi> پس از <bdi dir="ltr">Descrambler</bdi> برابر <bdi dir="ltr">0.000000</bdi> بود. یعنی در پنجرهٔ ۱۰۰٬۰۰۰ بیتی هر خوانش، خطایی ثبت نشد. این مشاهده برای اثبات صفر بودن احتمال خطا در یک ارسال طولانی کافی نیست.</p>
+</section>
+<section class="report-section qpsk5" id="p5-images">
+<h2>صورت‌فلکی در لحظهٔ بهینه و با دو نمونه جابه‌جایی</h2>
+<figure id="p5-qpsk-tau-0"><a href="part5/qpsk-tau-0.webp" target="_blank" rel="noopener"><img src="part5/qpsk-tau-0.webp" width="2048" height="635" alt="صورت‌فلکی QPSK در زمان بهینه، چهار لکهٔ فشرده در چهار ربع و EVM برابر ۰٫۴۸۷۴۸۷ درصد"></a><figcaption><strong>شکل ۲۰ ـ </strong>در <bdi dir="ltr">τ = 0</bdi> و فاز <bdi dir="ltr">0°</bdi>، مراکز چهار خوشه نزدیک <bdi dir="ltr">(±0.707, ±0.707)</bdi> قرار دارند. زاویه‌های متناظر <bdi dir="ltr">45°</bdi>، <bdi dir="ltr">135°</bdi>، <bdi dir="ltr">225°</bdi> و <bdi dir="ltr">315°</bdi> هستند. خوانش‌ها <bdi dir="ltr">EVM = 0.487487%</bdi> و <bdi dir="ltr">BER = 0.000000</bdi> بودند.</figcaption></figure>
+<figure id="p5-qpsk-tau-2"><a href="part5/qpsk-tau-2.webp" target="_blank" rel="noopener"><img src="part5/qpsk-tau-2.webp" width="2048" height="631" alt="صورت‌فلکی QPSK دو نمونه بعد از نقطهٔ بهینه با پراکندگی محسوس در هر ربع و EVM برابر ۲۸٫۵۸۵۱۵۹ درصد"></a><figcaption><strong>شکل ۲۱ ـ </strong>در <bdi dir="ltr">τ = 2</bdi> و همان فاز، نمونه‌برداری به اندازهٔ <bdi dir="ltr">0.2T</bdi> از مرکز نماد دور شده است. پراکندگی خوشه‌ها بیشتر شده ولی بین آن‌ها و محورهای تصمیم هنوز فاصله دیده می‌شود. خوانش‌ها <bdi dir="ltr">EVM = 28.585159%</bdi> و <bdi dir="ltr">BER = 0.000000</bdi> بودند.</figcaption></figure>
+<h3>چرا با افزایش حدود ۵۹ برابری <bdi dir="ltr">EVM</bdi> بیت خطادار ندیدیم؟</h3>
+<p>در لحظهٔ بهینه سهم پالس‌های مجاور کوچک است. با جابه‌جایی زمان، سهم این پالس‌ها به مقدار و علامت نمادهای اطراف وابسته می‌شود و هر لکه به مجموعه‌ای از نقاط تبدیل می‌شود. تا وقتی علامت دو مؤلفهٔ <bdi dir="ltr">I</bdi> و <bdi dir="ltr">Q</bdi> درست بماند، گیرنده همان نماد را انتخاب می‌کند.</p>
+<p>می‌توان این موضوع را حتی برای <bdi dir="ltr">τ = 3</bdi> بررسی کرد. در پاسخ ترکیبی دو فیلتر، ضریب نماد اصلی حدود <bdi dir="ltr">0.8435</bdi> و مجموع قدر مطلق ضرایب بقیهٔ نمادها <bdi dir="ltr">0.7527</bdi> است. در هر محور دامنهٔ ورودی <bdi dir="ltr">±1/√2</bdi> است. پس در مدل بدون نویز و با فاز صفر، حتی نامساعدترین ترکیب همسایه‌ها برای تغییر علامت مؤلفهٔ اصلی کافی نیست. این نتیجه با <bdi dir="ltr">EVM = 45.438145%</bdi> و خوانش صفر آزمونگر سازگار است.</p>
+</section>
+<section class="report-section qpsk5" id="p5-model">
+<h2>محاسبهٔ <bdi dir="ltr">EVM</bdi> و مقایسه با فلوگراف</h2>
+<p>اگر <bdi dir="ltr">z<sub>k</sub></bdi> نمونهٔ مختلط در لحظهٔ تصمیم و <bdi dir="ltr">s<sub>k</sub></bdi> نزدیک‌ترین نقطهٔ آرمانی <bdi dir="ltr">QPSK</bdi> باشد، بردار خطا از تفاضل این دو به دست می‌آید. برای مقایسه با فلوگراف از نقاط مرجع با انرژی واحد استفاده کردیم.</p>
+<p class="equation" dir="ltr">EVM (%) = 100 × √( Σ<sub>k</sub> |z<sub>k</sub> − s<sub>k</sub>|² / Σ<sub>k</sub> |s<sub>k</sub>|² )</p>
+<p>برای پیش‌بینی جدول ۹ الف، در پایتون ۲۰۰٬۰۰۰ نماد مستقل <bdi dir="ltr">QPSK</bdi> تولید کردیم. با ۱۰ نمونه در هر نماد و فیلتر فرستنده، دو میلیون نمونهٔ مختلط در نرخ <bdi dir="ltr">1 MS/s</bdi> به دست آمد. این سیگنال شبیه‌سازی مستقل است. دو تصویر بالا و ستون‌های اندازه‌گیری از اجرای <bdi dir="ltr">GNU Radio</bdi> هستند.</p>
+<figure id="p5-model-iq"><a href="part5/model-iq.png" target="_blank" rel="noopener"><img src="part5/model-iq.png" width="1485" height="693" alt="بازسازی مستقل پایتون در دو لحظهٔ نمونه‌برداری با مقیاس یکسان برای محورهای حقیقی و موهومی"></a><figcaption><strong>شکل ۲۲ ـ </strong>خروجی مدل مستقل در زمان بهینه (چپ) و با دو نمونه خطا (راست). علامت‌های نارنجی نقاط مرجع و نقاط سبزآبی ۴۰۹۶ نمونهٔ تصمیم هستند. مقیاس دو محور یکسان است. <bdi dir="ltr">EVM</bdi> را روی همهٔ نمادهای معتبر محاسبه کردیم.</figcaption></figure>
+<p>در زمان بهینه، مدل <bdi dir="ltr">0.485719%</bdi> و فلوگراف <bdi dir="ltr">0.487487%</bdi> دادند. اختلاف <bdi dir="ltr">0.001768</bdi> واحد درصد است. مدل روی کل دنباله میانگین می‌گیرد و بهره را با میانگین اندازهٔ نمونه‌ها تنظیم می‌کند. در فلوگراف، بهره با هر نماد به‌روز می‌شود و نمایشگر <bdi dir="ltr">RMS</bdi> با ضریب <bdi dir="ltr">0.001</bdi> وزن بیشتری به نمونه‌های اخیر می‌دهد.</p>
+<p class="p5-hint">برای مقایسهٔ مستقیم با همان اجرای آزمایش، فایل دوثانیه‌ای <bdi dir="ltr">I/Q</bdi> لازم است. ضبط خام <bdi dir="ltr">QPSK</bdi> در داده‌های این بخش موجود نبود، بنابراین مقایسهٔ بالا فقط میان مدل مستقل و نمایشگر فلوگراف است.</p>
+<details class="p5-method"><summary>روش پردازش نمونه‌های مختلط و اجرای کد</summary>
+<p>ورودی ضبط‌کننده در فلوگراف پیش از تزریق نویز و چرخش فاز قرار دارد. کد پس از فیلتر منطبق، گذرای لبه‌ها را کنار می‌گذارد و هر ۱۰ آفست ممکن را می‌آزماید. برای هر آفست، زاویه را از گشتاور چهارم تخمین می‌زند و با ضرب در <bdi dir="ltr">exp(−jφ)</bdi> جبران می‌کند. چرخش ثابت با فیلتر خطی جابه‌جاپذیر است.</p>
+<p class="equation" dir="ltr">φ = arg(−mean(z⁴)) / 4</p>
+<p>پس از نرمال‌سازی دامنه، آفست با کمترین <bdi dir="ltr">EVM</bdi> مبدأ زمانی است. شمارهٔ اولین نمونهٔ فایل ممکن است با شمارهٔ نمونه در فلوگراف متفاوت باشد. تخمین زاویه هم ابهام مضرب <bdi dir="ltr">90°</bdi> دارد. به همین دلیل برای تأیید نگاشت بیت‌ها به خوانش آزمونگر نیاز داریم. در جدول ۹ ب زاویهٔ اعمال‌شده را جبران نکردیم تا اثر آن قابل مشاهده بماند.</p>
+<p>کد به <bdi dir="ltr">NumPy</bdi> و <bdi dir="ltr">Matplotlib</bdi> نیاز دارد. دستور <bdi dir="ltr">python qpsk_evm.py --model</bdi> پیش‌بینی‌ها و نمودار مدل را می‌سازد. برای تحلیل ضبط، نام فایل را به‌جای <bdi dir="ltr">capture.cf32</bdi> در دستور زیر قرار دهید.</p>
+<p class="equation" dir="ltr">python qpsk_evm.py capture.cf32</p>
+</details>
+<p class="p5-files"><a href="part5/qpsk_evm.py" download>کد محاسبهٔ <bdi dir="ltr">EVM</bdi></a><a href="part5/results.csv" download>اندازه‌گیری‌ها و پیش‌بینی‌ها <bdi dir="ltr">CSV</bdi></a><a href="part5/lab05_qpsk_sim.grc" download>فلوگراف اصلی <bdi dir="ltr">QPSK</bdi></a></p>
+</section>
+<section class="report-section qpsk5" id="q10">
+<h2>پرسش ۱۰ ـ منشأ خطا در بهترین تنظیم</h2>
+<p class="question">وقتی نویز تزریقی خاموش است، چرا <bdi dir="ltr">EVM</bdi> هنوز <bdi dir="ltr">0.487487%</bdi> است و سهم هر عامل را چگونه می‌توان برآورد کرد؟</p>
+<p><strong>اثر طول محدود فیلترها.</strong> هر دو فیلتر <bdi dir="ltr">RRC</bdi> ضریب افت <bdi dir="ltr">α = 0.35</bdi> و طول <bdi dir="ltr">11 × 10 + 1 = 111</bdi> ضریب دارند. با محدود کردن طول فیلتر، پاسخ ترکیبی در فاصله‌های صحیح دورهٔ نماد دقیقاً صفر نمی‌شود. اگر <bdi dir="ltr">g<sub>m</sub></bdi> مقدار این پاسخ در فاصلهٔ <bdi dir="ltr">mT</bdi> از قله باشد، با فرض نمادهای مستقل و هم‌انرژی، توان تداخل از جمع مربعات ضرایب فرعی به دست می‌آید.</p>
+<p class="equation" dir="ltr">EVM<sub>ISI</sub> (%) ≈ 100 × √( Σ<sub>m ≠ 0</sub> |g<sub>m</sub>|² ) / |g<sub>0</sub>| = 0.485815%</p>
+<p>در این محاسبه، دو ضریب مربوط به <bdi dir="ltr">m = ±6</bdi> حدود <bdi dir="ltr">94.06%</bdi> از <strong>توان تداخل محاسبه‌شده</strong> را تشکیل می‌دهند. برآورد کل تداخل فقط <bdi dir="ltr">0.001672</bdi> واحد درصد با عدد فلوگراف فاصله دارد. بنابراین طول محدود فیلترها به‌تنهایی تقریب خوبی از خطای پایه می‌دهد.</p>
+<p><strong>نویز، زمان و فاز.</strong> سهم نویز تزریقی در این اجرا صفر است. در تنظیم مرجع، جابه‌جایی عمدی زمان و فاز نیز صفر بود. برای مقایسه، فقط یک نمونه خطای زمان‌بندی، <bdi dir="ltr">EVM</bdi> را به <bdi dir="ltr">13.612788%</bdi> رساند. اگر تمام خطای پایه را صرفاً به یک چرخش ثابت نسبت می‌دادیم، زاویهٔ معادل حدود <bdi dir="ltr">0.279°</bdi> می‌شد. این عدد مقیاس حساسیت را نشان می‌دهد و اندازه‌گیری خطای فاز نیست.</p>
+<p><strong>سایر عوامل.</strong> تغییر بهرهٔ <bdi dir="ltr">AGC</bdi>، طول مؤثر میانگین‌گیری و تقریب عددی می‌توانند بر خوانش اثر بگذارند. چون <bdi dir="ltr">EVM</bdi> ریشهٔ میانگین مربعات است، تفاضل سادهٔ دو درصد سهم مستقل این عوامل را تعیین نمی‌کند. برای تفکیک آن‌ها باید همان دنباله را یک بار با بهرهٔ ثابت و بار دیگر با بهرهٔ تطبیقی پردازش کنیم.</p>
+</section>
+<section class="report-section qpsk5" id="q11">
+<h2>پرسش ۱۱ ـ حاشیهٔ فاز و بازیابی حامل</h2>
+<p class="question">چرا <bdi dir="ltr">QPSK</bdi> نسبت به <bdi dir="ltr">BPSK</bdi> خطای فاز کمتری را تحمل می‌کند و این اختلاف برای حلقهٔ بازیابی حامل چه معنایی دارد؟</p>
+<p>در <bdi dir="ltr">BPSK</bdi> دو نقطهٔ مجاور <bdi dir="ltr">180°</bdi> فاصله دارند و مرز تصمیم در نیمهٔ این فاصله، یعنی <bdi dir="ltr">90°</bdi>، است. در <bdi dir="ltr">QPSK</bdi> چهار نقطه با فاصلهٔ <bdi dir="ltr">90°</bdi> داریم و هر نقطه فقط <bdi dir="ltr">45°</bdi> با نزدیک‌ترین مرز فاصله دارد. روی مرز، فاصلهٔ نمونه از دو نماد مجاور یکسان است.</p>
+<p>در محدودهٔ قبل از تغییر تصمیم، فاصلهٔ نقطهٔ چرخیده از مرجع برابر طول وتر روی دایرهٔ واحد است. رابطهٔ زیر این فاصله را بر حسب درصد نشان می‌دهد.</p>
+<p class="equation" dir="ltr">EVM<sub>phase</sub> (%) = 100 |e<sup>−jθ</sup> − 1| = 200 |sin(θ/2)|</p>
+<div class="p5-rotation" id="p5-rotation">
+<svg viewBox="-137 -137 274 274" role="img" aria-labelledby="p5-title p5-desc" dir="ltr">
+<title id="p5-title">چرخش نقاط آرمانی QPSK و مرزهای تصمیم</title>
+<desc id="p5-desc">دایره‌های توخالی نقاط مرجع و نقاط سبزآبی مکان نماد پس از چرخش گیرنده‌اند. خط نارنجی، بردار خطای یکی از نمادهاست.</desc>
+<circle r="105" fill="none" stroke="#bbced7" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M-120 0 H120 M0 -120 V120" fill="none" stroke="#627b90" stroke-width="1.2"/>
+<g fill="#405a70" text-anchor="middle" font-size="13"><text x="128" y="4">I</text><text y="-122" x="0">Q</text></g>
+<g stroke="#4d6580" stroke-width="2" fill="white"><circle r="6.5" cx="74.246" cy="-74.246"/><circle r="6.5" cx="-74.246" cy="-74.246"/><circle r="6.5" cx="74.246" cy="74.246"/><circle r="6.5" cx="-74.246" cy="74.246"/></g>
+<line class="p5-chord" x1="74.246" y1="-74.246" x2="104.600" y2="-9.151" stroke="#b44913" stroke-width="2.75"/>
+<g class="p5-rotated" transform="rotate(40)" fill="#057276"><circle r="4.5" cx="74.246" cy="-74.246"/><circle r="4.5" cx="-74.246" cy="-74.246"/><circle r="4.5" cx="74.246" cy="74.246"/><circle r="4.5" cx="-74.246" cy="74.246"/></g>
+</svg>
+<div>
+<strong>اثر چرخش فاز روی چهار نماد</strong>
+<p>دایره‌های توخالی، نقاط مرجع‌اند. با تغییر فاز، نقطه‌های سبزآبی می‌چرخند. پاره‌خط نارنجی بردار خطای یک نماد را نشان می‌دهد.</p>
+<label for="p5-angle">خطای فاز <bdi dir="ltr" class="p5-angle">40°</bdi></label>
+<input type="range" min="0" max="40" step="10" value="40" id="p5-angle" dir="ltr" aria-valuetext="۴۰ درجه">
+<div class="p5-ticks" aria-hidden="true" dir="ltr"><span>0°</span><span>10°</span><span>20°</span><span>30°</span><span>40°</span></div>
+<div aria-live="polite" class="p5-output"><div>تا مرز تصمیم <bdi dir="ltr" class="p5-margin">5°</bdi></div><div>فلوگراف <bdi dir="ltr" class="p5-measured">68.405552%</bdi></div><div>مدل چرخش <bdi dir="ltr" class="p5-ideal">68.404029%</bdi></div></div>
+</div>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('p5-rotation');
+  const find = selector => panel.querySelector(selector);
+  const input = find('#p5-angle');
+  const rows = document.querySelectorAll('#p5-phase-table tbody tr');
+  const update = () => {
+    const angle = Number(input.value);
+    const rad = (45-angle)*Math.PI/180;
+    const cells = rows[angle/10].cells;
+    find('.p5-rotated').setAttribute('transform','rotate('+angle+')');
+    find('.p5-chord').setAttribute('x2',105*Math.cos(rad));
+    find('.p5-chord').setAttribute('y2',-105*Math.sin(rad));
+    find('.p5-angle').textContent = angle+'°';
+    find('.p5-margin').textContent = (45-angle)+'°';
+    find('.p5-measured').textContent = cells[1].textContent+'%';
+    find('.p5-ideal').textContent = cells[3].textContent+'%';
+    input.setAttribute('aria-valuetext',angle.toLocaleString('fa-IR')+' درجه');
+  };
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<p>در <bdi dir="ltr">40°</bdi>، مدل <bdi dir="ltr">68.404029%</bdi> و فلوگراف <bdi dir="ltr">68.405552%</bdi> را نشان می‌دهند. با وجود این فاصلهٔ زیاد از نماد مرجع، هنوز <bdi dir="ltr">5°</bdi> تا مرز تصمیم باقی مانده است. فاصلهٔ عمودی نقطهٔ ربع اول از محور حقیقی از <bdi dir="ltr">sin(45°) ≈ 0.707</bdi> به <bdi dir="ltr">sin(5°) ≈ 0.087</bdi> می‌رسد. پس خوانش صفر در حالت بدون نویز با حساسیت زیاد همین تنظیم به نویز سازگار است.</p>
+<p><strong>نتیجه برای حلقهٔ حامل.</strong> مجموع خطای ثابت و نوسان فاز باید با حاشیهٔ کافی زیر <bdi dir="ltr">45°</bdi> بماند. پهنای باند حلقه باید تغییرات فاز را دنبال کند و هم‌زمان نوسان ناشی از نویز را محدود نگه دارد. قفل با چرخش <bdi dir="ltr">90°</bdi> می‌تواند چهار خوشهٔ فشرده و <bdi dir="ltr">EVM</bdi> کوچک بدهد اما برچسب بیت‌ها را عوض کند. برای رفع این ابهام می‌توان از نمادهای مرجع معلوم یا کدگذاری تفاضلی استفاده کرد.</p>
 </section>
 </article></div>
 <footer class="site-footer"><a href="../../index.html#archive">آرشیو آزمایش‌ها</a><a href="#top">بازگشت به بالا ↑</a></footer>
